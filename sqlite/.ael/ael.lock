@@ -1,0 +1,4368 @@
+{
+  "entities": {
+    "invariant.authorizer_checks_every_access": {
+      "verifier_files": {
+        "test/auth.test": {
+          "content_hash": "bc592ae404d14bfee98dec5518dd437c41e110cae546959e973d1aff2d1bc528"
+        },
+        "test/auth3.test": {
+          "content_hash": "b051874cbe66d4bbf6f81ff2de9cff80d07a2fa7d4b2e93c9f977d1fbf465eb7"
+        }
+      }
+    },
+    "invariant.autovacuum_ptrmap_consistent": {
+      "verifier_files": {
+        "test/autovacuum.test": {
+          "content_hash": "f5fe2794e12120d601e3a9d66906370b2bf94f3966141e1a3e81b770dc9db24c"
+        },
+        "test/autovacuum2.test": {
+          "content_hash": "8d6737ee6af25d7f33665ce185d1f36d1a5d44f70f0375363aa1759a4dd37e54"
+        }
+      },
+      "verifier_symbols": {
+        "src::btree::checkPtrmap": {
+          "file": "src/btree.c",
+          "signature_hash": "6d9d7be6024b214880f9452b4aa16987a22394e44ff11daf73aef22a3a602caf",
+          "body_hash": "4a0cb049d38e0a3a1db8062bcad119f05cc6cdd41257d6b9bb56e4bf8a45b808"
+        }
+      }
+    },
+    "invariant.changeset_apply_is_atomic": {
+      "verifier_files": {
+        "ext/session/session1.test": {
+          "content_hash": "da8f52a62e1928f3af44250b70ce584a3dba3a886701907cd1d25673ad8a4510"
+        },
+        "ext/session/session2.test": {
+          "content_hash": "c58f1a18032b2a6f04dced2c0e65c01298beb15fdd6b9752c9881ab640931e71"
+        }
+      }
+    },
+    "invariant.checkpoint_respects_reader_marks": {
+      "verifier_files": {
+        "test/wal5.test": {
+          "content_hash": "2b13cd28ed73edec2c03504086606cc4d3e4f1bad7660dbd484f3b97ff4157f9"
+        },
+        "test/walthread.test": {
+          "content_hash": "7b7990608735fcffde238bb5f655571b099b8ec77f7e3505846cf6814243b047"
+        }
+      }
+    },
+    "invariant.close_never_frees_live_statements": {
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        },
+        "test/close.test": {
+          "content_hash": "304548939b027d34a501ea8d14a6791defcce188f2fa6e5ab2af7010f970fd39"
+        }
+      }
+    },
+    "invariant.corrupt_input_is_contained": {
+      "verifier_files": {
+        "test/corruptC.test": {
+          "content_hash": "1be9d5575ba0b3bd5e7968525b7f461f16f53ad08780907df5c67f64efcf7165"
+        },
+        "test/corruptI.test": {
+          "content_hash": "5ccead172c34b89968480f32a29556eef2a65f91c5e1deb9d172f724262293ca"
+        },
+        "test/corruptL.test": {
+          "content_hash": "239405ea49c65c6838179b087d79956eb4daf12ee9a221e6e9fee7e223c469a8"
+        }
+      }
+    },
+    "invariant.crash_atomic_commit": {
+      "verifier_files": {
+        "test/crash.test": {
+          "content_hash": "935d592e75c6a836c5850f7b7df556b2a2edb2579ae86724e819228bfa6ce079"
+        },
+        "test/crash2.test": {
+          "content_hash": "ce9591b2a33a4b16c6696c4dd7b7a0d2f12ea0386325ec88ad41dba2e79bc50f"
+        },
+        "test/walcrash.test": {
+          "content_hash": "5022b93f6d45a3f31981afe1bad9eb7dbd4551993ddaa6bf37cf90744d4c2480"
+        }
+      },
+      "verifier_symbols": {
+        "src::test6::writeListSync": {
+          "file": "src/test6.c",
+          "signature_hash": "aa899257614e8e4ffe858ec35141c8e89e59177ce2f3bf2ecbe5bf8e594e36a8",
+          "body_hash": "caf8602707fb469fa055fc8b239dabe10f81d470c4d9b7358b6ecbd59616d43f"
+        }
+      }
+    },
+    "invariant.cursors_saved_before_modification": {
+      "verifier_files": {
+        "test/btree02.test": {
+          "content_hash": "eabfa3363644bed4b82b89c9b7ff82fa4d0b4a39ab98919652dde1854ed5d01d"
+        },
+        "test/delete4.test": {
+          "content_hash": "2d8ada712ec3c335eed4161f1ee62f516ef6be523ac2b5e41bbc3cce1d2d72ae"
+        }
+      }
+    },
+    "invariant.foreign_keys_enforced": {
+      "verifier_files": {
+        "test/e_fkey.test": {
+          "content_hash": "811e6203c20bfaa8d49373959ed525d5a4f4b4ba5a00e550be92c6cf477113a2"
+        },
+        "test/fkey2.test": {
+          "content_hash": "04a23caa0135a1298f15a8d161c29897c32b971c6456a129ee9a805e19c8bb5d"
+        }
+      }
+    },
+    "invariant.hot_journal_rolled_back_before_read": {
+      "verifier_files": {
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        },
+        "test/pendingrace.test": {
+          "content_hash": "bab4f3730ae3efb7f3980b9c68bada667b7c8b64aebbf9f726e8371e4449ce23"
+        },
+        "test/tkt3457.test": {
+          "content_hash": "ca1ad014169eceee2c69b002e33bb9681f541f96f609583c4a8fec3c3d20274c"
+        }
+      }
+    },
+    "invariant.interrupt_is_safe": {
+      "verifier_files": {
+        "test/interrupt.test": {
+          "content_hash": "6d1fbe7572c1a8dc997bdc1a3aa0e53e515925a942c0ed04b1148754fbed74f8"
+        },
+        "test/interrupt2.test": {
+          "content_hash": "dd35310044a54b08d62afad9c40a16e310dcb5cfff60bba1da8df8f74724c435"
+        }
+      }
+    },
+    "invariant.journal_before_overwrite": {
+      "verifier_files": {
+        "test/crash.test": {
+          "content_hash": "935d592e75c6a836c5850f7b7df556b2a2edb2579ae86724e819228bfa6ce079"
+        },
+        "test/journal3.test": {
+          "content_hash": "d2831fb2664b00ffe0d0c3a07d4c2cc1bf35278d3fa3dbd55313eba38e695913"
+        }
+      },
+      "verifier_symbols": {
+        "src::test_journal::jtWrite": {
+          "file": "src/test_journal.c",
+          "signature_hash": "70ca9fa53df1dbbb1b5c2114b2e06b27a4873c07ba709da0c7a2627c220ca1a9",
+          "body_hash": "dcc447d25f1f0256f2067692165ee11d02b10b682ce6162d660f1163af433a5e"
+        }
+      }
+    },
+    "invariant.oom_never_corrupts": {
+      "verifier_files": {
+        "test/malloc.test": {
+          "content_hash": "519c021cd32165416457116069d372a880377f0e8a56c2615aa6eca37c22ce10"
+        },
+        "test/mallocC.test": {
+          "content_hash": "dec78e56690fcf88714bd0afe17c037be4d661af671ce976aa63e3433e87bee3"
+        }
+      },
+      "verifier_symbols": {
+        "src::fault::sqlite3BeginBenignMalloc": {
+          "file": "src/fault.c",
+          "signature_hash": "df21a9028fb79c21668d391e7c29f6e1b37290f3c8f52ead0d0217fb713209f9",
+          "body_hash": "a34aad2236c5ba5039f1cfa193d147ab103de3197657ab7db559904992c9cd70"
+        }
+      }
+    },
+    "invariant.page_accounting_consistent": {
+      "verifier_files": {
+        "test/autovacuum.test": {
+          "content_hash": "f5fe2794e12120d601e3a9d66906370b2bf94f3966141e1a3e81b770dc9db24c"
+        },
+        "test/corrupt.test": {
+          "content_hash": "698764ba67ad477ee9a28114640d2f35677242c065d673f8381e4db8a4daa073"
+        }
+      },
+      "verifier_symbols": {
+        "src::btree::checkList": {
+          "file": "src/btree.c",
+          "signature_hash": "d056d0ad91782eb260caa9e15b6ed02914b7cae4c774267408de6e70a78424ff",
+          "body_hash": "c3e0c9aaee52a0a1201a1b49f1518821f024e400e920e5737fc8b69317d27532"
+        }
+      }
+    },
+    "invariant.pager_error_state_is_sticky": {
+      "verifier_files": {
+        "test/ioerr.test": {
+          "content_hash": "d3df7795966ed87a64a9f76e7678194d985c0485a01ff54c8f1428a0167c3651"
+        },
+        "test/pagerfault.test": {
+          "content_hash": "0d3c4c4f5bd271f8c20bda33d9b5139f4647e25f3f671aeae594da9b303aa6b8"
+        },
+        "test/pagerfault2.test": {
+          "content_hash": "75cbb265d02b79d3e7d49a8e99944ceab8a3cf006981015e4ddb57a3eca3936d"
+        }
+      }
+    },
+    "invariant.power_loss_atomic_commit": {
+      "verifier_files": {
+        "test/crash3.test": {
+          "content_hash": "383e90fc893e44bec652c5fbf5791eb42441d50979a0fd2970262df24d115239"
+        },
+        "test/crash6.test": {
+          "content_hash": "d2a9499cd7152395e54daa0d9bed2a2ab70d6214e5edb5d063b28039a5c19b82"
+        },
+        "test/walcrash2.test": {
+          "content_hash": "1c06d543b149c98fe3881aee37c6585538adda27206e43c79745d253041419c1"
+        }
+      },
+      "verifier_symbols": {
+        "src::test6::cfSync": {
+          "file": "src/test6.c",
+          "signature_hash": "b046efe76b861b5aa16b33e5f37273e5f77e4c0da9c930f2d87c9fd438816ae6",
+          "body_hash": "aa1adfe0b147dc49424a489747d437e422fab80a492a536d1f9f9ff406ec1ae3"
+        }
+      }
+    },
+    "invariant.rbu_updates_appear_atomically": {
+      "verifier_files": {
+        "ext/rbu/rbu1.test": {
+          "content_hash": "ded3ea4626a4a516005e20f965d1478682ee978fe43705570761db7520a071f5"
+        },
+        "ext/rbu/rbu3.test": {
+          "content_hash": "8279d8b20bf08b8ae6b91a711374a19d0a858f452e757a03cc5e5f6ed03675a5"
+        }
+      }
+    },
+    "invariant.rollback_commit_durable_delete": {
+      "verifier_files": {
+        "test/sync2.test": {
+          "content_hash": "f4f2926e8bd7346224f07d07b003ad1102f94429f124a1b7f82051f5e88e64b8"
+        }
+      }
+    },
+    "invariant.rollback_commit_durable_persist": {
+      "verifier_files": {
+        "test/jrnlmode.test": {
+          "content_hash": "05e75b03eff5a08dd8b74c5e216011ccabb055f4a39000fc09440fd2b99eeb52"
+        },
+        "test/sync2.test": {
+          "content_hash": "f4f2926e8bd7346224f07d07b003ad1102f94429f124a1b7f82051f5e88e64b8"
+        }
+      }
+    },
+    "invariant.rollback_commit_durable_truncate": {
+      "verifier_files": {
+        "test/jrnlmode.test": {
+          "content_hash": "05e75b03eff5a08dd8b74c5e216011ccabb055f4a39000fc09440fd2b99eeb52"
+        },
+        "test/sync2.test": {
+          "content_hash": "f4f2926e8bd7346224f07d07b003ad1102f94429f124a1b7f82051f5e88e64b8"
+        }
+      }
+    },
+    "invariant.schema_cookie_guards_plans": {
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        },
+        "test/schema.test": {
+          "content_hash": "eeaad901d4c717ed52d1681054ec260f386c8b8372b41221d0c172dc3551cbfb"
+        },
+        "test/schema5.test": {
+          "content_hash": "7c3ddcf3afd63da9d33025b839f314319a62263c412c5c577af4202b1c0f3578"
+        }
+      }
+    },
+    "invariant.secure_delete_zeroes_content": {
+      "verifier_files": {
+        "test/securedel.test": {
+          "content_hash": "23661cc5355c037a558cf09dd6aedf46479c461c3d24d309d71eb25b06a98cc4"
+        },
+        "test/securedel2.test": {
+          "content_hash": "baec535ed244d88ded73687c99e407cccf76c83350502adb818d5cd2f2564b9a"
+        }
+      }
+    },
+    "invariant.serializable_isolation": {
+      "verifier_files": {
+        "test/lock.test": {
+          "content_hash": "d2bb117dc8286648b704418c37eb98aad60dde3dde0a84c4dc69554f8ee27e1b"
+        },
+        "test/shared.test": {
+          "content_hash": "ca964704aa3799d43215a07abf0091ad71714644f5d4232faacd1ee673a1253a"
+        },
+        "test/wal6.test": {
+          "content_hash": "ea20a1ae361ad7db2fefb242a9e72ae482231cd1b6e4be7a3ef6d41edbcdf3ba"
+        }
+      }
+    },
+    "invariant.serialized_connection_mutex": {
+      "verifier_files": {
+        "test/mutex1.test": {
+          "content_hash": "9035e3594a0c6fab4e1d0a9465934a1af1e8e1197cc27056d605ee73f5e5529e"
+        },
+        "test/thread1.test": {
+          "content_hash": "24e752a24716fc5d8622ccdb5616440c7232b89f9a2a0f597df65c2a432dc668"
+        }
+      }
+    },
+    "invariant.shared_cache_table_locks": {
+      "verifier_files": {
+        "test/shared.test": {
+          "content_hash": "ca964704aa3799d43215a07abf0091ad71714644f5d4232faacd1ee673a1253a"
+        },
+        "test/shared_err.test": {
+          "content_hash": "9b6fe0d7410ad2c5349d6b7eb78135da798a7e953784b82c24a97dad093bb6ba"
+        },
+        "test/sharedlock.test": {
+          "content_hash": "85abe55fe208dee81021f18f73044b7d573334da3c72a09d155c8c1148a2a417"
+        }
+      }
+    },
+    "invariant.single_writer": {
+      "verifier_files": {
+        "test/lock.test": {
+          "content_hash": "d2bb117dc8286648b704418c37eb98aad60dde3dde0a84c4dc69554f8ee27e1b"
+        },
+        "test/lock5.test": {
+          "content_hash": "37805dd81034015a1e327599ed26c33d1d7f9871d55cb568736ab66a279a9cd0"
+        },
+        "test/wal.test": {
+          "content_hash": "c9450fd62960b80526df61c0e0df967dbc79cd319edddba4b358006ef86cd21c"
+        }
+      }
+    },
+    "invariant.stale_snapshot_cannot_write": {
+      "verifier_files": {
+        "test/wal6.test": {
+          "content_hash": "ea20a1ae361ad7db2fefb242a9e72ae482231cd1b6e4be7a3ef6d41edbcdf3ba"
+        },
+        "test/walprotocol2.test": {
+          "content_hash": "41ea0e85c5f7369a8fce240451eb4bbb7feac3eab6aa2c5515ed1668d7726757"
+        }
+      }
+    },
+    "invariant.statement_atomicity": {
+      "verifier_files": {
+        "test/conflict.test": {
+          "content_hash": "1e52a91931b2deca948843e700452a94cb29ee9bba2b9a480bb1f82c5650a03c"
+        },
+        "test/conflict3.test": {
+          "content_hash": "c5ce6f64b7b2f293f266912413bd9591d5488952651906070c7ba2fd2f937156"
+        },
+        "test/stmt.test": {
+          "content_hash": "8f82094819df2e63989131f8b2f68e6253c25f780b2420c9deff743b51745f20"
+        }
+      }
+    },
+    "invariant.untrusted_schema_cannot_call_unsafe_functions": {
+      "verifier_files": {
+        "test/trustschema1.test": {
+          "content_hash": "ad8dc552cb673df2a13f07ea57d73e839ba9244a045e02893d440387dddd1eee"
+        }
+      }
+    },
+    "invariant.wal_commit_durable": {
+      "verifier_files": {
+        "test/walcrash.test": {
+          "content_hash": "5022b93f6d45a3f31981afe1bad9eb7dbd4551993ddaa6bf37cf90744d4c2480"
+        },
+        "test/walcrash3.test": {
+          "content_hash": "6c46d14f3cb9551bae50a7851ca93060ec522ee3410b6d6c336086e2efbac7d5"
+        }
+      }
+    },
+    "invariant.wal_commit_frame_is_atomic_boundary": {
+      "verifier_files": {
+        "test/walcksum.test": {
+          "content_hash": "fbb2517d0c8497de90d730afbe5af25e819ec041f85131a6ea99409efae94256"
+        },
+        "test/walcrash.test": {
+          "content_hash": "5022b93f6d45a3f31981afe1bad9eb7dbd4551993ddaa6bf37cf90744d4c2480"
+        },
+        "test/walcrash4.test": {
+          "content_hash": "bd263c790b8a7f7fcfb7251f1eb10ae3e9d2e0e8bd87045809f17a154d16a8d4"
+        }
+      }
+    },
+    "invariant.wal_normal_consistent_not_durable": {
+      "verifier_files": {
+        "test/walcrash.test": {
+          "content_hash": "5022b93f6d45a3f31981afe1bad9eb7dbd4551993ddaa6bf37cf90744d4c2480"
+        },
+        "test/walcrash2.test": {
+          "content_hash": "1c06d543b149c98fe3881aee37c6585538adda27206e43c79745d253041419c1"
+        }
+      }
+    },
+    "invariant.wal_restart_only_when_unused": {
+      "verifier_files": {
+        "test/wal5.test": {
+          "content_hash": "2b13cd28ed73edec2c03504086606cc4d3e4f1bad7660dbd484f3b97ff4157f9"
+        },
+        "test/walrestart.test": {
+          "content_hash": "a5323a1b25050b1d5916250f713088c696bc3469bfaf91243f9944242cd7d990"
+        }
+      }
+    },
+    "invariant.wal_snapshot_isolation": {
+      "verifier_files": {
+        "test/snapshot.test": {
+          "content_hash": "dc1710c21d408cc70ae594844aafc7e1461a997b0305f03fead1c7c3cfc80a47"
+        },
+        "test/wal3.test": {
+          "content_hash": "5654ff9cdd3f9d92a8a116674c79de60b3faecf1a4d08e88a88e8a3f42f8471f"
+        },
+        "test/walthread.test": {
+          "content_hash": "7b7990608735fcffde238bb5f655571b099b8ec77f7e3505846cf6814243b047"
+        }
+      }
+    },
+    "component.backup": {
+      "signatures": {
+        "src::backup::sqlite3_backup_init": {
+          "file": "src/backup.c",
+          "signature_hash": "bf99f461296eae41d880cea1893a30b63c89c4848848dca53af1abba11cfabff"
+        }
+      }
+    },
+    "component.btree": {
+      "signatures": {
+        "src::btree::sqlite3BtreeOpen": {
+          "file": "src/btree.c",
+          "signature_hash": "c4a6619f82cb4fbc7e23498d14117191ec7c3e36c4eed2b774b8c0d357e6abce"
+        }
+      }
+    },
+    "component.btree_internals": {
+      "signatures": {
+        "src::btreeInt::BtCursor": {
+          "file": "src/btreeInt.h",
+          "signature_hash": "852e1900d640b96599f9910f76cc04afd97dac4d4024facd18524b2982412477"
+        },
+        "src::btreeInt::BtShared": {
+          "file": "src/btreeInt.h",
+          "signature_hash": "fdc30c095ce85ec801d86d702aa768b1523f879d3f7f338380708a5bae131460"
+        },
+        "src::btreeInt::Btree": {
+          "file": "src/btreeInt.h",
+          "signature_hash": "09fd65f1eefe5c8cfdf766ff374db077ca76b996ff96fda5eb65ba4cf709d50d"
+        },
+        "src::btreeInt::MemPage": {
+          "file": "src/btreeInt.h",
+          "signature_hash": "de8617f7f4a5660a47be779c2754d4b670282db77a8fc78d0b469874c52bf432"
+        }
+      }
+    },
+    "component.build_tools": {
+      "signatures": {
+        "tool::mkkeywordhash::main": {
+          "file": "tool/mkkeywordhash.c",
+          "signature_hash": "4af846744ea8289cc8b01df89ba3619c6924c216001920febf732d0ebcde8853"
+        }
+      }
+    },
+    "component.builtin_functions": {
+      "signatures": {
+        "src::date::sqlite3RegisterDateTimeFunctions": {
+          "file": "src/date.c",
+          "signature_hash": "d8df7e1cd04ba1255aa8ca09bb0431a72b0405f6b2cd69bd4c0919c2cf78fefc"
+        },
+        "src::func::sqlite3RegisterBuiltinFunctions": {
+          "file": "src/func.c",
+          "signature_hash": "604ae64fc5c67f099e2f9cdb4b508fa654c17b4fa6c4ca2d1b6db4c6b2c6f341"
+        },
+        "src::json::sqlite3RegisterJsonFunctions": {
+          "file": "src/json.c",
+          "signature_hash": "8485f40cf55a0610385da9bf4ab4f31dafd19e1b70daa201e26d1135b1fe0a16"
+        }
+      }
+    },
+    "component.c_api": {
+      "signatures": {
+        "src::main::openDatabase": {
+          "file": "src/main.c",
+          "signature_hash": "0a037c87be9940d00e20d6d4a4e51b681e77b448e974a85c4134e4a76cecf07c"
+        }
+      }
+    },
+    "component.codegen": {
+      "signatures": {
+        "src::expr::sqlite3ExprCodeTarget": {
+          "file": "src/expr.c",
+          "signature_hash": "d1ef3b1117003ffa16db1c8cf9dd78794af1a4200ee36ef6caf679b8547009a7"
+        }
+      }
+    },
+    "component.core_headers": {
+      "signatures": {
+        "src::sqliteInt::OE_Replace": {
+          "file": "src/sqliteInt.h",
+          "signature_hash": "16768e56e25ce2ffbfdb8c3a65f34a383ac0913997794f3c192ba95f5cd00601"
+        },
+        "src::sqliteInt::SQLITE_STATE_ZOMBIE": {
+          "file": "src/sqliteInt.h",
+          "signature_hash": "68a0baa41e53f640b16839790c5191d720af9eb0e2cd8e33b60742ad520caec0"
+        }
+      }
+    },
+    "component.expert": {
+      "signatures": {
+        "ext::expert::sqlite3expert::sqlite3_expert_new": {
+          "file": "ext/expert/sqlite3expert.c",
+          "signature_hash": "4cbf6cf4820a00b3df11048d91eea909f209d120212ed49307eb42f62526566d"
+        }
+      }
+    },
+    "component.fts3": {
+      "signatures": {
+        "ext::fts3::fts3::sqlite3Fts3Init": {
+          "file": "ext/fts3/fts3.c",
+          "signature_hash": "a00b022881b40592cad2f16337a270c59763204a062f8ff56ff30e2d9617ea7c"
+        }
+      }
+    },
+    "component.fts5": {
+      "signatures": {
+        "ext::fts5::fts5_main::sqlite3Fts5Init": {
+          "file": "ext/fts5/fts5_main.c",
+          "signature_hash": "0673adeaa5d971d88667ae433aedbd049dd1a115a3f76376ff7d2b4c8b4a5526"
+        }
+      }
+    },
+    "component.icu": {
+      "signatures": {
+        "ext::icu::icu::sqlite3IcuInit": {
+          "file": "ext/icu/icu.c",
+          "signature_hash": "62e7340b487dc4551e362192e0dabf2bb4236f30774c902f8cec9fea6d4024e5"
+        }
+      }
+    },
+    "component.intck": {
+      "signatures": {
+        "ext::intck::sqlite3intck::sqlite3_intck_open": {
+          "file": "ext/intck/sqlite3intck.c",
+          "signature_hash": "e40d3ea80c724b2a883dffe8541d60a037c40c734e2f257936b369ec83a28e78"
+        }
+      }
+    },
+    "component.introspection_vtabs": {
+      "signatures": {
+        "src::dbpage::dbpageConnect": {
+          "file": "src/dbpage.c",
+          "signature_hash": "fc82cf42cdd3eaace02ac64ea5218b0a4e9ca78bd5593c6da168babe09bda493"
+        },
+        "src::dbstat::statConnect": {
+          "file": "src/dbstat.c",
+          "signature_hash": "bef5bc4b2e3d572a6ce52870e926f15ab2290ede2e7b88d484f9abf0e5e6810d"
+        },
+        "src::vdbevtab::bytecodevtabModule": {
+          "file": "src/vdbevtab.c",
+          "signature_hash": "4aa3ac1fa50be8ebcbe27387972b80e6a1b34018870d94bdf4b4c6d3129e6f0b"
+        }
+      }
+    },
+    "component.jni": {
+      "signatures": {
+        "ext::jni::src::c::sqlite3-jni::Java_org_sqlite_jni_capi_CApi_init": {
+          "file": "ext/jni/src/c/sqlite3-jni.c",
+          "signature_hash": "226a538a637562642ebe7b8438647345b19500c88b36233d476b13f75fcfa2f1"
+        }
+      }
+    },
+    "component.lemon": {
+      "signatures": {
+        "tool::lemon::main": {
+          "file": "tool/lemon.c",
+          "signature_hash": "4af846744ea8289cc8b01df89ba3619c6924c216001920febf732d0ebcde8853"
+        }
+      }
+    },
+    "component.memdb": {
+      "signatures": {
+        "src::memdb::sqlite3MemdbInit": {
+          "file": "src/memdb.c",
+          "signature_hash": "0d37f5e47a559334e21738349a44193ee64e274b1c5e0288e090fe673872b0fd"
+        },
+        "src::memdb::sqlite3_deserialize": {
+          "file": "src/memdb.c",
+          "signature_hash": "f07d28831cdfb26f53beb6da6b99b503a8dc36f3bd4c7c97fa1b8f3aa9ec0aba"
+        },
+        "src::memdb::sqlite3_serialize": {
+          "file": "src/memdb.c",
+          "signature_hash": "3d7c39f1a846a202931fd709d57d4c9a6d03895d3afd814296b894a9d5ee2b28"
+        }
+      }
+    },
+    "component.memory": {
+      "signatures": {
+        "src::mem1::sqlite3MemSetDefault": {
+          "file": "src/mem1.c",
+          "signature_hash": "aa3ff8777ba293e1229b6923d154e65e0675055bdccb4ea2f50222d4a34d75a0"
+        }
+      }
+    },
+    "component.misc": {
+      "signatures": {
+        "ext::misc::series::sqlite3_series_init": {
+          "file": "ext/misc/series.c",
+          "signature_hash": "cad84af605505aa91b4650308cb76f775eda02211050a1fa940a06f66249c160"
+        },
+        "ext::misc::zipfile::sqlite3_zipfile_init": {
+          "file": "ext/misc/zipfile.c",
+          "signature_hash": "884669e7a5717f1a7f9133f4d49b18d6eb214b124112a8481b832654aaf7af40"
+        }
+      }
+    },
+    "component.mutex": {
+      "signatures": {
+        "src::mutex::sqlite3MutexInit": {
+          "file": "src/mutex.c",
+          "signature_hash": "7cea25d9bf7dba80d2d8160b9597207408fcffea1499891809a637da0f40aef2"
+        },
+        "src::mutex_noop::noopMutexEnter": {
+          "file": "src/mutex_noop.c",
+          "signature_hash": "099b88ac1b6cc5b175be924ad3e3a953daac73a93aabc36e6a5ee7559920f6fb"
+        },
+        "src::mutex_unix::sqlite3DefaultMutex": {
+          "file": "src/mutex_unix.c",
+          "signature_hash": "a07866941a0ff7028a243b76254a78246bff8803b285d35af4e4e22cd8228c6e"
+        }
+      }
+    },
+    "component.page_cache": {
+      "signatures": {
+        "src::pcache1::PCache1": {
+          "file": "src/pcache1.c",
+          "signature_hash": "193775521e1d0eb23ba99bab53999455c4688121f0f7a2fedb3ad930c3799bfb"
+        },
+        "src::pcache::PCache": {
+          "file": "src/pcache.c",
+          "signature_hash": "18ca0763b249359bdda1beabcd333472fbe7518137f1ab38233d3a482ae0b2d3"
+        }
+      }
+    },
+    "component.pager": {
+      "signatures": {
+        "src::pager::Pager": {
+          "file": "src/pager.c",
+          "signature_hash": "bede9f37a604bf256b999cd9a25f43d8c41880dc1112dab173c52cc2a1ccf660"
+        },
+        "src::pager::assert_pager_state": {
+          "file": "src/pager.c",
+          "signature_hash": "da0a8c20a03dd9b5b84e49dfda3af342baa21a8375e8e4ec4d8b5c6570ed8316"
+        }
+      }
+    },
+    "component.planner": {
+      "signatures": {
+        "src::select::sqlite3Select": {
+          "file": "src/select.c",
+          "signature_hash": "794d34e539362ba40853fec4aa3300ed6570602bbfdf5645192b467775169dc2"
+        },
+        "src::where::sqlite3WhereBegin": {
+          "file": "src/where.c",
+          "signature_hash": "cf0dad35e01790f4618a63db19340e884a2c94f7245aa3601477cf635041af57"
+        }
+      }
+    },
+    "component.qrf": {
+      "signatures": {
+        "ext::qrf::qrf::sqlite3_format_query_result": {
+          "file": "ext/qrf/qrf.c",
+          "signature_hash": "b338a86774e47ed35992c695046bde04c57ad32160b93ee1f15120d64668b539"
+        }
+      }
+    },
+    "component.rbu": {
+      "signatures": {
+        "ext::rbu::sqlite3rbu::sqlite3rbu_open": {
+          "file": "ext/rbu/sqlite3rbu.c",
+          "signature_hash": "9e325a56aa532101a400e831723d210f29ff768bb7c6ed869430192d414528b1"
+        }
+      }
+    },
+    "component.recover": {
+      "signatures": {
+        "ext::recover::sqlite3recover::sqlite3_recover_init": {
+          "file": "ext/recover/sqlite3recover.c",
+          "signature_hash": "9e0b7d066c3a24ba17b7660da8fd34155aa20143d385e1078a77c457f39562e5"
+        }
+      }
+    },
+    "component.resolver": {
+      "signatures": {
+        "src::resolve::sqlite3ResolveExprNames": {
+          "file": "src/resolve.c",
+          "signature_hash": "86f6fa3009417e74b7ed5adc27dafa5bbf30219ca478d43ab946e3b878cd69b4"
+        },
+        "src::walker::sqlite3WalkExpr": {
+          "file": "src/walker.c",
+          "signature_hash": "7cd357d0c45cc357b8ce767196dc5fbfcca847504806739fed7efaca843ae05a"
+        }
+      }
+    },
+    "component.rtree": {
+      "signatures": {
+        "ext::rtree::rtree::sqlite3RtreeInit": {
+          "file": "ext/rtree/rtree.c",
+          "signature_hash": "fc1ba65f0ed6c404497b09ae30d1fc60d7aaab429d9cbab934f09675340b9110"
+        }
+      }
+    },
+    "component.schema": {
+      "signatures": {
+        "src::build::sqlite3FinishCoding": {
+          "file": "src/build.c",
+          "signature_hash": "47c295f527333e254ea5ce25b0b85729610660c75251cc787d1876f86dd68b97"
+        },
+        "src::prepare::sqlite3InitOne": {
+          "file": "src/prepare.c",
+          "signature_hash": "057152f0177cae07a7a49c01c2f9e6749b40b693be7bbf99c416bb23e6aa5b69"
+        }
+      }
+    },
+    "component.session": {
+      "signatures": {
+        "ext::session::sqlite3session::sqlite3session_create": {
+          "file": "ext/session/sqlite3session.c",
+          "signature_hash": "9dd078dff339d5507eea5aa54d6414a11bcdee023af74e89d14d7d977bacc385"
+        }
+      }
+    },
+    "component.sorter": {
+      "signatures": {
+        "src::vdbesort::VdbeSorter": {
+          "file": "src/vdbesort.c",
+          "signature_hash": "1595002a57837abf3d0673e5cbd8e9cac5ed614d6fd2cbc7dc41453ad199b728"
+        }
+      }
+    },
+    "component.sqlite_core": {
+      "signatures": {
+        "src::sqliteInt::sqlite3": {
+          "file": "src/sqliteInt.h",
+          "signature_hash": "021a9a8e2bbd2e86e4a068e4157e8064905f18d4480818e063f30a7d59760d3d"
+        }
+      }
+    },
+    "component.tcl_binding": {
+      "signatures": {
+        "src::tclsqlite::DbObjCmd": {
+          "file": "src/tclsqlite.c",
+          "signature_hash": "f910b6918cd568c49f3a6b5be8510e3c0e663ca09b52c2f60c3fafa16b871f21"
+        },
+        "src::tclsqlite::Sqlite3_Init": {
+          "file": "src/tclsqlite.c",
+          "signature_hash": "a41c9a6f292093412b91960f58a45b4d9fb4f86ba4dee3f08313fd4cdebe0064"
+        }
+      }
+    },
+    "component.unlock_notify": {
+      "signatures": {
+        "src::notify::sqlite3ConnectionBlocked": {
+          "file": "src/notify.c",
+          "signature_hash": "9035cd92973621f7c9bfd455bc4ca97b6f9ec53db6b5085df8817845ff9fa837"
+        },
+        "src::notify::sqlite3ConnectionUnlocked": {
+          "file": "src/notify.c",
+          "signature_hash": "b365574355ee14133538c5dea953740e8089c6d72bd3edff16032d77d693e3e9"
+        },
+        "src::notify::sqlite3_unlock_notify": {
+          "file": "src/notify.c",
+          "signature_hash": "c5ec189e7d5abf039d6d601f08338d555e125d24fef668105ac719f7f9646afa"
+        }
+      }
+    },
+    "component.util": {
+      "signatures": {
+        "src::hash::sqlite3HashInsert": {
+          "file": "src/hash.c",
+          "signature_hash": "fb1ae941c35aac0265945396275d70dc407170794a1415fa2f7b4a41770dffca"
+        },
+        "src::printf::sqlite3_str_vappendf": {
+          "file": "src/printf.c",
+          "signature_hash": "3406fdfc8d6b8cb72387cfd3e3d8a30ba35e6d6a9d5fa463aded9092b89c2748"
+        },
+        "src::util::sqlite3AtoF": {
+          "file": "src/util.c",
+          "signature_hash": "9def6ac5cfa2213fb1076b23ccc6d2040bbe6cd8f5028db4d2f6898f7fb05561"
+        },
+        "src::util::sqlite3GetVarint": {
+          "file": "src/util.c",
+          "signature_hash": "d0cac85d1b4cb53473794f06ad0296fb64b3927ee2142c9c695ab8bd3ea175ea"
+        },
+        "src::util::sqlite3PutVarint": {
+          "file": "src/util.c",
+          "signature_hash": "0a732fae93f9ae4ddab0a7ba870560e5d8f3c5bb094ee998f81cf0b7e6311ad0"
+        }
+      }
+    },
+    "component.vacuum": {
+      "signatures": {
+        "src::vacuum::execSql": {
+          "file": "src/vacuum.c",
+          "signature_hash": "f937c189a21d570a75a57385a1ee724764a0807856010eb1a00bcd0ff5daa8c0"
+        },
+        "src::vacuum::sqlite3RunVacuum": {
+          "file": "src/vacuum.c",
+          "signature_hash": "01df5db96dbfaa6b2811aac0009433e04f943849414cf86e9ad3a91fec3ba591"
+        }
+      }
+    },
+    "component.vdbe": {
+      "signatures": {
+        "src::vdbe::sqlite3VdbeExec": {
+          "file": "src/vdbe.c",
+          "signature_hash": "11a95c1c79c0d1fb897f0b44460351a07f343f751f602efcfc3644197d82eacd"
+        }
+      }
+    },
+    "component.vdbe_internals": {
+      "signatures": {
+        "src::vdbeInt::VDBE_RUN_STATE": {
+          "file": "src/vdbeInt.h",
+          "signature_hash": "a93f4c7c1f1fc0e936728ee2bb52cc1edd7d51357d96d212855bf4cbf154ebbf"
+        },
+        "src::vdbeInt::VdbeCursor": {
+          "file": "src/vdbeInt.h",
+          "signature_hash": "96d53189b28bc2cbcd6ecef6cf0194c4fd85748b9fba662f9c5843d971e08970"
+        }
+      }
+    },
+    "component.vec1": {
+      "signatures": {
+        "ext::vec1::vec1::sqlite3_extension_init": {
+          "file": "ext/vec1/vec1.c",
+          "signature_hash": "0a4af96fb1c18601b18692790041cdb2fc2b910ee19ce7b93195a0975dc65796"
+        }
+      }
+    },
+    "component.vfs": {
+      "signatures": {
+        "src::os::PENDING_LOCK": {
+          "file": "src/os.h",
+          "signature_hash": "e46186fb9a83ed973f2ffdfadebbd0f881f52e80063c37cb9fdd7c9abab70b64"
+        },
+        "src::os::RESERVED_BYTE": {
+          "file": "src/os.h",
+          "signature_hash": "64cbcaffcf55d53d07d203957fb60d9eb82c558db2c54ee78648140af2b96731"
+        },
+        "src::os::SHARED_FIRST": {
+          "file": "src/os.h",
+          "signature_hash": "065ee3d965daa9618f6e1b9a3e00c1183c9eddd2801d6efb04b4ae74c18404b0"
+        },
+        "src::os::SHARED_SIZE": {
+          "file": "src/os.h",
+          "signature_hash": "2c2318ad0ebafad0b2018d05e12fbda9fdd2745f28eb1649abd5fdc591119bcd"
+        }
+      }
+    },
+    "component.vfs_kv": {
+      "signatures": {
+        "src::os_kv::sqlite3KvvfsInit": {
+          "file": "src/os_kv.c",
+          "signature_hash": "6869a90a9de184b0b4d434977ea9228d39982c1284b768cccdf64f33645bd5a6"
+        }
+      }
+    },
+    "component.vfs_unix": {
+      "signatures": {
+        "src::os_unix::findInodeInfo": {
+          "file": "src/os_unix.c",
+          "signature_hash": "3bbc24471f02a25770f886e78101c7083744bed5f4f37352d1767af4b66f4890"
+        },
+        "src::os_unix::unixInodeInfo": {
+          "file": "src/os_unix.c",
+          "signature_hash": "b9b396b2ae0a87608f894f8cd3593a8956e059fcbbb5dabaa8093cf85e7c4ca4"
+        }
+      }
+    },
+    "component.vfs_win": {
+      "signatures": {
+        "src::os_win::winLock": {
+          "file": "src/os_win.c",
+          "signature_hash": "1468959d9b82f8adf4a0fe060deae18ebd4fdf02d46c71f1eb8f5661581515f7"
+        },
+        "src::os_win::winShmNode": {
+          "file": "src/os_win.c",
+          "signature_hash": "c332ed9826010452993b2f3cdb6443fa6ed8aa9886faf993477e1e12e206f696"
+        },
+        "src::os_win::winSync": {
+          "file": "src/os_win.c",
+          "signature_hash": "e383ee4f7fd39c6977111f57a5647280c1abd899cbf91a87a846c8ce9c5488fa"
+        }
+      }
+    },
+    "component.wal": {
+      "signatures": {
+        "src::wal::WAL_CKPT_LOCK": {
+          "file": "src/wal.c",
+          "signature_hash": "735dc245086a2ce7e61578b2ea7fc78193717e319ff9bec840c6b8479931a838"
+        },
+        "src::wal::WAL_NREADER": {
+          "file": "src/wal.c",
+          "signature_hash": "c3aa66d07e6a0437797081f9286335d46820ee8e05975af74b4fe2711c2aadfd"
+        },
+        "src::wal::WAL_RECOVER_LOCK": {
+          "file": "src/wal.c",
+          "signature_hash": "e0caeb995c463d55ea700aa1b86616a71045edc82b136c0de41b4f50dad6560a"
+        },
+        "src::wal::WAL_WRITE_LOCK": {
+          "file": "src/wal.c",
+          "signature_hash": "fa1ce33af09d1c5f7aea85c113070a35328ac3f1bd4bba250949761915218e8e"
+        },
+        "src::wal::Wal": {
+          "file": "src/wal.c",
+          "signature_hash": "f073d4e0086f06745d13806c54495e6dd376c9bfd67577e444996088041add4e"
+        }
+      }
+    },
+    "component.wasm": {
+      "signatures": {
+        "ext::wasm::api::sqlite3-wasm::sqlite3__wasm_pstack_ptr": {
+          "file": "ext/wasm/api/sqlite3-wasm.c",
+          "signature_hash": "5830cb178ee2f3293902959be560c0c44bbe5b39b3052a94d518606b3103693b"
+        }
+      }
+    },
+    "interface.c_api": {
+      "signatures": {
+        "src::main::sqlite3_close_v2": {
+          "file": "src/main.c",
+          "signature_hash": "c9e4f8e98c75f6505631c37277ed967db9918f804470bcd6c03122bbaccd80f9"
+        },
+        "src::main::sqlite3_open_v2": {
+          "file": "src/main.c",
+          "signature_hash": "c56e1182fd664d2d3df170338d2805cf01d682d37faf575b56ae86420a0a0269"
+        }
+      }
+    },
+    "interface.changeset_format": {
+      "signatures": {
+        "ext::session::sqlite3session::sqlite3changeset_apply_v2": {
+          "file": "ext/session/sqlite3session.c",
+          "signature_hash": "2d374ca798480de07fdfaf90a8ad8ec431dd55e8bd14be05eebda19aea3aeb00"
+        }
+      }
+    },
+    "interface.database_file_format": {
+      "signatures": {
+        "src::btree::btreeInitPage": {
+          "file": "src/btree.c",
+          "signature_hash": "36b4b4d9d356f34071056a43abab95873ffa1687327f2bab184e0bf261275c5a"
+        },
+        "src::btree::lockBtree": {
+          "file": "src/btree.c",
+          "signature_hash": "ef64395f61206cf0db99b9e46eec16d5b8f86efe8c0215d7553269b60cd70602"
+        },
+        "src::btree::newDatabase": {
+          "file": "src/btree.c",
+          "signature_hash": "0db32c08ef60d75b29c4306908f2cfe8ef736574d118f4feb0f7b6816e7dc55b"
+        }
+      }
+    },
+    "interface.extension_abi": {
+      "signatures": {
+        "src::loadext::sqlite3Apis": {
+          "file": "src/loadext.c",
+          "signature_hash": "bc23b5f841eefbb4c93e2ad60513061ae351c6119681ee179fa2d5023c8b6aa1"
+        },
+        "src::sqlite3ext::sqlite3_api_routines": {
+          "file": "src/sqlite3ext.h",
+          "signature_hash": "16ddb87f5112f313144b26ae49061535172bb437339905e09e60707f26ec91c9"
+        }
+      }
+    },
+    "interface.pcache_methods": {
+      "signatures": {
+        "src::pcache1::pcache1Fetch": {
+          "file": "src/pcache1.c",
+          "signature_hash": "955ec89e64e0c5fd4a39fc02b7c63a101b8dfd86d31fd886ceb8ec80162fbc09"
+        },
+        "src::pcache1::sqlite3PCacheSetDefault": {
+          "file": "src/pcache1.c",
+          "signature_hash": "1076fe3b277cf274a474a5399852c61bb01228943138362845ae22f866479e46"
+        }
+      }
+    },
+    "interface.record_format": {
+      "signatures": {
+        "src::vdbeaux::sqlite3VdbeRecordCompare": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "8b6fefb307a3eb1d008b439be59688fa394fe603e19f758e6df4f2b84197a251"
+        },
+        "src::vdbeaux::sqlite3VdbeRecordUnpack": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "27f9aa3e024f74971090120576c2643be238db9c34b82af9d6ca976e0723ead0"
+        },
+        "src::vdbeaux::sqlite3VdbeSerialGet": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "50951409ccf8318f8324c7bf3fdfedadcc3a07bfe1eeffaf657a09f6107d1db6"
+        }
+      }
+    },
+    "interface.rollback_journal_format": {
+      "signatures": {
+        "src::pager::aJournalMagic": {
+          "file": "src/pager.c",
+          "signature_hash": "ea8670b263e69d56deb8757b8ae89f43774ba4bdee8582bd7ec40b04bd835591"
+        },
+        "src::pager::pager_playback_one_page": {
+          "file": "src/pager.c",
+          "signature_hash": "f93ce6e225b5b6abe48b060426441570c127b54048f83140638c3bce37d3a7da"
+        },
+        "src::pager::readJournalHdr": {
+          "file": "src/pager.c",
+          "signature_hash": "3e42baa92b279bf2840563a87b8ce96b890749101d7e858c797e23ad078fc554"
+        },
+        "src::pager::writeJournalHdr": {
+          "file": "src/pager.c",
+          "signature_hash": "3b361b6922b385658252b0a549f913546ccfbae799c3c5a2edd9b5b7a2ed0fc5"
+        }
+      }
+    },
+    "interface.sql_function_api": {
+      "signatures": {
+        "src::vdbeapi::sqlite3_result_text": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "2d886c4f11f14838e570a62c30df817463c65d4b2d16760f8283ac3da9c829c1"
+        },
+        "src::vdbeapi::sqlite3_value_text": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "a6e008ee9f9f7a33dc145948b32bd2342ecf25d759d4c1c19b389044b995dcf7"
+        }
+      }
+    },
+    "interface.vdbe_bytecode": {
+      "signatures": {
+        "src::vdbe::VdbeOp": {
+          "file": "src/vdbe.h",
+          "signature_hash": "8505cd1b481a199136dec64652308d1a666507b9daaaec238ccaf9cb4240ab55"
+        },
+        "src::vdbeaux::sqlite3VdbeAddOp3": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "e5bacfb56cd64543dfb4175ad34c9e864c69030e39c01859780f496b5f6e7213"
+        }
+      }
+    },
+    "interface.vfs_api": {
+      "signatures": {
+        "src::os::sqlite3OsOpen": {
+          "file": "src/os.c",
+          "signature_hash": "dc78c17f949866bb2e1239edb60d401e17fb66e7a4628c775e91bf137000ce80"
+        },
+        "src::os::sqlite3_vfs_find": {
+          "file": "src/os.c",
+          "signature_hash": "9b0a69705437189ee273ff2b89f64a612501eed4dca1045cd45d404cdf46fcdb"
+        },
+        "src::os::sqlite3_vfs_register": {
+          "file": "src/os.c",
+          "signature_hash": "7de9d0fa5dcabf63cb263e42406e8ea6700a32eaa8b583e1852ad0ab3474f390"
+        }
+      }
+    },
+    "interface.vtab_module_api": {
+      "signatures": {
+        "src::vtab::sqlite3_create_module_v2": {
+          "file": "src/vtab.c",
+          "signature_hash": "f2c922054c3b1d3f31acdf210373c8a187955def7aed6e80d59f273e92c10a10"
+        },
+        "src::vtab::sqlite3_declare_vtab": {
+          "file": "src/vtab.c",
+          "signature_hash": "e8b897698d45d0c04de6bf28e981063cf14514f53608ec8cdb2699409e13b148"
+        }
+      }
+    },
+    "interface.wal_file_format": {
+      "signatures": {
+        "src::wal::WAL_MAGIC": {
+          "file": "src/wal.c",
+          "signature_hash": "0cce84f7b3d37d52575c316aeae3e79fa332eefdc14617942d303e59922a8415"
+        },
+        "src::wal::walChecksumBytes": {
+          "file": "src/wal.c",
+          "signature_hash": "e0e7fab5a1466624d3aa93884dc78e9f4d207b5decfe9284127ae9008a2ad033"
+        },
+        "src::wal::walDecodeFrame": {
+          "file": "src/wal.c",
+          "signature_hash": "cfb99895a72a0600ba724b8c734c0ec99aab3103aae51d840135a3987a476527"
+        },
+        "src::wal::walEncodeFrame": {
+          "file": "src/wal.c",
+          "signature_hash": "a95a44b1ddf0acd994478b7bc113a9d011d8cdb2e8deeec780f5c4a8d09ea0e8"
+        }
+      }
+    },
+    "interface.wal_index_format": {
+      "signatures": {
+        "src::wal::WALINDEX_MAX_VERSION": {
+          "file": "src/wal.c",
+          "signature_hash": "88d2e90fb41aac293643eb7cc84311ca779602f66d712ed8e03d9d452b01f732"
+        },
+        "src::wal::WalCkptInfo": {
+          "file": "src/wal.c",
+          "signature_hash": "7985f276931c41a4e13833f02f1bbc783d1a437df9e93e634dd9de0b2ea25cd5"
+        },
+        "src::wal::WalIndexHdr": {
+          "file": "src/wal.c",
+          "signature_hash": "f2fd8dacd7a55effaf4919bd3120a9320664ceeff66c75377318144a5316620b"
+        },
+        "src::wal::walIndexWriteHdr": {
+          "file": "src/wal.c",
+          "signature_hash": "0d58f0ec376a29ecd69b75ae56dd9b3f0e659c42a7c2dfe4dff3bffa27e36cb1"
+        }
+      }
+    },
+    "state.page_cache::page_images": {
+      "signatures": {
+        "src::pcache::PGHDR_DIRTY": {
+          "file": "src/pcache.h",
+          "signature_hash": "ee9eef693b301dcc36e61df23317673995c1d4750d8584fe678f3de5d1b3ce13"
+        },
+        "src::pcache::PGHDR_DONT_WRITE": {
+          "file": "src/pcache.h",
+          "signature_hash": "bf730fc69acc9ae8fb24276e85acaa8f399a3cdde292f08bca7a7d78304a65ae"
+        },
+        "src::pcache::PGHDR_NEED_SYNC": {
+          "file": "src/pcache.h",
+          "signature_hash": "db1ffdcb9bce6dc9a99975e376c2022dd034277c2184e1e6f59f72e77ce183cb"
+        },
+        "src::pcache::PGHDR_WRITEABLE": {
+          "file": "src/pcache.h",
+          "signature_hash": "fc252adad84b2c32925671a6f2b1b919a3778570fe152e33422856550e1a3762"
+        },
+        "src::pcache::PgHdr": {
+          "file": "src/pcache.h",
+          "signature_hash": "7fd2014cc2daedc175277c9bb3b2300c838983aa9bbe9d2072d3c9663b480704"
+        }
+      }
+    },
+    "operation.backup::backup_step": {
+      "signatures": {
+        "src::backup::backupOnePage": {
+          "file": "src/backup.c",
+          "signature_hash": "17d7d2fd14bdc90a0b19e095487748cbdaced9ea219b126725f2be51dc416919"
+        },
+        "src::backup::sqlite3BackupRestart": {
+          "file": "src/backup.c",
+          "signature_hash": "cffda4954df1dcc9142ccc7f2955f124fb6bd02830cc7adb2ef756d27510d66f"
+        },
+        "src::backup::sqlite3BackupUpdate": {
+          "file": "src/backup.c",
+          "signature_hash": "e245c4700f1e802a31a05cf145d96cf492249534e9f30e53ab8e6c68281fd8a0"
+        },
+        "src::backup::sqlite3_backup_step": {
+          "file": "src/backup.c",
+          "signature_hash": "f3754c1e7886043775cfce0017f6f7e71bd34be1418b1303e1594cd95f7e281f"
+        }
+      },
+      "verifier_files": {
+        "test/backup.test": {
+          "content_hash": "1eec6abb1aeb699b8af112becfd7ec0fd2758eb01dc5cab0f27af39f71a20eba"
+        },
+        "test/backup2.test": {
+          "content_hash": "8d9009310bbb8110d7d9dd1e1ef3c07ec77cfc912c9a527bfc0daa4ecf20d1c0"
+        },
+        "test/backup_ioerr.test": {
+          "content_hash": "b67d773675af2632dafa810387edab6dc81c66050791e933a251843d53670f80"
+        }
+      }
+    },
+    "operation.backup::copy_file": {
+      "signatures": {
+        "src::backup::sqlite3BtreeCopyFile": {
+          "file": "src/backup.c",
+          "signature_hash": "0c816705d339823906eb04ec79b14f7e24e0ca7adedde0adea9c621942fbba12"
+        }
+      },
+      "verifier_files": {
+        "test/vacuum.test": {
+          "content_hash": "e0587be296d5ede8978bd3cca379340789f6d07f8db8cf15f9ad9353fa64209e"
+        }
+      }
+    },
+    "operation.btree::allocate_page": {
+      "signatures": {
+        "src::btree::allocateBtreePage": {
+          "file": "src/btree.c",
+          "signature_hash": "3b404ed77e9d139b1628172931f355d26d27259daa8aaf3045fb6b355c1f6191"
+        },
+        "src::btree::ptrmapPut": {
+          "file": "src/btree.c",
+          "signature_hash": "d49b52a946e7d80eaf12ed6847d8744813f199067972549ec69f95463e172c8d"
+        }
+      },
+      "verifier_files": {
+        "test/autovacuum.test": {
+          "content_hash": "f5fe2794e12120d601e3a9d66906370b2bf94f3966141e1a3e81b770dc9db24c"
+        },
+        "test/corrupt7.test": {
+          "content_hash": "6ef4a837d721da5f74fc8ed19405020a3c5710856762c1448b7790a867b2757a"
+        }
+      }
+    },
+    "operation.btree::balance": {
+      "signatures": {
+        "src::btree::balance": {
+          "file": "src/btree.c",
+          "signature_hash": "3642e4deee4d2479caec652278a1303b0d235bf9ca76058029c5576481c66f12"
+        },
+        "src::btree::balance_deeper": {
+          "file": "src/btree.c",
+          "signature_hash": "342908638673a4e9db50852e1204bb63b47d233cb3383575f1b6c1b1da50ab06"
+        },
+        "src::btree::balance_nonroot": {
+          "file": "src/btree.c",
+          "signature_hash": "e93c0af77471d77d10bec5e7bc2f06c73b7e6fa551fe2914eab02ff5d07e9923"
+        },
+        "src::btree::balance_quick": {
+          "file": "src/btree.c",
+          "signature_hash": "e19bd49155ebd842d05b4bc8b077adc908c58f593678553ef0ce208758e1de5e"
+        },
+        "src::btree::defragmentPage": {
+          "file": "src/btree.c",
+          "signature_hash": "3e475c2a0699cc3becc871fc7787e976aafbce701eb91a8066e4baec38b38d36"
+        }
+      },
+      "verifier_files": {
+        "test/btree02.test": {
+          "content_hash": "eabfa3363644bed4b82b89c9b7ff82fa4d0b4a39ab98919652dde1854ed5d01d"
+        },
+        "test/corruptE.test": {
+          "content_hash": "bdca13873956c5c8b582a224ceb2737fa0f95c2a0877692e4b2ec38a1542cf03"
+        }
+      }
+    },
+    "operation.btree::begin_trans": {
+      "signatures": {
+        "src::btree::btreeInvokeBusyHandler": {
+          "file": "src/btree.c",
+          "signature_hash": "3781ade82361b76afed42f971280d8c514929758c8366cf343c234948b0e436b"
+        },
+        "src::btree::lockBtree": {
+          "file": "src/btree.c",
+          "signature_hash": "ef64395f61206cf0db99b9e46eec16d5b8f86efe8c0215d7553269b60cd70602"
+        },
+        "src::btree::sqlite3BtreeBeginTrans": {
+          "file": "src/btree.c",
+          "signature_hash": "52594b9db3d78b388107ef2f513b4a522eb34b7f02621a4578df1be36e7fd221"
+        }
+      },
+      "verifier_files": {
+        "test/btree01.test": {
+          "content_hash": "d90049d93ecc63bce7f036c169b033b35e980c8e1badd2187f603ef3ccf47783"
+        },
+        "test/busy.test": {
+          "content_hash": "98a8a5fed7c0847cfbd2585abc574016ee23efeed6487c647e174ddfd6601d6c"
+        },
+        "test/corrupt.test": {
+          "content_hash": "698764ba67ad477ee9a28114640d2f35677242c065d673f8381e4db8a4daa073"
+        }
+      }
+    },
+    "operation.btree::commit": {
+      "signatures": {
+        "src::btree::autoVacuumCommit": {
+          "file": "src/btree.c",
+          "signature_hash": "473b26e488d86f6e9e894507ae65bfa14e585e77057f7cedb5b11308ef1b20a5"
+        },
+        "src::btree::btreeEndTransaction": {
+          "file": "src/btree.c",
+          "signature_hash": "17563f5457e7c304087f9353d861277ac11c89997a877c924731f46c268f21ca"
+        },
+        "src::btree::sqlite3BtreeCommitPhaseOne": {
+          "file": "src/btree.c",
+          "signature_hash": "8713b03c9c66ba4819a85bbd2008f78071430092a05d78312d17d4957cbac1ed"
+        },
+        "src::btree::sqlite3BtreeCommitPhaseTwo": {
+          "file": "src/btree.c",
+          "signature_hash": "f5034bb7f3adcaa2891f0575c8855335fb0a552e5258813099e663ebd77abdc6"
+        }
+      },
+      "verifier_files": {
+        "test/autovacuum.test": {
+          "content_hash": "f5fe2794e12120d601e3a9d66906370b2bf94f3966141e1a3e81b770dc9db24c"
+        },
+        "test/trans.test": {
+          "content_hash": "47d36a8036695a125ed4127e4e7c8cf0d3f0c3ad16186e9a73ed1d5c2195714b"
+        }
+      }
+    },
+    "operation.btree::create_drop_table": {
+      "signatures": {
+        "src::btree::btreeCreateTable": {
+          "file": "src/btree.c",
+          "signature_hash": "f930cd276ddeb0391d9b8c1eb8a5714cad7f2ec5437d6ff264250ff004765980"
+        },
+        "src::btree::sqlite3BtreeClearTable": {
+          "file": "src/btree.c",
+          "signature_hash": "f3b5c860973472f61226bbc2d969604520b0f6ee7981724c55a3ef3e9d39a163"
+        },
+        "src::btree::sqlite3BtreeCreateTable": {
+          "file": "src/btree.c",
+          "signature_hash": "0d609ec577f7dbf47eedf0abadaea9b4ec099c3048b04b6929ee8d7ffc9f0c9d"
+        },
+        "src::btree::sqlite3BtreeDropTable": {
+          "file": "src/btree.c",
+          "signature_hash": "1177079bbacc6bfe38d762f2cdc7071149e9a72051e48e989523ef404a357aff"
+        }
+      },
+      "verifier_files": {
+        "test/autovacuum.test": {
+          "content_hash": "f5fe2794e12120d601e3a9d66906370b2bf94f3966141e1a3e81b770dc9db24c"
+        },
+        "test/table.test": {
+          "content_hash": "b498992fd6147c3044a73bc4cacd57bfab5cd633a7da9ee4c22c1a51fe094203"
+        }
+      }
+    },
+    "operation.btree::cursor_open": {
+      "signatures": {
+        "src::btree::sqlite3BtreeCursor": {
+          "file": "src/btree.c",
+          "signature_hash": "dfb51c3caf1c25de0985264db89e862c17a6035955cfdef9f2c7a7b9104b1e74"
+        },
+        "src::btree::sqlite3BtreeLockTable": {
+          "file": "src/btree.c",
+          "signature_hash": "12419bac50f64ae2678449e3e1652972002a74602e5865a62672015e42f2fca0"
+        }
+      },
+      "verifier_files": {
+        "test/btree01.test": {
+          "content_hash": "d90049d93ecc63bce7f036c169b033b35e980c8e1badd2187f603ef3ccf47783"
+        }
+      }
+    },
+    "operation.btree::delete": {
+      "signatures": {
+        "src::btree::clearCellOverflow": {
+          "file": "src/btree.c",
+          "signature_hash": "b171b6a1f4b464c43ff0756e7e0b0641cf2dfe7f10c9eea66a6a9ade7512db83"
+        },
+        "src::btree::dropCell": {
+          "file": "src/btree.c",
+          "signature_hash": "bbb3b5ad51bbdfe1ef255be640672a70c7dbaeb9b97e242a1559121583683304"
+        },
+        "src::btree::sqlite3BtreeDelete": {
+          "file": "src/btree.c",
+          "signature_hash": "68438120f2fe0cd6c70d0d7d8264b38ca1d02ea9dd69e7ba31ea2214a53aecd3"
+        }
+      },
+      "verifier_files": {
+        "test/delete.test": {
+          "content_hash": "3701ddb120f119e05392e746b1d64f4a7f7b9fc2ff18ac02b27c6e63095ad1f4"
+        },
+        "test/delete4.test": {
+          "content_hash": "2d8ada712ec3c335eed4161f1ee62f516ef6be523ac2b5e41bbc3cce1d2d72ae"
+        }
+      }
+    },
+    "operation.btree::enter_mutex": {
+      "signatures": {
+        "src::btmutex::btreeEnterAll": {
+          "file": "src/btmutex.c",
+          "signature_hash": "6a0acd916adcdaeca4aadd700920e0175dd777462233c70d8cebfbde9a85f258"
+        },
+        "src::btmutex::btreeLockCarefully": {
+          "file": "src/btmutex.c",
+          "signature_hash": "059f8bc008c96d19409691fb6205af71890e6b0aa4a4976777abc4f83cd9a947"
+        },
+        "src::btmutex::lockBtreeMutex": {
+          "file": "src/btmutex.c",
+          "signature_hash": "e66ece81b63b4df4b4dc91601933f2e5aea28215404acb4d0fc668fd39ad4e2a"
+        }
+      },
+      "verifier_files": {
+        "test/shared3.test": {
+          "content_hash": "fe337f342c0dbde9f7d9019dc4de16ae31b47a0149ccc4c2c82f180a6caeb099"
+        },
+        "test/thread002.test": {
+          "content_hash": "170577ef04fe97554c6d744b86e48198058397e03dcd4118fb3e46baa09bb8ec"
+        }
+      }
+    },
+    "operation.btree::free_page": {
+      "signatures": {
+        "src::btree::freePage2": {
+          "file": "src/btree.c",
+          "signature_hash": "908f0600c0a8fa719be1c1ec27c7dfb0ed4b7c6337f1b7f288fdd2fecdae16ad"
+        }
+      },
+      "verifier_files": {
+        "test/corrupt8.test": {
+          "content_hash": "f7125d26c77e555198b21d8fc1238e62bb1fc4a84d41dc47c3b9df2c09d64812"
+        },
+        "test/securedel.test": {
+          "content_hash": "23661cc5355c037a558cf09dd6aedf46479c461c3d24d309d71eb25b06a98cc4"
+        }
+      }
+    },
+    "operation.btree::incremental_vacuum": {
+      "signatures": {
+        "src::btree::incrVacuumStep": {
+          "file": "src/btree.c",
+          "signature_hash": "cfbff99a9e777a9748cafe1b322ec18b108d0bd2417b1624e224b219ee8afd1b"
+        },
+        "src::btree::ptrmapGet": {
+          "file": "src/btree.c",
+          "signature_hash": "6ed7286cab2a83e6eea8b30e991a7986cdd958dcbc4e5239bbbf06e8d630a9ad"
+        },
+        "src::btree::relocatePage": {
+          "file": "src/btree.c",
+          "signature_hash": "55e37e86ece9fae364674eac4ae182b7b1b23b3415902bd2282530889534b785"
+        },
+        "src::btree::sqlite3BtreeIncrVacuum": {
+          "file": "src/btree.c",
+          "signature_hash": "ceca5081c7291af2914ffc648fe2c4b2162aeaab168749fedae9a0f2caf1d855"
+        }
+      },
+      "verifier_files": {
+        "test/incrvacuum.test": {
+          "content_hash": "aacef08a75f11fcb1c47c03f57be1148ee1cab77f470ecf653152339f8dd374d"
+        },
+        "test/incrvacuum2.test": {
+          "content_hash": "5c6aa996d7aed883eec0d7894c29e543bc4ea9c20dbce61b69c30bb9c608c936"
+        }
+      }
+    },
+    "operation.btree::insert": {
+      "signatures": {
+        "src::btree::btreeOverwriteCell": {
+          "file": "src/btree.c",
+          "signature_hash": "2f92d5b903e3307806787a4ab7097dec9e7cc464ac5301600de86d4a29c56455"
+        },
+        "src::btree::fillInCell": {
+          "file": "src/btree.c",
+          "signature_hash": "643e4f46f614bcd2fdd348fa01713d24713a8ff87ca7da4c6d7ae25568ada517"
+        },
+        "src::btree::insertCell": {
+          "file": "src/btree.c",
+          "signature_hash": "64fda668bfbb85b41e95feeef28297437a8f6bd2a71cce392b877883a7416ab7"
+        },
+        "src::btree::sqlite3BtreeInsert": {
+          "file": "src/btree.c",
+          "signature_hash": "a7b3093bc92134ddb89cac1acc9567f06139a9bab0acc04ae704390cf7f92b4f"
+        }
+      },
+      "verifier_files": {
+        "test/bigrow.test": {
+          "content_hash": "e1c4f41a3090c83743f3ce2cd7b2325291bb11c39868d412ad9eb43bd0cc5dd9"
+        },
+        "test/btree01.test": {
+          "content_hash": "d90049d93ecc63bce7f036c169b033b35e980c8e1badd2187f603ef3ccf47783"
+        }
+      }
+    },
+    "operation.btree::integrity_check": {
+      "signatures": {
+        "src::btree::checkPtrmap": {
+          "file": "src/btree.c",
+          "signature_hash": "6d9d7be6024b214880f9452b4aa16987a22394e44ff11daf73aef22a3a602caf"
+        },
+        "src::btree::checkTreePage": {
+          "file": "src/btree.c",
+          "signature_hash": "2469eb4b9d7532a15ff37d9019bd31258dc4f48224a692109ef376713206787f"
+        },
+        "src::btree::sqlite3BtreeIntegrityCheck": {
+          "file": "src/btree.c",
+          "signature_hash": "76d4afc01cb01c15a8dcdb9354f1c633a3b557b3a95266eec55fbf0eae2c88ff"
+        }
+      },
+      "verifier_files": {
+        "test/corrupt.test": {
+          "content_hash": "698764ba67ad477ee9a28114640d2f35677242c065d673f8381e4db8a4daa073"
+        },
+        "test/pragma.test": {
+          "content_hash": "cc79cdf7b75d844810814c5ae9a655ff7c03f68fb32df9f068aaf34f99746db4"
+        }
+      }
+    },
+    "operation.btree::open": {
+      "signatures": {
+        "src::btree::sqlite3BtreeClose": {
+          "file": "src/btree.c",
+          "signature_hash": "651f71eaa0f2a82eb283cb53ddbb464791cf6adbe8cc896d8fd0a168710ce574"
+        },
+        "src::btree::sqlite3BtreeOpen": {
+          "file": "src/btree.c",
+          "signature_hash": "c4a6619f82cb4fbc7e23498d14117191ec7c3e36c4eed2b774b8c0d357e6abce"
+        }
+      },
+      "verifier_files": {
+        "test/btree01.test": {
+          "content_hash": "d90049d93ecc63bce7f036c169b033b35e980c8e1badd2187f603ef3ccf47783"
+        },
+        "test/shared.test": {
+          "content_hash": "ca964704aa3799d43215a07abf0091ad71714644f5d4232faacd1ee673a1253a"
+        }
+      }
+    },
+    "operation.btree::read_payload": {
+      "signatures": {
+        "src::btree::accessPayload": {
+          "file": "src/btree.c",
+          "signature_hash": "a0bbf38885f33f0bc8a250eaa6af729222c343fd68d26da0089ca90ed8cd5ae1"
+        },
+        "src::btree::getOverflowPage": {
+          "file": "src/btree.c",
+          "signature_hash": "2053efbd306d4801f10e3168c43cfb88cfbc62dda0e5d59dcc438595dd9cb897"
+        },
+        "src::btree::sqlite3BtreePayload": {
+          "file": "src/btree.c",
+          "signature_hash": "fb743fe763b8fed87cdf3b13aa41f76800cdf50087cc7f8914063ac2ad54c25d"
+        }
+      },
+      "verifier_files": {
+        "test/bigrow.test": {
+          "content_hash": "e1c4f41a3090c83743f3ce2cd7b2325291bb11c39868d412ad9eb43bd0cc5dd9"
+        },
+        "test/corrupt2.test": {
+          "content_hash": "8e36bcf9fe84b39ed134cc923d20037948e825ea3595ec0d4aae716473f08475"
+        }
+      }
+    },
+    "operation.btree::rollback": {
+      "signatures": {
+        "src::btree::sqlite3BtreeRollback": {
+          "file": "src/btree.c",
+          "signature_hash": "3c2f14f8f1beea0ca0f2590e2736af0d1169ba0b890751ed3293be91c08d361a"
+        },
+        "src::btree::sqlite3BtreeTripAllCursors": {
+          "file": "src/btree.c",
+          "signature_hash": "9132fc71b4c1868870c7732e0f245a996c47eea4fab1de1886c41a4b051688c2"
+        }
+      },
+      "verifier_files": {
+        "test/rollback.test": {
+          "content_hash": "b04013474fa7065fa0dc2bcf2c2718d7f1d80f3f27defa8e00c29d278fc1cfc0"
+        },
+        "test/rollback2.test": {
+          "content_hash": "ceec37dff0722a6d52fd8fe96e0fe69b423317cf1130dd368e23422054d33370"
+        }
+      }
+    },
+    "operation.btree::save_cursors": {
+      "signatures": {
+        "src::btree::saveAllCursors": {
+          "file": "src/btree.c",
+          "signature_hash": "d6d24172e1bdb4b897bc6e47b800dc7b3e76dec0128749c36f9a7ad07c2b4ccc"
+        },
+        "src::btree::saveCursorPosition": {
+          "file": "src/btree.c",
+          "signature_hash": "10b11224b0a362001c4f2d97369843559dd2e2e0090d78281b01b0b340ef048c"
+        }
+      },
+      "verifier_files": {
+        "test/btree02.test": {
+          "content_hash": "eabfa3363644bed4b82b89c9b7ff82fa4d0b4a39ab98919652dde1854ed5d01d"
+        },
+        "test/delete4.test": {
+          "content_hash": "2d8ada712ec3c335eed4161f1ee62f516ef6be523ac2b5e41bbc3cce1d2d72ae"
+        }
+      }
+    },
+    "operation.btree::savepoint": {
+      "signatures": {
+        "src::btree::sqlite3BtreeBeginStmt": {
+          "file": "src/btree.c",
+          "signature_hash": "dc0eb47d0179d881c62f532749f7e3b941bba8c7a983fbcd13a450ac2b670706"
+        },
+        "src::btree::sqlite3BtreeSavepoint": {
+          "file": "src/btree.c",
+          "signature_hash": "7b73a774f4d10744ede66d9680059732a8d6bcfc77e12795d34ef6ce36507a2e"
+        }
+      },
+      "verifier_files": {
+        "test/savepoint.test": {
+          "content_hash": "e30774f25952bcad84c1eff7645e1ffa6365bda2e650c6ccda8a60e0b6184d79"
+        },
+        "test/savepoint6.test": {
+          "content_hash": "f6657db9697826cfd345e2a89c008fc7231cf0b1e3bc5285b5e9bcdf1ee06c3c"
+        }
+      }
+    },
+    "operation.btree::seek": {
+      "signatures": {
+        "src::btree::btreeRestoreCursorPosition": {
+          "file": "src/btree.c",
+          "signature_hash": "58bcbe7c5e16a1aaba63807649a3803255c7b1621c35fb22361f38809b18db6e"
+        },
+        "src::btree::moveToChild": {
+          "file": "src/btree.c",
+          "signature_hash": "574f50570f1c76c4133993ca5b60f202018612b9f0f568cef242371ab833b7ba"
+        },
+        "src::btree::moveToRoot": {
+          "file": "src/btree.c",
+          "signature_hash": "fdb39919b744bfff7f03f370571de32cb04d8a0218a958237a069d71dcb4d6a5"
+        },
+        "src::btree::sqlite3BtreeIndexMoveto": {
+          "file": "src/btree.c",
+          "signature_hash": "22041e630d71c286c8cb9663d10f35709bbeb9a7429f33f19939ba0c3591d5a8"
+        },
+        "src::btree::sqlite3BtreeNext": {
+          "file": "src/btree.c",
+          "signature_hash": "445b5503e5d18156d7bd3f3fd806e0eca056f8772ade833ae5615b9bccc27d65"
+        },
+        "src::btree::sqlite3BtreePrevious": {
+          "file": "src/btree.c",
+          "signature_hash": "a2df1858a59dca891621b57c9a8d06e24b1851a920c83d860252fdba2e63111c"
+        },
+        "src::btree::sqlite3BtreeTableMoveto": {
+          "file": "src/btree.c",
+          "signature_hash": "89c60189abc523e33929a3546a4deca891a07bb707f4095294fe1426887f85ac"
+        }
+      },
+      "verifier_files": {
+        "test/btree02.test": {
+          "content_hash": "eabfa3363644bed4b82b89c9b7ff82fa4d0b4a39ab98919652dde1854ed5d01d"
+        },
+        "test/corruptD.test": {
+          "content_hash": "b2f6707104c1f0847ca55bf63a9b8310550e32292f7107c4c315db89245f6751"
+        }
+      }
+    },
+    "operation.btree::shared_cache_lock": {
+      "signatures": {
+        "src::btree::clearAllSharedCacheTableLocks": {
+          "file": "src/btree.c",
+          "signature_hash": "f532bd19c059dc0016cd3355a44ca061b8b8e16b8b71c7cea68576355ebd88fc"
+        },
+        "src::btree::querySharedCacheTableLock": {
+          "file": "src/btree.c",
+          "signature_hash": "a6082a780e2ee0bbf48c0ae3424164fbfbba2abb8b0679169fdcf8247257750d"
+        },
+        "src::btree::setSharedCacheTableLock": {
+          "file": "src/btree.c",
+          "signature_hash": "8537965722d162c27d4bfceec2126b553f69f8acb275914b4dd5ef0bb43bf2b5"
+        }
+      },
+      "verifier_files": {
+        "test/shared2.test": {
+          "content_hash": "32f39980f288d8c477b37b0d9095cba15140465f4e7b20083c4dcd924fff561e"
+        },
+        "test/sharedlock.test": {
+          "content_hash": "85abe55fe208dee81021f18f73044b7d573334da3c72a09d155c8c1148a2a417"
+        }
+      }
+    },
+    "operation.builtin_functions::register_builtins": {
+      "signatures": {
+        "src::func::sqlite3RegisterBuiltinFunctions": {
+          "file": "src/func.c",
+          "signature_hash": "604ae64fc5c67f099e2f9cdb4b508fa654c17b4fa6c4ca2d1b6db4c6b2c6f341"
+        }
+      },
+      "verifier_files": {
+        "test/date.test": {
+          "content_hash": "81e4f4be7aafb5337ff20f3ef829e53c9cc373b10076a035ab6fa104894cf865"
+        },
+        "test/func.test": {
+          "content_hash": "f1dbe1bec6189e66a7cbf7f10e8b14f8d92a0774ac7c0c88d6d5f7b462be5583"
+        },
+        "test/json101.test": {
+          "content_hash": "8b560e44f748cf2de98e0f34cd445b4ab255c7cfb2e6825937268d608a3884ee"
+        }
+      }
+    },
+    "operation.c_api::busy_handler": {
+      "signatures": {
+        "src::main::sqlite3InvokeBusyHandler": {
+          "file": "src/main.c",
+          "signature_hash": "4afea4bbf709a28a5eb0b0179e3dcc411152e9c6124e28e7e0217c5e36092575"
+        },
+        "src::main::sqlite3_busy_handler": {
+          "file": "src/main.c",
+          "signature_hash": "49e0b4144259d3b5b8ec9150c2f3ebbe23a240f5c08f3aec87fddc032d6e9eca"
+        }
+      },
+      "verifier_files": {
+        "test/busy.test": {
+          "content_hash": "98a8a5fed7c0847cfbd2585abc574016ee23efeed6487c647e174ddfd6601d6c"
+        },
+        "test/lock.test": {
+          "content_hash": "d2bb117dc8286648b704418c37eb98aad60dde3dde0a84c4dc69554f8ee27e1b"
+        }
+      }
+    },
+    "operation.c_api::close": {
+      "signatures": {
+        "src::main::sqlite3Close": {
+          "file": "src/main.c",
+          "signature_hash": "2c8640176e38c3f41c87e9652d527e0150a9ab84ff1d45c57adfc87d692dec31"
+        },
+        "src::main::sqlite3LeaveMutexAndCloseZombie": {
+          "file": "src/main.c",
+          "signature_hash": "94b037e58e9152efd4a867582bdf24c67e115e50b90dccbf82b49044173d55c9"
+        },
+        "src::main::sqlite3_close_v2": {
+          "file": "src/main.c",
+          "signature_hash": "c9e4f8e98c75f6505631c37277ed967db9918f804470bcd6c03122bbaccd80f9"
+        }
+      },
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        },
+        "test/close.test": {
+          "content_hash": "304548939b027d34a501ea8d14a6791defcce188f2fa6e5ab2af7010f970fd39"
+        }
+      }
+    },
+    "operation.c_api::create_function": {
+      "signatures": {
+        "src::main::createCollation": {
+          "file": "src/main.c",
+          "signature_hash": "7512342a698c46a4949aee5e6620e6ead6cfb0ef7b2436d8f788e43d1f759fe1"
+        },
+        "src::main::sqlite3CreateFunc": {
+          "file": "src/main.c",
+          "signature_hash": "5dcd515735c361a3cde8b604c04fabaeb3df2a8e262c02041840258a00661552"
+        },
+        "src::main::sqlite3_create_function_v2": {
+          "file": "src/main.c",
+          "signature_hash": "240c32ca5af3f90e809f79d102da41008699ab37585b84c0ab8c6bde736634ec"
+        }
+      },
+      "verifier_files": {
+        "test/collate1.test": {
+          "content_hash": "21b39afe55122d6743fbad1177308d86e2828c0c5226798208de1da6241efce6"
+        },
+        "test/func.test": {
+          "content_hash": "f1dbe1bec6189e66a7cbf7f10e8b14f8d92a0774ac7c0c88d6d5f7b462be5583"
+        }
+      }
+    },
+    "operation.c_api::exec": {
+      "signatures": {
+        "src::legacy::sqlite3_exec": {
+          "file": "src/legacy.c",
+          "signature_hash": "636e43ecf307bff950e0773d6c392a7f19cb649d147ce4dc72046560ccc7630e"
+        },
+        "src::table::sqlite3_get_table": {
+          "file": "src/table.c",
+          "signature_hash": "914aaa3d7932deace2fa5b5b09e446396956839a7da0b2e0dd49c9f3629686e2"
+        }
+      },
+      "verifier_files": {
+        "test/capi2.test": {
+          "content_hash": "190f810696e55a77b5e4efb6d8fdb0bd267ddbdbae56b0005ac151bf1e3b5d52"
+        },
+        "test/tableapi.test": {
+          "content_hash": "360d4f0643087b7d4992a866e1b8762374e4c4862e721e6b9104b129ea885d1f"
+        }
+      }
+    },
+    "operation.c_api::initialize": {
+      "signatures": {
+        "src::main::sqlite3_config": {
+          "file": "src/main.c",
+          "signature_hash": "e5a6e90ff8c5f462d573c21d5cdd7c3d16ff97dcd85ecccbee8efd2727e7ec68"
+        },
+        "src::main::sqlite3_initialize": {
+          "file": "src/main.c",
+          "signature_hash": "252d4452f3659b9342a0348cddec7206f0d29094cd4926b7bc80d7702534a3be"
+        },
+        "src::main::sqlite3_shutdown": {
+          "file": "src/main.c",
+          "signature_hash": "18140056cc877b3307af67f94a5c6e45ebca301f4930abf83805b6bda8f2ca45"
+        }
+      },
+      "verifier_files": {
+        "test/memsubsys1.test": {
+          "content_hash": "12d0beaf965117560b299c5f6bc004ce06a4aa0293e1907690f2cbd2f76aa3a4"
+        },
+        "test/mutex1.test": {
+          "content_hash": "9035e3594a0c6fab4e1d0a9465934a1af1e8e1197cc27056d605ee73f5e5529e"
+        }
+      }
+    },
+    "operation.c_api::interrupt": {
+      "signatures": {
+        "src::main::sqlite3_interrupt": {
+          "file": "src/main.c",
+          "signature_hash": "897498756e9dcc7614f95d6e1dbb7066b92add597ecd13b5a6a5bd2b603ae8ce"
+        }
+      },
+      "verifier_files": {
+        "test/interrupt.test": {
+          "content_hash": "6d1fbe7572c1a8dc997bdc1a3aa0e53e515925a942c0ed04b1148754fbed74f8"
+        },
+        "test/interrupt2.test": {
+          "content_hash": "dd35310044a54b08d62afad9c40a16e310dcb5cfff60bba1da8df8f74724c435"
+        }
+      }
+    },
+    "operation.c_api::limits_and_errors": {
+      "signatures": {
+        "src::main::sqlite3_errmsg": {
+          "file": "src/main.c",
+          "signature_hash": "129862a19955705c7e3ccc90c743bcb8e69e04ee0e4750cdac07cde34e553cb9"
+        },
+        "src::main::sqlite3_limit": {
+          "file": "src/main.c",
+          "signature_hash": "ff17db9952210633a204d9fe5ff4ab763d2dd6c9eb64fbc18524c81d5af6fcd6"
+        },
+        "src::status::sqlite3_db_status": {
+          "file": "src/status.c",
+          "signature_hash": "6a272b4b2be769215ae39bf9f530ed0aea9492e9096863f469a17eeffd676a9b"
+        }
+      },
+      "verifier_files": {
+        "test/dbstatus.test": {
+          "content_hash": "d0485b77ecf0119073fb192c7c8101ee82acfc1849da5bce8e17b497f06f98ed"
+        },
+        "test/sqllimits1.test": {
+          "content_hash": "821b8a7aeb07f22908511bf07a3afd85fc0d0d37392ad55e7372151a13d146ed"
+        }
+      }
+    },
+    "operation.c_api::load_extension": {
+      "signatures": {
+        "src::loadext::sqlite3AutoExtList": {
+          "file": "src/loadext.c",
+          "signature_hash": "d1cfb12e18c4b4d2a92a89257d0fd867ba603937ad6fa6c782494a0e405e63cf"
+        },
+        "src::loadext::sqlite3LoadExtension": {
+          "file": "src/loadext.c",
+          "signature_hash": "f0b80b66967af71a2301dd9bbff332e3c15394a0d54999abbf659061880a3826"
+        },
+        "src::loadext::sqlite3_load_extension": {
+          "file": "src/loadext.c",
+          "signature_hash": "5fab00ce324e5dfbc02235e47db5781b8c32ccb2c85b20615f1d0a0e4b36700f"
+        }
+      },
+      "verifier_files": {
+        "test/loadext.test": {
+          "content_hash": "3f0dec774212ed8ca1c58d9100ac3506e7713a563509d410511d0a5a35c9891f"
+        },
+        "test/loadext2.test": {
+          "content_hash": "2b5c214e6b5fcf647e595ff699c23898b90cab0413a7f4ac6b01dc5af4144a33"
+        }
+      }
+    },
+    "operation.c_api::open": {
+      "signatures": {
+        "src::main::openDatabase": {
+          "file": "src/main.c",
+          "signature_hash": "0a037c87be9940d00e20d6d4a4e51b681e77b448e974a85c4134e4a76cecf07c"
+        },
+        "src::main::sqlite3_open_v2": {
+          "file": "src/main.c",
+          "signature_hash": "c56e1182fd664d2d3df170338d2805cf01d682d37faf575b56ae86420a0a0269"
+        }
+      },
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        },
+        "test/e_uri.test": {
+          "content_hash": "cd3025c2190ef2fe2d6edd3903e4ba39e82c6af90514ba649332ace29c0a3a17"
+        }
+      }
+    },
+    "operation.c_api::rollback_all": {
+      "signatures": {
+        "src::main::sqlite3RollbackAll": {
+          "file": "src/main.c",
+          "signature_hash": "2e15769a2fb953f783e47e1ef2240de0f43342954de1f2a90c898b5f314b6aec"
+        }
+      },
+      "verifier_files": {
+        "test/capi3e.test": {
+          "content_hash": "8122d8ccb4e44b7f0f249d2aad5dff32fcfb5575e03d09a6d784ab9888208b1e"
+        },
+        "test/rollback.test": {
+          "content_hash": "b04013474fa7065fa0dc2bcf2c2718d7f1d80f3f27defa8e00c29d278fc1cfc0"
+        }
+      }
+    },
+    "operation.c_api::wal_autocheckpoint_hook": {
+      "signatures": {
+        "src::main::sqlite3WalDefaultHook": {
+          "file": "src/main.c",
+          "signature_hash": "0778e34a3ca39d2e3af1ed76946843d30550ae39346351b7dd0498d630488bfe"
+        },
+        "src::main::sqlite3_wal_hook": {
+          "file": "src/main.c",
+          "signature_hash": "5746382001d165781c76befd8d424f5c01ef9f22234c65be02deeb14d0607c3d"
+        }
+      },
+      "verifier_files": {
+        "test/e_walauto.test": {
+          "content_hash": "021dfa5157b8fd0049e46945edd28198d600a3122ee030bf7d575753f749229f"
+        },
+        "test/walhook.test": {
+          "content_hash": "7234a2d6c32d83765e0c2c0122164e077452e385c95c7e48b841edfda4f59ce8"
+        }
+      }
+    },
+    "operation.c_api::wal_checkpoint": {
+      "signatures": {
+        "src::main::sqlite3Checkpoint": {
+          "file": "src/main.c",
+          "signature_hash": "40e76adaba2a98378f440b54739fb4af2688851a65ef4061ae62c6bbc720727a"
+        },
+        "src::main::sqlite3_wal_checkpoint_v2": {
+          "file": "src/main.c",
+          "signature_hash": "761e746bc19788690f3569a4897b6a57eab59679ddac2201614ff873793ec61d"
+        }
+      },
+      "verifier_files": {
+        "test/e_walckpt.test": {
+          "content_hash": "47c9f8d0bc2c62f8f16ed9dec015b10a3e9d2fc513ad8617d21eb124ca96a83d"
+        },
+        "test/wal5.test": {
+          "content_hash": "2b13cd28ed73edec2c03504086606cc4d3e4f1bad7660dbd484f3b97ff4157f9"
+        }
+      }
+    },
+    "operation.codegen::code_dml": {
+      "signatures": {
+        "src::build::sqlite3MayAbort": {
+          "file": "src/build.c",
+          "signature_hash": "d770a5ac324e5e64f19a5d0a3efc88f92037a9973f58a4b3d860c631eae8781a"
+        },
+        "src::build::sqlite3MultiWrite": {
+          "file": "src/build.c",
+          "signature_hash": "f2947c93225b7ec110e00f3bb65026aebdc2985f68e68ccdc291fa3ff72b8c8a"
+        },
+        "src::delete::sqlite3DeleteFrom": {
+          "file": "src/delete.c",
+          "signature_hash": "eb7718f1b8f8931d6f892792c1e78a79e8dbcfada4d95f69d5f1fd5d4dee6770"
+        },
+        "src::delete::sqlite3GenerateRowDelete": {
+          "file": "src/delete.c",
+          "signature_hash": "2679428386253f25b3f8666b1d5a27391adf51993034dd66b89f6b9d54ee74c1"
+        },
+        "src::insert::sqlite3CompleteInsertion": {
+          "file": "src/insert.c",
+          "signature_hash": "b294a196f2fec052493771dd89259b13c0f4073c3a3dcad8d384076aa44bea5e"
+        },
+        "src::insert::sqlite3GenerateConstraintChecks": {
+          "file": "src/insert.c",
+          "signature_hash": "91e7483d5d80abdd525acd649413e8470d69720d1a7d9b204758ee9b502f918d"
+        },
+        "src::insert::sqlite3Insert": {
+          "file": "src/insert.c",
+          "signature_hash": "ac28b6856454c87cbb20d3f197adea6e27429449ec54b328b0d4547ce35e3432"
+        },
+        "src::update::sqlite3Update": {
+          "file": "src/update.c",
+          "signature_hash": "c835025fe15c9bb7779b07cc1288ec577eca407e140ce1681989d409b0d51b1c"
+        },
+        "src::upsert::sqlite3UpsertDoUpdate": {
+          "file": "src/upsert.c",
+          "signature_hash": "3e994a1e8ade9ac70ec44626a93fdb21395fd5220f8b714971efaa2463424619"
+        }
+      },
+      "verifier_files": {
+        "test/conflict.test": {
+          "content_hash": "1e52a91931b2deca948843e700452a94cb29ee9bba2b9a480bb1f82c5650a03c"
+        },
+        "test/insert.test": {
+          "content_hash": "e4b4d719de004f7ce4976e9c30d4088252435b37561b6cce99ffbaa9fa902dc5"
+        },
+        "test/update.test": {
+          "content_hash": "95d90aa2078d75e14f8afb004e61df5827d7bb6446d4213240c8a6064e152b94"
+        },
+        "test/upsert1.test": {
+          "content_hash": "257b29bf1b288a332c4426d1ce79c055680ebdcd39c343b6d89f75901d7d4717"
+        }
+      }
+    },
+    "operation.codegen::code_expr": {
+      "signatures": {
+        "src::expr::sqlite3ExprCodeTarget": {
+          "file": "src/expr.c",
+          "signature_hash": "d1ef3b1117003ffa16db1c8cf9dd78794af1a4200ee36ef6caf679b8547009a7"
+        }
+      },
+      "verifier_files": {
+        "test/e_expr.test": {
+          "content_hash": "f45db5c7a3ab533f024fc75285a79af74bc35ad45f6e5a3769afee1d2aea47f7"
+        },
+        "test/in.test": {
+          "content_hash": "9a019777af543771a57ae179cdfa59e130a43db9eeae510dcf1e2bfafcb52666"
+        }
+      }
+    },
+    "operation.codegen::code_foreign_keys": {
+      "signatures": {
+        "src::fkey::sqlite3FkActions": {
+          "file": "src/fkey.c",
+          "signature_hash": "52ba1aaa439fbf9f73e7740230f777ab65303f9b0406879755ff98ab9934685a"
+        },
+        "src::fkey::sqlite3FkCheck": {
+          "file": "src/fkey.c",
+          "signature_hash": "9a69727b8423e995807e36b0e3aaf9012d7bd044ff985fa187c3ac81f69f5f5a"
+        }
+      },
+      "verifier_files": {
+        "test/e_fkey.test": {
+          "content_hash": "811e6203c20bfaa8d49373959ed525d5a4f4b4ba5a00e550be92c6cf477113a2"
+        },
+        "test/fkey2.test": {
+          "content_hash": "04a23caa0135a1298f15a8d161c29897c32b971c6456a129ee9a805e19c8bb5d"
+        }
+      }
+    },
+    "operation.codegen::code_triggers": {
+      "signatures": {
+        "src::trigger::sqlite3CodeRowTrigger": {
+          "file": "src/trigger.c",
+          "signature_hash": "c763e41633ea112c9926dd3d10490c3cd1fb748aed236cbc3feff9b4c8e4219f"
+        },
+        "src::trigger::sqlite3CodeRowTriggerDirect": {
+          "file": "src/trigger.c",
+          "signature_hash": "246b0a16254b96893dad0c09cf821fcac01d46d50582a32edb2fad6a47c13c1f"
+        }
+      },
+      "verifier_files": {
+        "test/trigger1.test": {
+          "content_hash": "12b754360d0f3eaeccbe50b15a76fcc5b70d3360ef425cdd759fa6be863d967c"
+        },
+        "test/triggerC.test": {
+          "content_hash": "5c9bb3dfd05636b921f02cfb9c5c8f7c1eb8f662815f1ff6a243fd3e289355ee"
+        }
+      }
+    },
+    "operation.expert::analyze_workload": {
+      "signatures": {
+        "ext::expert::sqlite3expert::sqlite3_expert_analyze": {
+          "file": "ext/expert/sqlite3expert.c",
+          "signature_hash": "e06ea8a6d73055719fad905902c741539585c681ddd4125e7354563131caa848"
+        }
+      },
+      "verifier_files": {
+        "ext/expert/expert1.test": {
+          "content_hash": "08642cf293ccff89a4dbff29ca61d9eae4aaee5f8fc5d5d9ee2d4b92187078c9"
+        }
+      }
+    },
+    "operation.fts3::fts3_query": {
+      "signatures": {
+        "ext::fts3::fts3::fts3FilterMethod": {
+          "file": "ext/fts3/fts3.c",
+          "signature_hash": "0c29f7a646df6233b60f5dc9a077b50a0ae3ea358573ae11f9c9118291841d36"
+        },
+        "ext::fts3::fts3::sqlite3Fts3Corrupt": {
+          "file": "ext/fts3/fts3.c",
+          "signature_hash": "04b1d0a30703884c48984f577d70704693ee417c5a31396528002e5b82d9f9b6"
+        }
+      },
+      "verifier_files": {
+        "test/fts3aa.test": {
+          "content_hash": "73a25e31c8cd5579bae6c0f8acd66ab132c8c9b5866638310240feafa33adb45"
+        },
+        "test/fts3corrupt.test": {
+          "content_hash": "16951f463e03991a7386aed8bb5050ec8773cf46930561febdf38338dbe86b49"
+        }
+      }
+    },
+    "operation.fts5::query_and_merge": {
+      "signatures": {
+        "ext::fts5::fts5_index::sqlite3Fts5IndexMerge": {
+          "file": "ext/fts5/fts5_index.c",
+          "signature_hash": "29829e4afcffaa7f21ac324b12efe19faa701a974234d727f6c32e9800fc91f5"
+        },
+        "ext::fts5::fts5_index::sqlite3Fts5IndexQuery": {
+          "file": "ext/fts5/fts5_index.c",
+          "signature_hash": "74eef9dfd51ce4ea0e20183a51c206abe8c07372bcc5d88af7a88157fa5bdd03"
+        }
+      },
+      "verifier_files": {
+        "ext/fts5/test/fts5aa.test": {
+          "content_hash": "a8087d3fa13780a555a538c99c49126f318373b488a117b9fe89562b0a5c0996"
+        },
+        "ext/fts5/test/fts5corrupt.test": {
+          "content_hash": "c6973f7db52815033ac23804f9b109ec9e9f3bf853fe08579d4e4c038bc7863c"
+        }
+      }
+    },
+    "operation.intck::intck_step": {
+      "signatures": {
+        "ext::intck::sqlite3intck::sqlite3_intck_step": {
+          "file": "ext/intck/sqlite3intck.c",
+          "signature_hash": "2886f1aed708b77132447f3bbe360b83e985cc48621a83da7aa27af3c4293518"
+        }
+      },
+      "verifier_files": {
+        "ext/intck/intck1.test": {
+          "content_hash": "9354c947079aaecde8feaa109183a8863e1b055fe15e3c9d86ea37f3a6f8a411"
+        },
+        "ext/intck/intckcorrupt.test": {
+          "content_hash": "2dccb3a46d07ac1069cbf68c23e3a42407c09590d2223a6b6f1c8895652302c3"
+        }
+      }
+    },
+    "operation.introspection_vtabs::dbpage_write": {
+      "signatures": {
+        "src::dbpage::dbpageUpdate": {
+          "file": "src/dbpage.c",
+          "signature_hash": "6f7e03a8a8b9c31b714e22af5198d50c252c2302e35ec4f42bc5acc5896d8ea6"
+        }
+      },
+      "verifier_files": {
+        "test/dbpage.test": {
+          "content_hash": "05b3ced4187b3ad585e7b28daa4a1a5cfc6493ac0270250aadb21967ca0bf28c"
+        }
+      }
+    },
+    "operation.lemon::generate_parser": {
+      "signatures": {
+        "tool::lemon::main": {
+          "file": "tool/lemon.c",
+          "signature_hash": "4af846744ea8289cc8b01df89ba3619c6924c216001920febf732d0ebcde8853"
+        }
+      },
+      "verifier_files": {
+        "test/parser1.test": {
+          "content_hash": "ba2fe79bc6c96df6273faea1bfc6b82177a7c846fdd7b4e595374d76ca569c4e"
+        }
+      }
+    },
+    "operation.memory::malloc": {
+      "signatures": {
+        "src::mem1::sqlite3MemSetDefault": {
+          "file": "src/mem1.c",
+          "signature_hash": "aa3ff8777ba293e1229b6923d154e65e0675055bdccb4ea2f50222d4a34d75a0"
+        }
+      },
+      "verifier_files": {
+        "test/malloc.test": {
+          "content_hash": "519c021cd32165416457116069d372a880377f0e8a56c2615aa6eca37c22ce10"
+        },
+        "test/mallocA.test": {
+          "content_hash": "bd8113e0f86c8bba4a15f4b45746e77a9f269118dd4775b50d512b0cf31729a4"
+        }
+      }
+    },
+    "operation.mptest::run_scripts": {
+      "signatures": {
+        "mptest::mptest::main": {
+          "file": "mptest/mptest.c",
+          "signature_hash": "ba247c302d18718561a721a6184fdbacc82c1b298cc6d73d3ac2f970e7bd2d5c"
+        }
+      },
+      "verifier_files": {
+        "mptest/multiwrite01.test": {
+          "content_hash": "74786401d65c073f4803e09ff317834f258a955d8d13ab34dc8605e36179ccaf"
+        }
+      }
+    },
+    "operation.mutex::enter": {
+      "signatures": {
+        "src::mutex::sqlite3_mutex_alloc": {
+          "file": "src/mutex.c",
+          "signature_hash": "3bdaabfb4fc512de6cb8794b07d708590ed74cd13ae7524c0cddef93fa0659a2"
+        },
+        "src::mutex::sqlite3_mutex_enter": {
+          "file": "src/mutex.c",
+          "signature_hash": "753e0d34ea57ec774ff38de6385f91f9d85bfac0916342457f31fdb669d0b598"
+        }
+      },
+      "verifier_files": {
+        "test/mutex1.test": {
+          "content_hash": "9035e3594a0c6fab4e1d0a9465934a1af1e8e1197cc27056d605ee73f5e5529e"
+        }
+      },
+      "verifier_symbols": {
+        "src::test_mutex::Sqlitetest_mutex_Init": {
+          "file": "src/test_mutex.c",
+          "signature_hash": "356a3e06e3db441215cf119545ffa3ee63fb8ea0af36c1d35f7d543b4d9dc58f",
+          "body_hash": "6238170fc064971ae2f8851858a2665ff9f6a820f54248e42d3017b378ad4453"
+        }
+      }
+    },
+    "operation.page_cache::close_cache": {
+      "signatures": {
+        "src::pcache::sqlite3PcacheClose": {
+          "file": "src/pcache.c",
+          "signature_hash": "e6182da58366aec73d0e17b99580ff38e9fda0ad179f9bd48acb4c60228a71bf"
+        }
+      },
+      "verifier_files": {
+        "test/pcache.test": {
+          "content_hash": "0ae8cc1ed318b9609557fd39cc9f5cc226d67df3346052a1cbe79b01ddb19762"
+        }
+      }
+    },
+    "operation.page_cache::collect_dirty": {
+      "signatures": {
+        "src::pcache::sqlite3PcacheCleanAll": {
+          "file": "src/pcache.c",
+          "signature_hash": "2c38bcb34cba4e8f4efc42a1dbb9149ac51d46f2d9fd4ead9966f6aa22ef3964"
+        },
+        "src::pcache::sqlite3PcacheDirtyList": {
+          "file": "src/pcache.c",
+          "signature_hash": "21baffaaf70da92651c29a96ee14a79691f431746652743cbcab3fe88b29d5e6"
+        }
+      },
+      "verifier_files": {
+        "test/pcache.test": {
+          "content_hash": "0ae8cc1ed318b9609557fd39cc9f5cc226d67df3346052a1cbe79b01ddb19762"
+        }
+      }
+    },
+    "operation.page_cache::fetch": {
+      "signatures": {
+        "src::pcache1::pcache1Fetch": {
+          "file": "src/pcache1.c",
+          "signature_hash": "955ec89e64e0c5fd4a39fc02b7c63a101b8dfd86d31fd886ceb8ec80162fbc09"
+        },
+        "src::pcache1::pcache1FetchStage2": {
+          "file": "src/pcache1.c",
+          "signature_hash": "8d7eb3413dc6181ac1ec1036a628b55af70dd48a2600747105be00a9f9f9ef8e"
+        },
+        "src::pcache::sqlite3PcacheFetch": {
+          "file": "src/pcache.c",
+          "signature_hash": "b66efb4013678613989525ee2179a953d2b371a4f0d75cb653c46843f2a93de5"
+        },
+        "src::pcache::sqlite3PcacheFetchFinish": {
+          "file": "src/pcache.c",
+          "signature_hash": "ab745c2ad2b126acef9d8b9384bc35d870319277969dbe3c1fdb5f3d8f9b416c"
+        },
+        "src::pcache::sqlite3PcacheFetchStress": {
+          "file": "src/pcache.c",
+          "signature_hash": "86810be88a60e15942fcbeea6dd1adf5f2f6ff46f3582e9329e27e2e6d0ecbbb"
+        }
+      },
+      "verifier_files": {
+        "test/pcache.test": {
+          "content_hash": "0ae8cc1ed318b9609557fd39cc9f5cc226d67df3346052a1cbe79b01ddb19762"
+        }
+      },
+      "verifier_symbols": {
+        "src::test_pcache::installTestPCache": {
+          "file": "src/test_pcache.c",
+          "signature_hash": "3ceb744b609098840a404def8cc028b2ffd9d26afba4821093cc33519b4ba94c",
+          "body_hash": "2557458b6adeb51c46aee20cd5bdb55573382684fca4814a39633fe9f02696f5"
+        }
+      }
+    },
+    "operation.page_cache::make_dirty": {
+      "signatures": {
+        "src::pcache::pcacheManageDirtyList": {
+          "file": "src/pcache.c",
+          "signature_hash": "c43879f258264697d779f413a505215762d21466c085d0bea8a9c2bf24d64d37"
+        },
+        "src::pcache::sqlite3PcacheMakeDirty": {
+          "file": "src/pcache.c",
+          "signature_hash": "3b8acb2a2d9d1110604f468352ef365ce6d7d49c16169457d4083df43611a424"
+        }
+      },
+      "verifier_files": {
+        "test/pcache.test": {
+          "content_hash": "0ae8cc1ed318b9609557fd39cc9f5cc226d67df3346052a1cbe79b01ddb19762"
+        }
+      }
+    },
+    "operation.page_cache::open_cache": {
+      "signatures": {
+        "src::pcache1::pcache1Create": {
+          "file": "src/pcache1.c",
+          "signature_hash": "3e95b0e1c96359dbccc0cf576ee2c05237315c1434a32d24c73cb1ba380d276c"
+        },
+        "src::pcache::sqlite3PcacheOpen": {
+          "file": "src/pcache.c",
+          "signature_hash": "4df32bf6f31d970b657bea1a2a0493d87c612cf4474e42c316e31767d697dfe4"
+        }
+      },
+      "verifier_files": {
+        "test/pcache.test": {
+          "content_hash": "0ae8cc1ed318b9609557fd39cc9f5cc226d67df3346052a1cbe79b01ddb19762"
+        }
+      }
+    },
+    "operation.pager::begin_read": {
+      "signatures": {
+        "src::pager::pagerBeginReadTransaction": {
+          "file": "src/pager.c",
+          "signature_hash": "5e742fc126c8e81945db3bf8c517303d58b4e46726a3f995bf4abd0e687afdc1"
+        },
+        "src::pager::pagerOpenWalIfPresent": {
+          "file": "src/pager.c",
+          "signature_hash": "72649ffa17f80a104dd8e350d0702a1e110f36f1ccc1755db82499fde02b3922"
+        },
+        "src::pager::pager_wait_on_lock": {
+          "file": "src/pager.c",
+          "signature_hash": "0d74caa137cbf4d369f9f64cfb5abb11b928024efe5ff3122fc8ad7ebae09a3c"
+        },
+        "src::pager::sqlite3PagerSharedLock": {
+          "file": "src/pager.c",
+          "signature_hash": "93d5f2c36a075ed9b0e92ac3a777283c321272d7e8cc99889562e3b634051aa4"
+        }
+      },
+      "verifier_files": {
+        "test/lock.test": {
+          "content_hash": "d2bb117dc8286648b704418c37eb98aad60dde3dde0a84c4dc69554f8ee27e1b"
+        },
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        }
+      }
+    },
+    "operation.pager::begin_write": {
+      "signatures": {
+        "src::pager::sqlite3PagerBegin": {
+          "file": "src/pager.c",
+          "signature_hash": "7779e5cb7679f5f04b7741092a0384ef361956b5fad2314bdffc48262af992bb"
+        }
+      },
+      "verifier_files": {
+        "test/lock.test": {
+          "content_hash": "d2bb117dc8286648b704418c37eb98aad60dde3dde0a84c4dc69554f8ee27e1b"
+        },
+        "test/wal6.test": {
+          "content_hash": "ea20a1ae361ad7db2fefb242a9e72ae482231cd1b6e4be7a3ef6d41edbcdf3ba"
+        }
+      }
+    },
+    "operation.pager::checkpoint": {
+      "signatures": {
+        "src::pager::sqlite3PagerCheckpoint": {
+          "file": "src/pager.c",
+          "signature_hash": "c738ad059bc8e158ea0fe17942f2407ffd405b3352b48b9d702a16905cd65887"
+        }
+      },
+      "verifier_files": {
+        "test/wal5.test": {
+          "content_hash": "2b13cd28ed73edec2c03504086606cc4d3e4f1bad7660dbd484f3b97ff4157f9"
+        }
+      }
+    },
+    "operation.pager::close": {
+      "signatures": {
+        "src::pager::sqlite3PagerClose": {
+          "file": "src/pager.c",
+          "signature_hash": "ff5b0b4f5d6ea7eaa642c16ee89c75db6c50c3bec0399ffc6c3f03f13a27fbad"
+        }
+      },
+      "verifier_files": {
+        "test/walpersist.test": {
+          "content_hash": "e01fbf633cb0439532a3c310e0eea724bac23737f3eb908d02b367bd5ef461f7"
+        }
+      }
+    },
+    "operation.pager::commit_phase_one": {
+      "signatures": {
+        "src::pager::pagerWalFrames": {
+          "file": "src/pager.c",
+          "signature_hash": "592356c2c6fff80794a282a0cca56351de198fae57a98c99fe139ffc14cd3162"
+        },
+        "src::pager::pager_incr_changecounter": {
+          "file": "src/pager.c",
+          "signature_hash": "9aa414107d9ecb8f772282ccb122883b60a18d960204e7ee3ddef2c9755d667d"
+        },
+        "src::pager::pager_truncate": {
+          "file": "src/pager.c",
+          "signature_hash": "99d00e52b898d604ddb2b8bedddaed8fe0cee2402b8715dc79ea533577d6a7fc"
+        },
+        "src::pager::sqlite3PagerCommitPhaseOne": {
+          "file": "src/pager.c",
+          "signature_hash": "79becc604acb5f3321b47289fa6e08ace5db56c2c887634003ce66ffc9449fc2"
+        },
+        "src::pager::sqlite3PagerSync": {
+          "file": "src/pager.c",
+          "signature_hash": "f16715f9bb2f4b5af1fa5d0e4a111c0a2b63ff3c0612b05709b52a5bbb10b4af"
+        },
+        "src::pager::writeSuperJournal": {
+          "file": "src/pager.c",
+          "signature_hash": "62906583f38ccf0fe78e25ec5822c877e3a635cb51fe193b61eb8a61186b13fa"
+        }
+      },
+      "verifier_files": {
+        "test/crash.test": {
+          "content_hash": "935d592e75c6a836c5850f7b7df556b2a2edb2579ae86724e819228bfa6ce079"
+        },
+        "test/crash8.test": {
+          "content_hash": "e3ba17ddfdb9c288cd36262983a6db72e853a04d8a1af448ff2c67f3648c1e2d"
+        }
+      },
+      "verifier_symbols": {
+        "src::test_journal::jtSync": {
+          "file": "src/test_journal.c",
+          "signature_hash": "43047ecdb5ba044f2ac767c49c84b616abb8079e5555fb2521e5fc4aea7048cd",
+          "body_hash": "ada27430376092f13a1a21d9d68d35de67eaad4b99c2395531ebcfc897cda579"
+        }
+      }
+    },
+    "operation.pager::commit_phase_two": {
+      "signatures": {
+        "src::pager::pager_end_transaction": {
+          "file": "src/pager.c",
+          "signature_hash": "3f862fdf03e8a79da7767b8e95494c0b1e6af3ef2ac4ec2394ec440fb4679fab"
+        },
+        "src::pager::sqlite3PagerCommitPhaseTwo": {
+          "file": "src/pager.c",
+          "signature_hash": "403321f1e7729f6254886184c75c9c4234379f9eebd030f46815115b927db8e5"
+        },
+        "src::pager::zeroJournalHdr": {
+          "file": "src/pager.c",
+          "signature_hash": "65931457d210b43ef3067078b58102f53672a0a84106d0ee15625e1d8b808eac"
+        }
+      },
+      "verifier_files": {
+        "test/journal2.test": {
+          "content_hash": "41e300d3a07cb171f8ca80e6387391a88a100dd54f25ad11f2be6b098d21ecf3"
+        },
+        "test/jrnlmode.test": {
+          "content_hash": "05e75b03eff5a08dd8b74c5e216011ccabb055f4a39000fc09440fd2b99eeb52"
+        },
+        "test/sync2.test": {
+          "content_hash": "f4f2926e8bd7346224f07d07b003ad1102f94429f124a1b7f82051f5e88e64b8"
+        }
+      }
+    },
+    "operation.pager::end_read": {
+      "signatures": {
+        "src::pager::pagerUnlockIfUnused": {
+          "file": "src/pager.c",
+          "signature_hash": "426af12c84a5909abc4231c1171322647011c2c9bda10517972f6c8840cedd00"
+        },
+        "src::pager::pager_unlock": {
+          "file": "src/pager.c",
+          "signature_hash": "b81d1fb22457eaa0a163c61300d53efde902df1df5fb436d2a1870f86a088540"
+        }
+      },
+      "verifier_files": {
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        }
+      }
+    },
+    "operation.pager::enter_error_state": {
+      "signatures": {
+        "src::pager::pager_error": {
+          "file": "src/pager.c",
+          "signature_hash": "3ec8ace4f6eca14af7b835c3dce9ab764ea2184d597afe2a4e484ba1cae41157"
+        },
+        "src::pager::setGetterMethod": {
+          "file": "src/pager.c",
+          "signature_hash": "5d217e348d5c9da831aba289efdd937d5282545d952f8630d1e579d11a853d98"
+        }
+      },
+      "verifier_files": {
+        "test/ioerr.test": {
+          "content_hash": "d3df7795966ed87a64a9f76e7678194d985c0485a01ff54c8f1428a0167c3651"
+        },
+        "test/pagerfault.test": {
+          "content_hash": "0d3c4c4f5bd271f8c20bda33d9b5139f4647e25f3f671aeae594da9b303aa6b8"
+        }
+      }
+    },
+    "operation.pager::get_page": {
+      "signatures": {
+        "src::pager::getPageMMap": {
+          "file": "src/pager.c",
+          "signature_hash": "ef033b65c6f5e93149887617724d242136190d9135e1e2943886744d32285c2c"
+        },
+        "src::pager::getPageNormal": {
+          "file": "src/pager.c",
+          "signature_hash": "7da71deaceb6a55457fa9a5de5678074c0e67583257efc866beb67a4eb1e95b3"
+        },
+        "src::pager::sqlite3PagerGet": {
+          "file": "src/pager.c",
+          "signature_hash": "c4f9702dfc9d176091ef1b360577b7851fc01df0a8d82a03349e01a5f3cad3a3"
+        }
+      },
+      "verifier_files": {
+        "test/mmap1.test": {
+          "content_hash": "e7b08094c0524f7c10d64550fe9e11d412c6013797ed6345694f85932716f844"
+        },
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        }
+      }
+    },
+    "operation.pager::hot_journal_rollback": {
+      "signatures": {
+        "src::pager::hasHotJournal": {
+          "file": "src/pager.c",
+          "signature_hash": "2fda509f4d86447dd36ffb58111105bbc18fce69c6bd599ef141590488b09213"
+        },
+        "src::pager::pager_delsuper": {
+          "file": "src/pager.c",
+          "signature_hash": "1703be62881538deb04cf7c05d02086fc30a222633801906f5ffca292e769661"
+        },
+        "src::pager::pager_playback": {
+          "file": "src/pager.c",
+          "signature_hash": "29c7611bf6e9d362545e5e581710d04019b6a535c1a1fcbec72eab3998e1ac39"
+        },
+        "src::pager::pager_playback_one_page": {
+          "file": "src/pager.c",
+          "signature_hash": "f93ce6e225b5b6abe48b060426441570c127b54048f83140638c3bce37d3a7da"
+        },
+        "src::pager::readSuperJournal": {
+          "file": "src/pager.c",
+          "signature_hash": "95a12fb370b402e924de6455a58d23089a2889d003906aeee33e8e4406fde4f1"
+        }
+      },
+      "verifier_files": {
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        },
+        "test/pagerfault.test": {
+          "content_hash": "0d3c4c4f5bd271f8c20bda33d9b5139f4647e25f3f671aeae594da9b303aa6b8"
+        },
+        "test/pendingrace.test": {
+          "content_hash": "bab4f3730ae3efb7f3980b9c68bada667b7c8b64aebbf9f726e8371e4449ce23"
+        }
+      }
+    },
+    "operation.pager::open": {
+      "signatures": {
+        "src::pager::sqlite3PagerOpen": {
+          "file": "src/pager.c",
+          "signature_hash": "d26b6ed040f9fcdf00f367ff062641bb58eb1e69ae84029da92b196c0311830d"
+        }
+      },
+      "verifier_files": {
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        }
+      }
+    },
+    "operation.pager::rollback": {
+      "signatures": {
+        "src::pager::sqlite3PagerRollback": {
+          "file": "src/pager.c",
+          "signature_hash": "ded07710ea2fadabccdc006107215244e9eec9f713cddb89154de198915d87c7"
+        }
+      },
+      "verifier_files": {
+        "test/rollback.test": {
+          "content_hash": "b04013474fa7065fa0dc2bcf2c2718d7f1d80f3f27defa8e00c29d278fc1cfc0"
+        },
+        "test/rollbackfault.test": {
+          "content_hash": "cac8589d4588b81a4754fce3226406d0263278a8621e8b320f7f22b5f6aba771"
+        }
+      }
+    },
+    "operation.pager::savepoint": {
+      "signatures": {
+        "src::memjournal::sqlite3JournalOpen": {
+          "file": "src/memjournal.c",
+          "signature_hash": "ad4b9e700ceb320ab0ae6466e134ddd49e2c6d1c9f1a3ecbe624da5a6df0e674"
+        },
+        "src::pager::openSubJournal": {
+          "file": "src/pager.c",
+          "signature_hash": "dd60ca2054dd9f92f6397897225c659be312bd3168262b8d7710e2db31013272"
+        },
+        "src::pager::pagerPlaybackSavepoint": {
+          "file": "src/pager.c",
+          "signature_hash": "9f5da5f4e8246d7e56f393f0a31c84c0e45c09a38b1f405d9d626bd22ec880cb"
+        },
+        "src::pager::sqlite3PagerOpenSavepoint": {
+          "file": "src/pager.c",
+          "signature_hash": "f86908b6f14db61d67e76654cde75f560fdd4c203ca99bbefa6efb793f12398a"
+        },
+        "src::pager::sqlite3PagerSavepoint": {
+          "file": "src/pager.c",
+          "signature_hash": "8857d111f64d846f4c732bba6d9ae68efc0c91b5cf0c3b7f820dd10253d169ec"
+        }
+      },
+      "verifier_files": {
+        "test/savepoint.test": {
+          "content_hash": "e30774f25952bcad84c1eff7645e1ffa6365bda2e650c6ccda8a60e0b6184d79"
+        },
+        "test/savepointfault.test": {
+          "content_hash": "3fe8cda2b1c8b3c86c0990d3801307ba5c151822124f5a697bdea72b9a418278"
+        }
+      }
+    },
+    "operation.pager::set_journal_mode": {
+      "signatures": {
+        "src::pager::sqlite3PagerCloseWal": {
+          "file": "src/pager.c",
+          "signature_hash": "5d523f7b6cd96d57a1cf9694eda4d1ce82e71948a83fedb3f292281191a5bc69"
+        },
+        "src::pager::sqlite3PagerOpenWal": {
+          "file": "src/pager.c",
+          "signature_hash": "4343831343c0d45bc9ac7d4092147b2f4df03540f88aae4d1865555300a00b04"
+        },
+        "src::pager::sqlite3PagerSetJournalMode": {
+          "file": "src/pager.c",
+          "signature_hash": "d2c13e5c41cc5a2568f71f17a9fa41046ed26f491a915fbaaea8fb3cd2e15e78"
+        }
+      },
+      "verifier_files": {
+        "test/jrnlmode.test": {
+          "content_hash": "05e75b03eff5a08dd8b74c5e216011ccabb055f4a39000fc09440fd2b99eeb52"
+        },
+        "test/walmode.test": {
+          "content_hash": "a81642aa917dc96246d6a89419e141c7e2370bf1c562724223dfc439a6b8279e"
+        }
+      }
+    },
+    "operation.pager::spill_dirty_page": {
+      "signatures": {
+        "src::pager::pagerStress": {
+          "file": "src/pager.c",
+          "signature_hash": "06b7739d957708d712d6a8e1081d2a194a839ae22ef32806c254be0770670e50"
+        },
+        "src::pager::pager_write_pagelist": {
+          "file": "src/pager.c",
+          "signature_hash": "dbd3066bd95929a668b8afb113e59dfdf89bd9b2bfc081d0ac5123b9e418ee58"
+        },
+        "src::pager::syncJournal": {
+          "file": "src/pager.c",
+          "signature_hash": "3bed1b9274408df5ea33c4aa9b12908d36ee8e03a604127d11eaf9cc66a1c717"
+        }
+      },
+      "verifier_files": {
+        "test/journal3.test": {
+          "content_hash": "d2831fb2664b00ffe0d0c3a07d4c2cc1bf35278d3fa3dbd55313eba38e695913"
+        },
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        }
+      }
+    },
+    "operation.pager::write_page": {
+      "signatures": {
+        "src::bitvec::sqlite3BitvecSet": {
+          "file": "src/bitvec.c",
+          "signature_hash": "a7b3dcc1950e5f8bf973c15b1fc85621221c7cbb3dd71aef5630ea132a94fce3"
+        },
+        "src::pager::pager_open_journal": {
+          "file": "src/pager.c",
+          "signature_hash": "31564c4fa4eaacd24d1834fa8f2b5d77753cba267065ef6f29a20f26b6cd5d1a"
+        },
+        "src::pager::pager_write": {
+          "file": "src/pager.c",
+          "signature_hash": "5b92a5a16e708958ba93b042dc65ad233122e69f825b27a6efdc5bfaa2fab54a"
+        },
+        "src::pager::sqlite3PagerWrite": {
+          "file": "src/pager.c",
+          "signature_hash": "8a08a22ad1d269a8378bb4b98c621f54e9a398eebe260b25dd458de9f05d863f"
+        },
+        "src::pager::writeJournalHdr": {
+          "file": "src/pager.c",
+          "signature_hash": "3b361b6922b385658252b0a549f913546ccfbae799c3c5a2edd9b5b7a2ed0fc5"
+        }
+      },
+      "verifier_files": {
+        "test/journal1.test": {
+          "content_hash": "c2e9f6060ff45f29548a989303ba106222e930af16dcb23e6211e540f1e40990"
+        }
+      },
+      "verifier_symbols": {
+        "src::test_journal::jtWrite": {
+          "file": "src/test_journal.c",
+          "signature_hash": "70ca9fa53df1dbbb1b5c2114b2e06b27a4873c07ba709da0c7a2627c220ca1a9",
+          "body_hash": "dcc447d25f1f0256f2067692165ee11d02b10b682ce6162d660f1163af433a5e"
+        }
+      }
+    },
+    "operation.parser::complete": {
+      "signatures": {
+        "src::complete::sqlite3_complete": {
+          "file": "src/complete.c",
+          "signature_hash": "41958eb89ed9315414d4725d5d995a0718885705c0b384da309193eaef402179"
+        }
+      },
+      "verifier_files": {
+        "test/main.test": {
+          "content_hash": "14ae04ef2cc2a25fca94c006d84fa85745351c1032d2fb296ff4e8d59e9e607d"
+        }
+      }
+    },
+    "operation.parser::parse": {
+      "verifier_files": {
+        "test/parser1.test": {
+          "content_hash": "ba2fe79bc6c96df6273faea1bfc6b82177a7c846fdd7b4e595374d76ca569c4e"
+        },
+        "test/tokenize.test": {
+          "content_hash": "6886794ea8f4886b896f53c3cfa610be4647985655881f7a6de37017875f24d8"
+        }
+      }
+    },
+    "operation.planner::plan_select": {
+      "signatures": {
+        "src::select::flattenSubquery": {
+          "file": "src/select.c",
+          "signature_hash": "29b8558df8e7c6bebe848084d5f372fabc103c45238f3e6d2bb1db830151db43"
+        },
+        "src::select::multiSelect": {
+          "file": "src/select.c",
+          "signature_hash": "71abf622aa476bf66f0817d12c5fc5e964fabed40cad44b9d431079648a80758"
+        },
+        "src::select::pushDownWhereTerms": {
+          "file": "src/select.c",
+          "signature_hash": "81f78e9a5c70fe899b2d273695b9e6e2e7852c215168fd5896f3e4838fb2736f"
+        },
+        "src::select::sqlite3Select": {
+          "file": "src/select.c",
+          "signature_hash": "794d34e539362ba40853fec4aa3300ed6570602bbfdf5645192b467775169dc2"
+        },
+        "src::window::sqlite3WindowRewrite": {
+          "file": "src/window.c",
+          "signature_hash": "d2a507279807b09b905eb8516124e94534f8317e773da44eeefff313984da43a"
+        }
+      },
+      "verifier_files": {
+        "test/select1.test": {
+          "content_hash": "a7707851570f423f60182ac91cb6fb9bff39bc507f41bdf00752b92e4233c918"
+        },
+        "test/selectA.test": {
+          "content_hash": "ce19e64cccbdee869e91834af0c9a1e58c1095080ecdd032a15cb05fdb78ce8c"
+        },
+        "test/window1.test": {
+          "content_hash": "68eb83fa30b7d080d9a1214d4db295c21bf9cadd9082c996280080f7bce12fd0"
+        }
+      }
+    },
+    "operation.planner::plan_where": {
+      "signatures": {
+        "src::where::sqlite3WhereBegin": {
+          "file": "src/where.c",
+          "signature_hash": "cf0dad35e01790f4618a63db19340e884a2c94f7245aa3601477cf635041af57"
+        },
+        "src::where::sqlite3WhereEnd": {
+          "file": "src/where.c",
+          "signature_hash": "a25880e678645bf918102796ca2049f49640969ea37474231fbc865ad3630105"
+        },
+        "src::where::whereLoopAddAll": {
+          "file": "src/where.c",
+          "signature_hash": "527d26b43d62f439e09814aa7e082245fb81e615f0fecfd40c119eea76b8edab"
+        },
+        "src::where::wherePathSolver": {
+          "file": "src/where.c",
+          "signature_hash": "7e6c65425477148fc4f8865c2112b3cb566c2d8b019c14a6921d6706eaf88747"
+        },
+        "src::wherecode::sqlite3WhereCodeOneLoopStart": {
+          "file": "src/wherecode.c",
+          "signature_hash": "36dbc9544ce6513ddcdbea911c7890320b46da9ea0d55ae6b7dd4be83f542eb9"
+        },
+        "src::whereexpr::sqlite3WhereExprAnalyze": {
+          "file": "src/whereexpr.c",
+          "signature_hash": "ab3060b6f96c4ed65b27df860230d3cbbe22179164202c4efbb2e16abc92cf66"
+        }
+      },
+      "verifier_files": {
+        "test/analyze3.test": {
+          "content_hash": "137cf2f98edeec28a6a2f59ea747ae976913f5240a08bd3ed3481510fc34bda9"
+        },
+        "test/where.test": {
+          "content_hash": "9ef6a15a1e4f2210403a25b3ade1d7080aed5c70cbd71a1e39e8745f01ee79ff"
+        },
+        "test/whereA.test": {
+          "content_hash": "0abd7f3799945d6c1ccfe876609277c00d561c11d2da14ab2f6b674bf59fd997"
+        }
+      }
+    },
+    "operation.rbu::rbu_step": {
+      "signatures": {
+        "ext::rbu::sqlite3rbu::rbuMoveOalFile": {
+          "file": "ext/rbu/sqlite3rbu.c",
+          "signature_hash": "11ef792f684496d0906e1b524fc0325d4945ac171ee4caa71c57a4b7d424ab1f"
+        },
+        "ext::rbu::sqlite3rbu::sqlite3rbu_close": {
+          "file": "ext/rbu/sqlite3rbu.c",
+          "signature_hash": "bdb06463996a12738bf62b1d0836ae39d2b52ff0ef6a89ee33f41bed41937b27"
+        },
+        "ext::rbu::sqlite3rbu::sqlite3rbu_step": {
+          "file": "ext/rbu/sqlite3rbu.c",
+          "signature_hash": "233dbfa0132866a1d451f335cfd3acb1a7220824cf8e251da19c905a45154b35"
+        }
+      },
+      "verifier_files": {
+        "ext/rbu/rbu1.test": {
+          "content_hash": "ded3ea4626a4a516005e20f965d1478682ee978fe43705570761db7520a071f5"
+        },
+        "ext/rbu/rbu10.test": {
+          "content_hash": "efaa2db3b60931c54fdb87fed954b57fa500e3055fbd4295719a68f80e6f3f79"
+        }
+      }
+    },
+    "operation.recover::recover_step": {
+      "signatures": {
+        "ext::recover::sqlite3recover::sqlite3_recover_step": {
+          "file": "ext/recover/sqlite3recover.c",
+          "signature_hash": "5ccbe6c37cc9670325bc4e6f4c9560a71fccbc559c4680b337b58a6187cb016e"
+        }
+      },
+      "verifier_files": {
+        "ext/recover/recover1.test": {
+          "content_hash": "92e4e05104511239587094cf08ced62d2e0e5da26f94a4b9238237debae76ba0"
+        },
+        "ext/recover/recovercorrupt.test": {
+          "content_hash": "38d8dc0e7bf7bb4531a5b1eee06fc83268edab99ed0deabc523fa638074332ed"
+        }
+      }
+    },
+    "operation.resolver::resolve_names": {
+      "signatures": {
+        "src::resolve::lookupName": {
+          "file": "src/resolve.c",
+          "signature_hash": "989b6079655cca4e83722a0be820a3679f218e94db90246c839d28665f45e8c1"
+        },
+        "src::resolve::resolveSelectStep": {
+          "file": "src/resolve.c",
+          "signature_hash": "60cd7ddd97bdb7b6711bf38cd9055841d0fdd1b7b7c69163c8fdb146789f25c0"
+        },
+        "src::resolve::sqlite3ResolveExprNames": {
+          "file": "src/resolve.c",
+          "signature_hash": "86f6fa3009417e74b7ed5adc27dafa5bbf30219ca478d43ab946e3b878cd69b4"
+        },
+        "src::resolve::sqlite3ResolveSelectNames": {
+          "file": "src/resolve.c",
+          "signature_hash": "9662f57a9cc23ec1a54e6042b379b66daeafd62164e40b7fe2d8afb1c6b3e0b8"
+        }
+      },
+      "verifier_files": {
+        "test/e_resolve.test": {
+          "content_hash": "b0de0364a090629c432f693e0459ac032ba36ab4853c74b644f27a6862ab5bf1"
+        },
+        "test/resolver01.test": {
+          "content_hash": "8ef77363ac240d2ef811d3505a20ac69064faba15275273341c31ca523995451"
+        }
+      }
+    },
+    "operation.rtree::rtree_search": {
+      "signatures": {
+        "ext::rtree::rtree::rtreeFilter": {
+          "file": "ext/rtree/rtree.c",
+          "signature_hash": "fc3f1dd945cd2196076ba796fe1c60297975b8f5afeaa7ea6120de9d62c252ed"
+        }
+      },
+      "verifier_files": {
+        "ext/rtree/rtree1.test": {
+          "content_hash": "0a7ff2e3a9e4d4554652e7cf567e966e03a1050345a4195e610474ee006a9fea"
+        },
+        "ext/rtree/rtree2.test": {
+          "content_hash": "93826eac9d729a4d249bf967398939c3a1b2d853f00ab23c8ffcd4d6bae7d881"
+        }
+      }
+    },
+    "operation.schema::alter_analyze_attach": {
+      "signatures": {
+        "src::alter::sqlite3AlterRenameTable": {
+          "file": "src/alter.c",
+          "signature_hash": "d24cf941551ba3b51ddcf39bbb363d83b51e9b7937570daf2bf56672e6fc5f69"
+        },
+        "src::analyze::sqlite3Analyze": {
+          "file": "src/analyze.c",
+          "signature_hash": "46b29056a57f9b2f7b830ea3500d75992a0975e6f2fef9729b5747e58aff85e4"
+        },
+        "src::attach::attachFunc": {
+          "file": "src/attach.c",
+          "signature_hash": "c3b6c47685549cf78148a992499ca4f4ee27c0d9d6264946800d2f5ece3211a7"
+        }
+      },
+      "verifier_files": {
+        "test/alter.test": {
+          "content_hash": "8ae1100e01a4a6346f8b81a754d4f56e58e703f3ec0d53e8b859166f4607d7a6"
+        },
+        "test/analyze.test": {
+          "content_hash": "fcde6dda4aa6d3630323b4773397d1e223434daf7083562bceec946a59c1631c"
+        },
+        "test/attach.test": {
+          "content_hash": "c7544027c15d896b67458a455dc15ecc2a4294f10be5e637a4be5157b127eb42"
+        }
+      }
+    },
+    "operation.schema::authorize": {
+      "signatures": {
+        "src::auth::sqlite3AuthCheck": {
+          "file": "src/auth.c",
+          "signature_hash": "a7b98faf68d7696a8af503d54f75dbad2bc414344613d4face54b860c86eceeb"
+        },
+        "src::auth::sqlite3_set_authorizer": {
+          "file": "src/auth.c",
+          "signature_hash": "a81c2ac156e495b34424fe28c06934d5bf03e3391b20ab1875c88404aeb5db3a"
+        }
+      },
+      "verifier_files": {
+        "test/auth.test": {
+          "content_hash": "bc592ae404d14bfee98dec5518dd437c41e110cae546959e973d1aff2d1bc528"
+        },
+        "test/auth2.test": {
+          "content_hash": "49cbc3399ff1a8c026830cfa06b603a18ef31322f90a0226f9981725c1c5ba0b"
+        }
+      }
+    },
+    "operation.schema::code_ddl": {
+      "signatures": {
+        "src::build::sqlite3ChangeCookie": {
+          "file": "src/build.c",
+          "signature_hash": "4aeca45086c74acc1fc860ffb90a9acbeceaf48ae613e6755d79fec3ab811af1"
+        },
+        "src::build::sqlite3CreateIndex": {
+          "file": "src/build.c",
+          "signature_hash": "fb3f6d8a4fa4b36640b5a2aab0f5afc9805f6c8348918082e76bd78c21bec26a"
+        },
+        "src::build::sqlite3EndTable": {
+          "file": "src/build.c",
+          "signature_hash": "677afcd84022d6858a4a078094a7334b48e5a32ab1a3f4c438797d7cc9dce3c6"
+        },
+        "src::build::sqlite3StartTable": {
+          "file": "src/build.c",
+          "signature_hash": "21252f8df65a82678a9b9c46c412c1ba897ddc4fa0a1934627c9c62a44cb5cd1"
+        }
+      },
+      "verifier_files": {
+        "test/e_createtable.test": {
+          "content_hash": "4491ab7b9a0f1ee78f2cb2f5ede5d617740e79f5edc0c03e3a5d3301d3345bc8"
+        },
+        "test/index.test": {
+          "content_hash": "5916d1012c79d65249911a02b68f3b6b8a64bedfa37a160c71cdb484497156ae"
+        }
+      }
+    },
+    "operation.schema::code_pragma": {
+      "signatures": {
+        "src::pragma::sqlite3Pragma": {
+          "file": "src/pragma.c",
+          "signature_hash": "cbcdcc164707722fa70b95fcb0f472d033482a1ea3bd93dba9e4c7eb2c09b72b"
+        }
+      },
+      "verifier_files": {
+        "test/pragma.test": {
+          "content_hash": "cc79cdf7b75d844810814c5ae9a655ff7c03f68fb32df9f068aaf34f99746db4"
+        },
+        "test/pragma2.test": {
+          "content_hash": "fe51ca5c863f7fc79d107729ed060bda08b594053d94293fffff34540bb8ea9c"
+        }
+      }
+    },
+    "operation.schema::code_transaction": {
+      "signatures": {
+        "src::build::sqlite3BeginTransaction": {
+          "file": "src/build.c",
+          "signature_hash": "be283f3ecc1a131af4c7a34259212e4b2ace7b2fb790e7e9e8da2f1ed4a55db9"
+        },
+        "src::build::sqlite3BeginWriteOperation": {
+          "file": "src/build.c",
+          "signature_hash": "c5a123ad8444686f0e57348d59a2199a227dba97e6e54f512063639c9cb03687"
+        },
+        "src::build::sqlite3MayAbort": {
+          "file": "src/build.c",
+          "signature_hash": "d770a5ac324e5e64f19a5d0a3efc88f92037a9973f58a4b3d860c631eae8781a"
+        },
+        "src::build::sqlite3Savepoint": {
+          "file": "src/build.c",
+          "signature_hash": "a158e009ab0d14a9f40131c33557301a8034d2e1894c30e088c879dfc3c14000"
+        }
+      },
+      "verifier_files": {
+        "test/savepoint.test": {
+          "content_hash": "e30774f25952bcad84c1eff7645e1ffa6365bda2e650c6ccda8a60e0b6184d79"
+        },
+        "test/trans.test": {
+          "content_hash": "47d36a8036695a125ed4127e4e7c8cf0d3f0c3ad16186e9a73ed1d5c2195714b"
+        }
+      }
+    },
+    "operation.schema::load_schema": {
+      "signatures": {
+        "src::prepare::sqlite3InitCallback": {
+          "file": "src/prepare.c",
+          "signature_hash": "569528f3679bdf19235bad463b0d60ccd6b57108ed46e560a6cc1f20868850dd"
+        },
+        "src::prepare::sqlite3InitOne": {
+          "file": "src/prepare.c",
+          "signature_hash": "057152f0177cae07a7a49c01c2f9e6749b40b693be7bbf99c416bb23e6aa5b69"
+        }
+      },
+      "verifier_files": {
+        "test/corruptI.test": {
+          "content_hash": "5ccead172c34b89968480f32a29556eef2a65f91c5e1deb9d172f724262293ca"
+        },
+        "test/schema3.test": {
+          "content_hash": "362de8db54b71b9ac36233b20e2fc253603aef6ff1113fe804c1849e8ab06124"
+        }
+      }
+    },
+    "operation.schema::prepare": {
+      "signatures": {
+        "src::prepare::sqlite3Prepare": {
+          "file": "src/prepare.c",
+          "signature_hash": "d9cd0c9afe1557ce089c56c2e5ab5513993931b68e08da0b24d68a5334198cec"
+        }
+      },
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        },
+        "test/schema.test": {
+          "content_hash": "eeaad901d4c717ed52d1681054ec260f386c8b8372b41221d0c172dc3551cbfb"
+        },
+        "test/schema2.test": {
+          "content_hash": "5888030c6746900d73a8b6970b5b6b7093a55f79feb427eceb7494d8023adad6"
+        }
+      }
+    },
+    "operation.schema::vtab_lifecycle": {
+      "signatures": {
+        "src::vtab::sqlite3VtabBegin": {
+          "file": "src/vtab.c",
+          "signature_hash": "718bd077573e28f7d855c5b41f665a15bd4b408658aa5ddb45256e52855b813b"
+        },
+        "src::vtab::sqlite3VtabCallCreate": {
+          "file": "src/vtab.c",
+          "signature_hash": "1ceb80bd8232c1a41aacbeedb5436884749a71dc54a21b1f4b2a66a643cd484e"
+        },
+        "src::vtab::sqlite3VtabFinishParse": {
+          "file": "src/vtab.c",
+          "signature_hash": "8a0771b2f9b221d733095f7fad9000d4379f21efd316cc3d05638d6a499f5a3b"
+        },
+        "src::vtab::sqlite3VtabSync": {
+          "file": "src/vtab.c",
+          "signature_hash": "9cfd68c37a4c78f520e65bf800cea6b14b79e4617d6c52aeeaaab75a66d8f40b"
+        }
+      },
+      "verifier_files": {
+        "test/vtab1.test": {
+          "content_hash": "551d3f444c2748cafa1a38719f6ef37560968d7bbfc768e7b071845f0b334854"
+        },
+        "test/vtabA.test": {
+          "content_hash": "3b74e256a02a61b408e9f04b98d076db754f157a28b6b17ff16e7e7884b1d100"
+        }
+      }
+    },
+    "operation.session::apply_changeset": {
+      "signatures": {
+        "ext::session::sqlite3session::sqlite3changeset_apply": {
+          "file": "ext/session/sqlite3session.c",
+          "signature_hash": "749e1d6e52c799502c9856b28061e2516f5e5b9ab98d345f01ba96b015b08f74"
+        },
+        "ext::session::sqlite3session::sqlite3changeset_apply_v2": {
+          "file": "ext/session/sqlite3session.c",
+          "signature_hash": "2d374ca798480de07fdfaf90a8ad8ec431dd55e8bd14be05eebda19aea3aeb00"
+        }
+      },
+      "verifier_files": {
+        "ext/session/changesetfuzz1.test": {
+          "content_hash": "44a57e033aad8f6e96c5c4c7b372468149dec4eeeb3b4fd80b2558d12ee4ee3a"
+        },
+        "ext/session/session1.test": {
+          "content_hash": "da8f52a62e1928f3af44250b70ce584a3dba3a886701907cd1d25673ad8a4510"
+        }
+      }
+    },
+    "operation.sorter::sort": {
+      "signatures": {
+        "src::vdbesort::sqlite3VdbeSorterInit": {
+          "file": "src/vdbesort.c",
+          "signature_hash": "9b066ee01bcd1b0cfaee9acfacb846c2397a43968bc2225d7ec11917a75a0065"
+        },
+        "src::vdbesort::sqlite3VdbeSorterRewind": {
+          "file": "src/vdbesort.c",
+          "signature_hash": "b3433cd2c881c10ed3f92c0e0f6630e02711d793624766e9084b6c69bdae7c6b"
+        },
+        "src::vdbesort::sqlite3VdbeSorterWrite": {
+          "file": "src/vdbesort.c",
+          "signature_hash": "59bb6cd7bce81f7e81843c3660043e040455f0c311cefc1e20e3d9cb6406f451"
+        },
+        "src::vdbesort::vdbeIncrMergerNew": {
+          "file": "src/vdbesort.c",
+          "signature_hash": "959137f2c50a823e38377a7d420f74b37fc82871faeb740ac6132b7d48ccdbce"
+        },
+        "src::vdbesort::vdbeSorterFlushPMA": {
+          "file": "src/vdbesort.c",
+          "signature_hash": "41da2b5fac2d39152a431c62f802c5650d3ed07f7cdda224caa38a4aef8b883d"
+        }
+      },
+      "verifier_files": {
+        "test/sort.test": {
+          "content_hash": "d2cd306c7da0720a30a59ed339cc3f7df48d629c53504dae14ca1f2c8d500aa1"
+        },
+        "test/sort4.test": {
+          "content_hash": "ae9ed0838bc1667ff0f0fa0b8f8f6350a17ff6c15417f0a5ee705b9f97191142"
+        },
+        "test/sortfault.test": {
+          "content_hash": "cc2900f51f9d4f7f6771ac558618c9de759bbd2505764e87b48c479481e99bae"
+        }
+      }
+    },
+    "operation.unlock_notify::register": {
+      "signatures": {
+        "src::notify::sqlite3_unlock_notify": {
+          "file": "src/notify.c",
+          "signature_hash": "c5ec189e7d5abf039d6d601f08338d555e125d24fef668105ac719f7f9646afa"
+        }
+      },
+      "verifier_files": {
+        "test/notify1.test": {
+          "content_hash": "c5ca3f9566927881396ad883878b88bb84f5488ddebdcb67b467513952706110"
+        },
+        "test/notify2.test": {
+          "content_hash": "7d6e568d3b6246a344ee4855c504c86f7428d22f361197a123033b72735d50eb"
+        }
+      }
+    },
+    "operation.util::randomness": {
+      "signatures": {
+        "src::random::chacha_block": {
+          "file": "src/random.c",
+          "signature_hash": "12a765b51a4f4d23bdbb5c7283c046ce1fe45a09edf0f4e6dd93dca422f2703e"
+        },
+        "src::random::sqlite3_randomness": {
+          "file": "src/random.c",
+          "signature_hash": "2f97ce363178e34c3aedd0ce22b8d5e3466c14ee8dba03def36d9897c36c0ea7"
+        }
+      },
+      "verifier_files": {
+        "test/func.test": {
+          "content_hash": "f1dbe1bec6189e66a7cbf7f10e8b14f8d92a0774ac7c0c88d6d5f7b462be5583"
+        }
+      }
+    },
+    "operation.vacuum::run_vacuum": {
+      "signatures": {
+        "src::vacuum::sqlite3RunVacuum": {
+          "file": "src/vacuum.c",
+          "signature_hash": "01df5db96dbfaa6b2811aac0009433e04f943849414cf86e9ad3a91fec3ba591"
+        },
+        "src::vacuum::sqlite3Vacuum": {
+          "file": "src/vacuum.c",
+          "signature_hash": "c7a7b68454291268dfa806549fe08586db309128e601df7f3f3cfdd769db6f17"
+        }
+      },
+      "verifier_files": {
+        "test/vacuum-into.test": {
+          "content_hash": "911cd5510ab71b2c0e5aae784ed5ec59f90336750a44f336afa8d36b33ff17c5"
+        },
+        "test/vacuum.test": {
+          "content_hash": "e0587be296d5ede8978bd3cca379340789f6d07f8db8cf15f9ad9353fa64209e"
+        }
+      }
+    },
+    "operation.vdbe::bind_and_column": {
+      "signatures": {
+        "src::vdbeapi::sqlite3_bind_text": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "9893aeec6d38a3194a4bca6142378d3fa1884b94938f1d3b25e866eae763fa36"
+        },
+        "src::vdbeapi::sqlite3_column_text": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "4fa7ca5d904f585db62ae45e82173a5168a83f63d634e17d2a0645c78c5a179c"
+        },
+        "src::vdbeapi::vdbeUnbind": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "2d4b1d1c5a9a91fc52e2e5ddc94ee3341f4b326d4fc66dc3991d7bfae4e6813b"
+        },
+        "src::vdbemem::sqlite3VdbeChangeEncoding": {
+          "file": "src/vdbemem.c",
+          "signature_hash": "a3858e33a603a75784c1f16ae039b723c5f05dd85f6f6f3f4eb65cccfe1a9bf0"
+        }
+      },
+      "verifier_files": {
+        "test/bind.test": {
+          "content_hash": "6c970e16c129aefcdb48406864874909d63d36b2f2d64138bfcd5c6ba69a9d93"
+        },
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        }
+      }
+    },
+    "operation.vdbe::blob_io": {
+      "signatures": {
+        "src::vdbeblob::blobSeekToRow": {
+          "file": "src/vdbeblob.c",
+          "signature_hash": "74ee5a2392a7315f391e42698278442b15eeeaa44811a3b07dc1720bf47c785a"
+        },
+        "src::vdbeblob::sqlite3_blob_open": {
+          "file": "src/vdbeblob.c",
+          "signature_hash": "8c206b62dd802a5347396f1148c05e0fa0d5058f8b56f636392aa428966ce513"
+        },
+        "src::vdbeblob::sqlite3_blob_write": {
+          "file": "src/vdbeblob.c",
+          "signature_hash": "6458d8814a8a5af8262ca1b28749b80c37bfb3ae44edb9efbca9a72e098a8466"
+        }
+      },
+      "verifier_files": {
+        "test/e_blobwrite.test": {
+          "content_hash": "4149b63697ec9fe2ee0978941473eda00d5a5416883c664b2953b07589a46775"
+        },
+        "test/incrblob.test": {
+          "content_hash": "d0e1b7dd5bdcbe0469dfff342c9d08447f8984f51fcf1e55e4ef35ee06b2d6df"
+        }
+      }
+    },
+    "operation.vdbe::exec": {
+      "signatures": {
+        "src::vdbe::sqlite3VdbeExec": {
+          "file": "src/vdbe.c",
+          "signature_hash": "11a95c1c79c0d1fb897f0b44460351a07f343f751f602efcfc3644197d82eacd"
+        }
+      },
+      "verifier_files": {
+        "test/corruptC.test": {
+          "content_hash": "1be9d5575ba0b3bd5e7968525b7f461f16f53ad08780907df5c67f64efcf7165"
+        },
+        "test/interrupt.test": {
+          "content_hash": "6d1fbe7572c1a8dc997bdc1a3aa0e53e515925a942c0ed04b1148754fbed74f8"
+        },
+        "test/schema.test": {
+          "content_hash": "eeaad901d4c717ed52d1681054ec260f386c8b8372b41221d0c172dc3551cbfb"
+        }
+      }
+    },
+    "operation.vdbe::halt": {
+      "signatures": {
+        "src::vdbeaux::sqlite3VdbeCheckFkDeferred": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "262a8a5f776bf624a294eb1c636157382e94f36d1e6a6e6cfda1bb4565e2b689"
+        },
+        "src::vdbeaux::sqlite3VdbeCloseStatementIfNeeded": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "fe7ac4026117d00b5c7deaead154ddd5347143e7d0cff17c93a390166cdae4ae"
+        },
+        "src::vdbeaux::sqlite3VdbeHalt": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "b104a3d650adfcd75253f6f58d082750d3cb9450ad6f1de970f02090d1607717"
+        },
+        "src::vdbeaux::vdbeCommit": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "1a7244d3731e8d8f7e868fd0899e08f6f246cd47c92f0e8366f4ad57c9fcce5a"
+        }
+      },
+      "verifier_files": {
+        "test/attach2.test": {
+          "content_hash": "9737001be2b49603d0fe8c0d0ab868c20a3c9dcd7efb61f54b84be657f67f46e"
+        },
+        "test/conflict.test": {
+          "content_hash": "1e52a91931b2deca948843e700452a94cb29ee9bba2b9a480bb1f82c5650a03c"
+        },
+        "test/conflict2.test": {
+          "content_hash": "3837c29a36dbb64cff10b8b0c0c185bb45ba5043570ce8ff08f2a96b773042dc"
+        },
+        "test/fkey2.test": {
+          "content_hash": "04a23caa0135a1298f15a8d161c29897c32b971c6456a129ee9a805e19c8bb5d"
+        }
+      }
+    },
+    "operation.vdbe::make_ready": {
+      "signatures": {
+        "src::vdbeaux::sqlite3VdbeMakeReady": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "047b94c6e860eecce3f9e116d2fefabbf6d40bba53f0a07a57eb14e6fa383872"
+        },
+        "src::vdbeaux::sqlite3VdbeRewind": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "8913e3d4db6062dc001e742c1654d1d11c2fbdd6fcdbadc48ba98d37cef0f0dc"
+        }
+      },
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        }
+      }
+    },
+    "operation.vdbe::reset_or_finalize": {
+      "signatures": {
+        "src::vdbeapi::sqlite3_finalize": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "e712fdf6042e4b34f188445cad7c9bc3ebeab3b0b7dd863eba1d5ae10d45c588"
+        },
+        "src::vdbeapi::sqlite3_reset": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "74d88773f9cf6cb4c9c067f856bf0f1df2bcf3904446c49cf36987be6abb8673"
+        },
+        "src::vdbeaux::sqlite3VdbeFinalize": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "4905e3c98c9e1ba8e1b9a11652da521032d5960df65d043c8a4ae42fc2c46855"
+        },
+        "src::vdbeaux::sqlite3VdbeReset": {
+          "file": "src/vdbeaux.c",
+          "signature_hash": "d1498e3f4643a965b8a6dc8db46b99fb3be5d31553d62d16899e544b3b0955ed"
+        }
+      },
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        },
+        "test/capi3c.test": {
+          "content_hash": "1ae1504d705be5dd332f10247d65579b4f640823896f2e8e1061f7d4ebdcac4e"
+        }
+      }
+    },
+    "operation.vdbe::step": {
+      "signatures": {
+        "src::vdbeapi::sqlite3Step": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "31e20c4bfe800cc4ca3302d9c02c5f41d1209d1e81c00dd0cac910c2d6bdad9c"
+        },
+        "src::vdbeapi::sqlite3_step": {
+          "file": "src/vdbeapi.c",
+          "signature_hash": "9982712ef4cceb841dff561d20c3246a5462e862af95e701d58cce731cd81583"
+        }
+      },
+      "verifier_files": {
+        "test/busy.test": {
+          "content_hash": "98a8a5fed7c0847cfbd2585abc574016ee23efeed6487c647e174ddfd6601d6c"
+        },
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        },
+        "test/capi3c.test": {
+          "content_hash": "1ae1504d705be5dd332f10247d65579b4f640823896f2e8e1061f7d4ebdcac4e"
+        }
+      }
+    },
+    "operation.vfs::check_reserved_lock": {
+      "signatures": {
+        "src::os::sqlite3OsCheckReservedLock": {
+          "file": "src/os.c",
+          "signature_hash": "c4d049905c47c7f52adafffcdeaff4756849fd7c981b9b147a44a4542404b946"
+        },
+        "src::os_unix::unixCheckReservedLock": {
+          "file": "src/os_unix.c",
+          "signature_hash": "829f320e35a7a8a9183a6e3b360afc862e012d95cc1df20b6ba1b3ce413a5127"
+        }
+      },
+      "verifier_files": {
+        "test/pager1.test": {
+          "content_hash": "b14f9f61d197e0e54b05841f0083329547dec2186ae47123b74d486d9dc91e47"
+        }
+      }
+    },
+    "operation.vfs::delete_file": {
+      "signatures": {
+        "src::os::sqlite3OsDelete": {
+          "file": "src/os.c",
+          "signature_hash": "b5cf6fc66ed29411cb9b748b066e431ec7a355db2135c0849827cf289cdb95a5"
+        },
+        "src::os_unix::unixDelete": {
+          "file": "src/os_unix.c",
+          "signature_hash": "7d026b7244aaf44b0e84e3fa1b4bb16fc55561ef38b6768248cafe7e7aaa0caf"
+        }
+      },
+      "verifier_files": {
+        "test/sync2.test": {
+          "content_hash": "f4f2926e8bd7346224f07d07b003ad1102f94429f124a1b7f82051f5e88e64b8"
+        }
+      }
+    },
+    "operation.vfs::dl_open": {
+      "signatures": {
+        "src::os::sqlite3OsDlOpen": {
+          "file": "src/os.c",
+          "signature_hash": "1d8eb9d4dd6d84f395442a576bce9efe200b6d45793fa434858792b6e21d6a2f"
+        },
+        "src::os::sqlite3OsDlSym": {
+          "file": "src/os.c",
+          "signature_hash": "27300cb170786e8aea388bd4bb9fe91639c30d7f7dd36d0b94a5cccb7f068fc7"
+        }
+      },
+      "verifier_files": {
+        "test/loadext.test": {
+          "content_hash": "3f0dec774212ed8ca1c58d9100ac3506e7713a563509d410511d0a5a35c9891f"
+        }
+      }
+    },
+    "operation.vfs::file_io": {
+      "signatures": {
+        "src::os::sqlite3OsRead": {
+          "file": "src/os.c",
+          "signature_hash": "97573e9e00b2f7a5ebbe5e9df634ba088756b1fa38e1970923181ae18e8765d7"
+        },
+        "src::os::sqlite3OsTruncate": {
+          "file": "src/os.c",
+          "signature_hash": "2b845ad7c85796051bf217624ff04b5ed6d2953a694c8bd0f3e6a76d2f0f451c"
+        },
+        "src::os::sqlite3OsWrite": {
+          "file": "src/os.c",
+          "signature_hash": "06a568b241ddeb83a8407cf76b01c31544b6f6a1e00a48d55050966034077eb1"
+        },
+        "src::os_unix::unixRead": {
+          "file": "src/os_unix.c",
+          "signature_hash": "fa04d5132a1af4258e338ef1758e7c1d4786333df94f80ea0c16ffacf7d24e5f"
+        },
+        "src::os_unix::unixWrite": {
+          "file": "src/os_unix.c",
+          "signature_hash": "05323a25e9a6f3630926799ea0006e0c5830a4f0db9284f7316f6165dd41d7b8"
+        }
+      },
+      "verifier_files": {
+        "test/ioerr.test": {
+          "content_hash": "d3df7795966ed87a64a9f76e7678194d985c0485a01ff54c8f1428a0167c3651"
+        },
+        "test/ioerr2.test": {
+          "content_hash": "8ceb1184e33b8b29d69eb151a69ad212aa236ea2afb27583e96b6ac879db01a2"
+        }
+      }
+    },
+    "operation.vfs::lock": {
+      "signatures": {
+        "src::os::sqlite3OsLock": {
+          "file": "src/os.c",
+          "signature_hash": "fe7b282fad72829f9c4ab48c311bab504f36b334d766d8c46db637017a567757"
+        },
+        "src::os_unix::unixFileLock": {
+          "file": "src/os_unix.c",
+          "signature_hash": "716069852a5dae82d99ec4d5c0585e447dd65076780231896ba39a0387a945bf"
+        },
+        "src::os_unix::unixLock": {
+          "file": "src/os_unix.c",
+          "signature_hash": "4798f0ad697b5f0e9024f1a459ef7502f9d83fb4a5f797ccdbe9edd460db7cfc"
+        }
+      },
+      "verifier_files": {
+        "test/lock.test": {
+          "content_hash": "d2bb117dc8286648b704418c37eb98aad60dde3dde0a84c4dc69554f8ee27e1b"
+        },
+        "test/lock2.test": {
+          "content_hash": "e810d5915f325ffc6ffa5f7fe80aeb82ec2e45d9065d98c926f984108982e47a"
+        },
+        "test/lock5.test": {
+          "content_hash": "37805dd81034015a1e327599ed26c33d1d7f9871d55cb568736ab66a279a9cd0"
+        }
+      }
+    },
+    "operation.vfs::open_file": {
+      "signatures": {
+        "src::os::sqlite3OsOpen": {
+          "file": "src/os.c",
+          "signature_hash": "dc78c17f949866bb2e1239edb60d401e17fb66e7a4628c775e91bf137000ce80"
+        },
+        "src::os_unix::unixOpen": {
+          "file": "src/os_unix.c",
+          "signature_hash": "6c05f833a122159f22d80fe285e1e726986bde7a5f1a22e7980b950fe4bbd22b"
+        }
+      },
+      "verifier_files": {
+        "test/e_uri.test": {
+          "content_hash": "cd3025c2190ef2fe2d6edd3903e4ba39e82c6af90514ba649332ace29c0a3a17"
+        }
+      }
+    },
+    "operation.vfs::register_vfs": {
+      "signatures": {
+        "src::os::sqlite3_vfs_register": {
+          "file": "src/os.c",
+          "signature_hash": "7de9d0fa5dcabf63cb263e42406e8ea6700a32eaa8b583e1852ad0ab3474f390"
+        },
+        "src::os::sqlite3_vfs_unregister": {
+          "file": "src/os.c",
+          "signature_hash": "f9e76c7f4e26241006af81a7808efe261d8b6c72e9732c644c19517100942013"
+        }
+      },
+      "verifier_files": {
+        "test/capi3.test": {
+          "content_hash": "70e82fe68717b27f6e6238fbb6215a579e5b32a29a3d3c0fd8367fa253668f4b"
+        }
+      },
+      "verifier_symbols": {
+        "src::test1::vfs_unlink_test": {
+          "file": "src/test1.c",
+          "signature_hash": "be4c1fbc210f378ede8594695a719216b3af7f6ac4a23cc12ea1cee96f28d337",
+          "body_hash": "e7a0cc536d8a8b0392b385c8a75e6b269e0a6cf9bde210cda60ae8845721b797"
+        }
+      }
+    },
+    "operation.vfs::shm_barrier": {
+      "signatures": {
+        "src::os::sqlite3OsShmBarrier": {
+          "file": "src/os.c",
+          "signature_hash": "9c5102df812283cc40e2f7afe56fff40b61c3414c97bb78735a120429299fefb"
+        }
+      },
+      "verifier_files": {
+        "test/walthread.test": {
+          "content_hash": "7b7990608735fcffde238bb5f655571b099b8ec77f7e3505846cf6814243b047"
+        }
+      }
+    },
+    "operation.vfs::shm_lock": {
+      "signatures": {
+        "src::os::sqlite3OsShmLock": {
+          "file": "src/os.c",
+          "signature_hash": "b64dcd14b245c0e117b8cd00118218c283cb5209c3d83129c2d8401a6a4d8222"
+        },
+        "src::os_unix::unixShmNode": {
+          "file": "src/os_unix.c",
+          "signature_hash": "ea6cfd549c33e15ba82de8d8fab17e13349bb01463b0b4717884102b6f11647f"
+        },
+        "src::os_unix::unixShmSystemLock": {
+          "file": "src/os_unix.c",
+          "signature_hash": "a0a1f5c26eaf686f33124cc0220d85df1eab6a2cf583a665aa30fbb6b6b2a423"
+        }
+      },
+      "verifier_files": {
+        "test/walprotocol.test": {
+          "content_hash": "c89ed6522092f3eb720127e32473afd4e96da1558f9c0d4ee92c846bf91133b5"
+        },
+        "test/walsetlk.test": {
+          "content_hash": "9f8c33a29e4b71db360393601c91ecbe5d3dad103fbe0b99cb0cd36e95d103d4"
+        }
+      }
+    },
+    "operation.vfs::shm_map": {
+      "signatures": {
+        "src::os::sqlite3OsShmMap": {
+          "file": "src/os.c",
+          "signature_hash": "71cf9508b101085c5923949f79b410b6f3b06cad9b4af8f0f25ea1e31c2a5e06"
+        },
+        "src::os_unix::unixOpenSharedMemory": {
+          "file": "src/os_unix.c",
+          "signature_hash": "1821b1518c8dfc47e230eeddd7f89dd97e1001589566379dca94608d150bb59d"
+        },
+        "src::os_unix::unixShmRegionPerMap": {
+          "file": "src/os_unix.c",
+          "signature_hash": "794dc9447a3a4678883b779a9661c2f6af98f635887f9eaf4fd4c9f31aea4cc5"
+        }
+      },
+      "verifier_files": {
+        "test/walro.test": {
+          "content_hash": "4c97837e05f827d07ffba7cc9241291a9e328a509efcced9876a183f4baebd29"
+        },
+        "test/walroshm.test": {
+          "content_hash": "eda289c82527e4fa9ddc26913bf30af6550757e47b62a4d72cbab2900898f0c9"
+        }
+      }
+    },
+    "operation.vfs::sync": {
+      "signatures": {
+        "src::os::sqlite3OsSync": {
+          "file": "src/os.c",
+          "signature_hash": "2e1a8d32335c434c96f544e7caebd458d4474385d5466c8a8f75aeb7b208cd57"
+        },
+        "src::os_unix::full_fsync": {
+          "file": "src/os_unix.c",
+          "signature_hash": "4533a2e9ed05641a3d20b56e3c161e65a888298124bfec2a371e68b7343a6c78"
+        },
+        "src::os_unix::unixSync": {
+          "file": "src/os_unix.c",
+          "signature_hash": "c510fd9ddb7eceab7936132d7a65406ac72f8ad39a76a2409a364d25b672dced"
+        }
+      },
+      "verifier_files": {
+        "test/sync.test": {
+          "content_hash": "a062639671a0ef5296c413a556086bf1affbf3692aedba3571fca51d40a9cc51"
+        }
+      },
+      "verifier_symbols": {
+        "src::test_journal::jtSync": {
+          "file": "src/test_journal.c",
+          "signature_hash": "43047ecdb5ba044f2ac767c49c84b616abb8079e5555fb2521e5fc4aea7048cd",
+          "body_hash": "ada27430376092f13a1a21d9d68d35de67eaad4b99c2395531ebcfc897cda579"
+        }
+      }
+    },
+    "operation.vfs::unlock": {
+      "signatures": {
+        "src::os::sqlite3OsUnlock": {
+          "file": "src/os.c",
+          "signature_hash": "182bae8693b7cfe135c67ff31deac1e32feadc85e18beb168116d0fd2d592987"
+        },
+        "src::os_unix::posixUnlock": {
+          "file": "src/os_unix.c",
+          "signature_hash": "ba0eac2347410725f2851237443d22cd1d7f453af9a7ac69fe6e3af591a2e5e8"
+        },
+        "src::os_unix::unixUnlock": {
+          "file": "src/os_unix.c",
+          "signature_hash": "73cc2fdd1f0c45ececcc28e9dbd547e3539b9ef2b5a58ba3647d45061fd378e1"
+        }
+      },
+      "verifier_files": {
+        "test/lock.test": {
+          "content_hash": "d2bb117dc8286648b704418c37eb98aad60dde3dde0a84c4dc69554f8ee27e1b"
+        }
+      }
+    },
+    "operation.wal::append_frames": {
+      "signatures": {
+        "src::wal::sqlite3WalFrames": {
+          "file": "src/wal.c",
+          "signature_hash": "74658535cac226d121662f9d0b50dc687c5f3a5d4fc31b8fcae78531074ccdb9"
+        },
+        "src::wal::walFrames": {
+          "file": "src/wal.c",
+          "signature_hash": "aa8a76f274cefe79acafa40e1ac51897dce207843bca288c8396d5b23dca9040"
+        },
+        "src::wal::walRewriteChecksums": {
+          "file": "src/wal.c",
+          "signature_hash": "5d0d06e61038ee0789bbf5991ccafe971021adee02f51a5e27870bb7894a8687"
+        },
+        "src::wal::walWriteOneFrame": {
+          "file": "src/wal.c",
+          "signature_hash": "c64829f1170e1eee94409e35f57eb255ea96949ca4be08b8577f8de42d210cfa"
+        },
+        "src::wal::walWriteToLog": {
+          "file": "src/wal.c",
+          "signature_hash": "beac10544ec9b3115f0a470014eba1c473013f56b79dad7162dfa7d29b362b40"
+        }
+      },
+      "verifier_files": {
+        "test/wal.test": {
+          "content_hash": "c9450fd62960b80526df61c0e0df967dbc79cd319edddba4b358006ef86cd21c"
+        },
+        "test/walcrash3.test": {
+          "content_hash": "6c46d14f3cb9551bae50a7851ca93060ec522ee3410b6d6c336086e2efbac7d5"
+        },
+        "test/walhook.test": {
+          "content_hash": "7234a2d6c32d83765e0c2c0122164e077452e385c95c7e48b841edfda4f59ce8"
+        }
+      }
+    },
+    "operation.wal::begin_read_snapshot": {
+      "signatures": {
+        "src::wal::sqlite3WalBeginReadTransaction": {
+          "file": "src/wal.c",
+          "signature_hash": "7a05cfdca4c9a792e0adb5c6803a3d846c9a488c51f2e6d4d8ec475b1136038a"
+        },
+        "src::wal::walBeginReadTransaction": {
+          "file": "src/wal.c",
+          "signature_hash": "3096473822068202e43a1bbe1e46778d5cc77df968e7900eaee9813387519010"
+        },
+        "src::wal::walTryBeginRead": {
+          "file": "src/wal.c",
+          "signature_hash": "85ae1c0371803736c3594ab7cc0a8c80e89e12603b049a749388e01ac832f304"
+        }
+      },
+      "verifier_files": {
+        "test/wal3.test": {
+          "content_hash": "5654ff9cdd3f9d92a8a116674c79de60b3faecf1a4d08e88a88e8a3f42f8471f"
+        },
+        "test/walprotocol.test": {
+          "content_hash": "c89ed6522092f3eb720127e32473afd4e96da1558f9c0d4ee92c846bf91133b5"
+        },
+        "test/walthread.test": {
+          "content_hash": "7b7990608735fcffde238bb5f655571b099b8ec77f7e3505846cf6814243b047"
+        }
+      }
+    },
+    "operation.wal::begin_write": {
+      "signatures": {
+        "src::wal::sqlite3WalBeginWriteTransaction": {
+          "file": "src/wal.c",
+          "signature_hash": "afe9d9e08e98c575578c25e9a620f7214adb53e75dfedf603ad8221463c376c0"
+        },
+        "src::wal::walLockExclusive": {
+          "file": "src/wal.c",
+          "signature_hash": "a9a543dc5053099f05938af10c56801d4109e67c4fd4c936b5d3a8bb075c6ec8"
+        }
+      },
+      "verifier_files": {
+        "test/wal6.test": {
+          "content_hash": "ea20a1ae361ad7db2fefb242a9e72ae482231cd1b6e4be7a3ef6d41edbcdf3ba"
+        },
+        "test/walprotocol2.test": {
+          "content_hash": "41ea0e85c5f7369a8fce240451eb4bbb7feac3eab6aa2c5515ed1668d7726757"
+        }
+      }
+    },
+    "operation.wal::checkpoint": {
+      "signatures": {
+        "src::wal::sqlite3WalCheckpoint": {
+          "file": "src/wal.c",
+          "signature_hash": "7edc5c259369c3b31f0d0e6d3db5721507370aeb077177792d7a9d6e12a8e45d"
+        },
+        "src::wal::walBusyLock": {
+          "file": "src/wal.c",
+          "signature_hash": "a9593ba2afc42f2bff64def9ac754bdf0da7ad67abfd2b0ac429f31883d9cbe3"
+        },
+        "src::wal::walCheckpoint": {
+          "file": "src/wal.c",
+          "signature_hash": "49b044c032cf0298d4ecdb1b3e8d68f3dc4e682512cad9bf48f1f36a5f4166eb"
+        },
+        "src::wal::walIteratorInit": {
+          "file": "src/wal.c",
+          "signature_hash": "7820f2a8448fc74c4012901eeac84a59d788bbb1ea89386034b8dd652ed50082"
+        }
+      },
+      "verifier_files": {
+        "test/e_walckpt.test": {
+          "content_hash": "47c9f8d0bc2c62f8f16ed9dec015b10a3e9d2fc513ad8617d21eb124ca96a83d"
+        },
+        "test/wal5.test": {
+          "content_hash": "2b13cd28ed73edec2c03504086606cc4d3e4f1bad7660dbd484f3b97ff4157f9"
+        },
+        "test/walckptnoop.test": {
+          "content_hash": "9bc24790b5b292c53573d273fb92be5fd65e157f139463da407a7f3d8fdacc5f"
+        }
+      }
+    },
+    "operation.wal::close_wal": {
+      "signatures": {
+        "src::wal::sqlite3WalClose": {
+          "file": "src/wal.c",
+          "signature_hash": "e176f6c80123aebfa5698d98a021220c447dbfa71b0e729273a5e6459817f6a5"
+        },
+        "src::wal::walIndexClose": {
+          "file": "src/wal.c",
+          "signature_hash": "cf216bb8c0afd2c2b17e25d364e19bd289b5567f3521e24803c1ffcd27084b41"
+        },
+        "src::wal::walLimitSize": {
+          "file": "src/wal.c",
+          "signature_hash": "4a2eda9bab1108e4a090f69b8609483a360117ec16cb62e156f2e0a2076a4535"
+        }
+      },
+      "verifier_files": {
+        "test/wal.test": {
+          "content_hash": "c9450fd62960b80526df61c0e0df967dbc79cd319edddba4b358006ef86cd21c"
+        },
+        "test/walpersist.test": {
+          "content_hash": "e01fbf633cb0439532a3c310e0eea724bac23737f3eb908d02b367bd5ef461f7"
+        }
+      }
+    },
+    "operation.wal::end_read_snapshot": {
+      "signatures": {
+        "src::wal::sqlite3WalEndReadTransaction": {
+          "file": "src/wal.c",
+          "signature_hash": "3dc229b8d2c0d5f2f45e0816abcdb366025a065639d24a08588127ffc32ff9ab"
+        },
+        "src::wal::walUnlockShared": {
+          "file": "src/wal.c",
+          "signature_hash": "4514bcac5cd60d867fca4e226cf01860c48f5cff953dba4990ac3c8082257f93"
+        }
+      },
+      "verifier_files": {
+        "test/wal3.test": {
+          "content_hash": "5654ff9cdd3f9d92a8a116674c79de60b3faecf1a4d08e88a88e8a3f42f8471f"
+        }
+      }
+    },
+    "operation.wal::end_write": {
+      "signatures": {
+        "src::wal::sqlite3WalEndWriteTransaction": {
+          "file": "src/wal.c",
+          "signature_hash": "6068b0c76ba7f268b3a0eb0edbee3aa10702ea5ac19ea6d745f45160f938a783"
+        },
+        "src::wal::walUnlockExclusive": {
+          "file": "src/wal.c",
+          "signature_hash": "69da8fb18a64a7987187bc617095c60f7b433a768a80843d70225e8a6f69023e"
+        }
+      },
+      "verifier_files": {
+        "test/wal.test": {
+          "content_hash": "c9450fd62960b80526df61c0e0df967dbc79cd319edddba4b358006ef86cd21c"
+        }
+      }
+    },
+    "operation.wal::find_frame": {
+      "signatures": {
+        "src::wal::sqlite3WalFindFrame": {
+          "file": "src/wal.c",
+          "signature_hash": "4861e4894af007ab7269b0d43c1f5efa33bdbc100a2ca47f2b1113c952becd85"
+        },
+        "src::wal::walFindFrame": {
+          "file": "src/wal.c",
+          "signature_hash": "58f161835a3afa1304c5accc9b4e61d8c0c7bfb8da81d1a29bbb8324c61c283c"
+        },
+        "src::wal::walHashGet": {
+          "file": "src/wal.c",
+          "signature_hash": "79bd6556e7fe7df1f874173fad0e74ef9161b4861af1fd29c94c05c5fcd925ac"
+        }
+      },
+      "verifier_files": {
+        "test/wal.test": {
+          "content_hash": "c9450fd62960b80526df61c0e0df967dbc79cd319edddba4b358006ef86cd21c"
+        },
+        "test/wal64k.test": {
+          "content_hash": "5e5260c5a93c69b6262574815c06d379fd079e3978dc94dbdb2e25a2c4698871"
+        }
+      }
+    },
+    "operation.wal::open_wal": {
+      "signatures": {
+        "src::wal::sqlite3WalHeapMemory": {
+          "file": "src/wal.c",
+          "signature_hash": "8024b1dad52e2503bcca8be0842186e97521daed05e3b545babdd9765e847d35"
+        },
+        "src::wal::sqlite3WalOpen": {
+          "file": "src/wal.c",
+          "signature_hash": "87ec283babcd68f54ddd01333fe5d30fee1a015b241d815f2e6cdc2bbe927327"
+        }
+      },
+      "verifier_files": {
+        "test/walmode.test": {
+          "content_hash": "a81642aa917dc96246d6a89419e141c7e2370bf1c562724223dfc439a6b8279e"
+        },
+        "test/walnoshm.test": {
+          "content_hash": "a50241c67574f44993505b62c31b973a452cb46d796e4c789d1349208166b2ce"
+        }
+      }
+    },
+    "operation.wal::recover_index": {
+      "signatures": {
+        "src::wal::walIndexAppend": {
+          "file": "src/wal.c",
+          "signature_hash": "87246933f3f94b4fa3aab55c2467efc82081ba068ee9efa325f312614f6388f3"
+        },
+        "src::wal::walIndexReadHdr": {
+          "file": "src/wal.c",
+          "signature_hash": "795c7ac62aba4cd5a6133a93fc9df2200f44f60d05263b7673c085e0c99b4f12"
+        },
+        "src::wal::walIndexRecover": {
+          "file": "src/wal.c",
+          "signature_hash": "34d5d28508972d74db581ceb94250c587c424ac17ffe1376c7b6ecf670c9f2ba"
+        },
+        "src::wal::walIndexTryHdr": {
+          "file": "src/wal.c",
+          "signature_hash": "8111c9c5c09970af07caed2fd132e9f3578f3c844a1ce82f975d0bc5d290938c"
+        }
+      },
+      "verifier_files": {
+        "test/walcksum.test": {
+          "content_hash": "fbb2517d0c8497de90d730afbe5af25e819ec041f85131a6ea99409efae94256"
+        },
+        "test/walcrash.test": {
+          "content_hash": "5022b93f6d45a3f31981afe1bad9eb7dbd4551993ddaa6bf37cf90744d4c2480"
+        },
+        "test/walcrash2.test": {
+          "content_hash": "1c06d543b149c98fe3881aee37c6585538adda27206e43c79745d253041419c1"
+        }
+      }
+    },
+    "operation.wal::restart_log": {
+      "signatures": {
+        "src::wal::walRestartHdr": {
+          "file": "src/wal.c",
+          "signature_hash": "75c99d4a1ba49e71b9ebdad97f8152e62cd9f6072f2107066ca1616111967c0f"
+        },
+        "src::wal::walRestartLog": {
+          "file": "src/wal.c",
+          "signature_hash": "c43c0e250d5c1931d1b14ef46dca85a1e68ec983bbb8bdd794feae5788e9b81f"
+        }
+      },
+      "verifier_files": {
+        "test/wal2.test": {
+          "content_hash": "0d38a809465251d102b5445cae82cdc8780d8804e36b9455485e78cae249c7c0"
+        },
+        "test/walrestart.test": {
+          "content_hash": "a5323a1b25050b1d5916250f713088c696bc3469bfaf91243f9944242cd7d990"
+        }
+      }
+    },
+    "operation.wal::snapshot": {
+      "signatures": {
+        "src::wal::sqlite3WalSnapshotCheck": {
+          "file": "src/wal.c",
+          "signature_hash": "2ba235e63536fdea24e18912673fb5417b9029b74b86f946d64782d4d93205c9"
+        },
+        "src::wal::sqlite3WalSnapshotGet": {
+          "file": "src/wal.c",
+          "signature_hash": "e14e4e3fb5e0f1996927838de8a3edb7d68818bacdade2a281cf8c179ff155f2"
+        },
+        "src::wal::sqlite3WalSnapshotOpen": {
+          "file": "src/wal.c",
+          "signature_hash": "b507f998698a42991dda806bfcab3ce538242b5e34ec090fdc5ae54ac5a77d40"
+        },
+        "src::wal::sqlite3WalSnapshotRecover": {
+          "file": "src/wal.c",
+          "signature_hash": "3482149b68a99f4da2fecd1d93fe7010e1b53e24efde4233e88970242ac6e5a5"
+        }
+      },
+      "verifier_files": {
+        "test/snapshot.test": {
+          "content_hash": "dc1710c21d408cc70ae594844aafc7e1461a997b0305f03fead1c7c3cfc80a47"
+        },
+        "test/snapshot2.test": {
+          "content_hash": "74cf88bb9fec2b5277b5ade489e50d0ab3ecd280f1bf00ede7b97b39653e4392"
+        }
+      }
+    },
+    "operation.wal::undo": {
+      "signatures": {
+        "src::wal::sqlite3WalSavepointUndo": {
+          "file": "src/wal.c",
+          "signature_hash": "400d00114d3d9e74fc59738881adaf37cf7fe6427594f1968b4d56229347e016"
+        },
+        "src::wal::sqlite3WalUndo": {
+          "file": "src/wal.c",
+          "signature_hash": "4719723515282b9e08360ef00180edc9bcdb86abe8fa417a4b0e8b37bc1f6c20"
+        },
+        "src::wal::walCleanupHash": {
+          "file": "src/wal.c",
+          "signature_hash": "bd840a19ef3b7b19a5513f21ead7bb2f7ab8f1337a7464e2b51b6ef70c5709fa"
+        }
+      },
+      "verifier_files": {
+        "test/savepoint.test": {
+          "content_hash": "e30774f25952bcad84c1eff7645e1ffa6365bda2e650c6ccda8a60e0b6184d79"
+        },
+        "test/wal.test": {
+          "content_hash": "c9450fd62960b80526df61c0e0df967dbc79cd319edddba4b358006ef86cd21c"
+        }
+      }
+    },
+    "config.btree::auto_vacuum": {
+      "signatures": {
+        "src::btree::sqlite3BtreeGetAutoVacuum": {
+          "file": "src/btree.c",
+          "signature_hash": "e01ff47f1e76b768f9903d1b03f8e43013773c95b1da1bac02384904c48f539a"
+        },
+        "src::btree::sqlite3BtreeSetAutoVacuum": {
+          "file": "src/btree.c",
+          "signature_hash": "9764372c84d117fa79a725e79a5f21df436a06294f884d3329856e2fcefaca56"
+        }
+      },
+      "verifier_files": {
+        "test/autovacuum.test": {
+          "content_hash": "f5fe2794e12120d601e3a9d66906370b2bf94f3966141e1a3e81b770dc9db24c"
+        },
+        "test/incrvacuum.test": {
+          "content_hash": "aacef08a75f11fcb1c47c03f57be1148ee1cab77f470ecf653152339f8dd374d"
+        }
+      }
+    },
+    "config.btree::cell_size_check": {
+      "signatures": {
+        "src::btree::btreeComputeFreeSpace": {
+          "file": "src/btree.c",
+          "signature_hash": "43b8b5238b06bd66ac88c2e723a4fb049668e075faacaa12a5e295004000d30e"
+        }
+      },
+      "verifier_files": {
+        "test/corruptC.test": {
+          "content_hash": "1be9d5575ba0b3bd5e7968525b7f461f16f53ad08780907df5c67f64efcf7165"
+        }
+      }
+    },
+    "config.btree::page_size": {
+      "signatures": {
+        "src::btree::sqlite3BtreeSetPageSize": {
+          "file": "src/btree.c",
+          "signature_hash": "6cf9b51d13d3c9e5cfc720f7dec525e4d2310a44e219a8042893b42f7407580b"
+        }
+      },
+      "verifier_files": {
+        "test/pagesize.test": {
+          "content_hash": "5cbf5c93297cfad6139f44428e1e2e0bd06584170ea12463a1160b2dc26f06e0"
+        }
+      }
+    },
+    "config.btree::secure_delete": {
+      "signatures": {
+        "src::btree::sqlite3BtreeSecureDelete": {
+          "file": "src/btree.c",
+          "signature_hash": "46f89fce639d40269f19919914a983c935066b1c455c556f6bc090d996c3745b"
+        }
+      },
+      "verifier_files": {
+        "test/securedel.test": {
+          "content_hash": "23661cc5355c037a558cf09dd6aedf46479c461c3d24d309d71eb25b06a98cc4"
+        },
+        "test/securedel2.test": {
+          "content_hash": "baec535ed244d88ded73687c99e407cccf76c83350502adb818d5cd2f2564b9a"
+        }
+      }
+    },
+    "config.btree::shared_cache": {
+      "signatures": {
+        "src::btree::sqlite3_enable_shared_cache": {
+          "file": "src/btree.c",
+          "signature_hash": "1fffc455f57bfc1c2b86e9a938ad6141d7b684420a7e37849fb24c16fe1a48c3"
+        }
+      },
+      "verifier_files": {
+        "test/shared.test": {
+          "content_hash": "ca964704aa3799d43215a07abf0091ad71714644f5d4232faacd1ee673a1253a"
+        },
+        "test/sharedlock.test": {
+          "content_hash": "85abe55fe208dee81021f18f73044b7d573334da3c72a09d155c8c1148a2a417"
+        }
+      }
+    },
+    "config.c_api::busy_timeout": {
+      "signatures": {
+        "src::main::sqlite3_busy_timeout": {
+          "file": "src/main.c",
+          "signature_hash": "3be0fa16e8166ae56733f94e952407e9fff974f8508f857e7109e4c03602b93e"
+        },
+        "src::main::sqliteDefaultBusyCallback": {
+          "file": "src/main.c",
+          "signature_hash": "97dfd03635ceddd1b7906676b3b5cfbeef648d74521ff6943bf9b1950864955a"
+        }
+      },
+      "verifier_files": {
+        "test/busy.test": {
+          "content_hash": "98a8a5fed7c0847cfbd2585abc574016ee23efeed6487c647e174ddfd6601d6c"
+        },
+        "test/busy2.test": {
+          "content_hash": "74fd5fbf0d742791733d7b2b547ff2c77a6c87bcf7183a5f5d6d616651ce866b"
+        }
+      }
+    },
+    "config.c_api::defensive": {
+      "signatures": {
+        "src::main::sqlite3_db_config": {
+          "file": "src/main.c",
+          "signature_hash": "77271b28575380906fe29980e0c544e83c36425ef764233032f0d92943f71b4a"
+        }
+      },
+      "verifier_files": {
+        "test/dbpage.test": {
+          "content_hash": "05b3ced4187b3ad585e7b28daa4a1a5cfc6493ac0270250aadb21967ca0bf28c"
+        }
+      }
+    },
+    "config.c_api::load_extension": {
+      "signatures": {
+        "src::loadext::sqlite3_enable_load_extension": {
+          "file": "src/loadext.c",
+          "signature_hash": "66a3f3a6bfbc9074d1bab5c5921b1c3a3fa3c3c7ac6a16cca5a184c4f2300c3c"
+        }
+      },
+      "verifier_files": {
+        "test/loadext.test": {
+          "content_hash": "3f0dec774212ed8ca1c58d9100ac3506e7713a563509d410511d0a5a35c9891f"
+        }
+      }
+    },
+    "config.c_api::wal_autocheckpoint": {
+      "signatures": {
+        "src::main::sqlite3WalDefaultHook": {
+          "file": "src/main.c",
+          "signature_hash": "0778e34a3ca39d2e3af1ed76946843d30550ae39346351b7dd0498d630488bfe"
+        },
+        "src::main::sqlite3_wal_autocheckpoint": {
+          "file": "src/main.c",
+          "signature_hash": "d5e6d3e06afebdcab8fd586b2bae250bc7f84ea7c7cc2d6d3450a2e376305011"
+        }
+      },
+      "verifier_files": {
+        "test/e_walauto.test": {
+          "content_hash": "021dfa5157b8fd0049e46945edd28198d600a3122ee030bf7d575753f749229f"
+        },
+        "test/walhook.test": {
+          "content_hash": "7234a2d6c32d83765e0c2c0122164e077452e385c95c7e48b841edfda4f59ce8"
+        }
+      }
+    },
+    "config.codegen::foreign_keys": {
+      "signatures": {
+        "src::fkey::sqlite3FkActions": {
+          "file": "src/fkey.c",
+          "signature_hash": "52ba1aaa439fbf9f73e7740230f777ab65303f9b0406879755ff98ab9934685a"
+        },
+        "src::fkey::sqlite3FkCheck": {
+          "file": "src/fkey.c",
+          "signature_hash": "9a69727b8423e995807e36b0e3aaf9012d7bd044ff985fa187c3ac81f69f5f5a"
+        }
+      },
+      "verifier_files": {
+        "test/e_fkey.test": {
+          "content_hash": "811e6203c20bfaa8d49373959ed525d5a4f4b4ba5a00e550be92c6cf477113a2"
+        },
+        "test/fkey1.test": {
+          "content_hash": "20436756f38eb973925d590b9944a4ef3e6473336847e90613f79c6c9c8e0531"
+        }
+      }
+    },
+    "config.codegen::on_conflict": {
+      "signatures": {
+        "src::insert::sqlite3GenerateConstraintChecks": {
+          "file": "src/insert.c",
+          "signature_hash": "91e7483d5d80abdd525acd649413e8470d69720d1a7d9b204758ee9b502f918d"
+        },
+        "src::sqliteInt::OE_Replace": {
+          "file": "src/sqliteInt.h",
+          "signature_hash": "16768e56e25ce2ffbfdb8c3a65f34a383ac0913997794f3c192ba95f5cd00601"
+        },
+        "src::sqliteInt::OE_Rollback": {
+          "file": "src/sqliteInt.h",
+          "signature_hash": "db923134fd3f46da7992fda7fe2747fc19c556c930dee4ebcf16798fb1a3ae5e"
+        },
+        "src::sqliteInt::OE_Update": {
+          "file": "src/sqliteInt.h",
+          "signature_hash": "a2c05857f679fc9265c7f16c1d6d983db83e1ccb16290fd3e8d3deff8b3f28b7"
+        }
+      },
+      "verifier_files": {
+        "test/conflict.test": {
+          "content_hash": "1e52a91931b2deca948843e700452a94cb29ee9bba2b9a480bb1f82c5650a03c"
+        },
+        "test/conflict2.test": {
+          "content_hash": "3837c29a36dbb64cff10b8b0c0c185bb45ba5043570ce8ff08f2a96b773042dc"
+        }
+      }
+    },
+    "config.codegen::recursive_triggers": {
+      "signatures": {
+        "src::trigger::sqlite3CodeRowTrigger": {
+          "file": "src/trigger.c",
+          "signature_hash": "c763e41633ea112c9926dd3d10490c3cd1fb748aed236cbc3feff9b4c8e4219f"
+        }
+      },
+      "verifier_files": {
+        "test/triggerC.test": {
+          "content_hash": "5c9bb3dfd05636b921f02cfb9c5c8f7c1eb8f662815f1ff6a243fd3e289355ee"
+        }
+      }
+    },
+    "config.memory::hard_heap_limit": {
+      "signatures": {
+        "src::malloc::sqlite3_release_memory": {
+          "file": "src/malloc.c",
+          "signature_hash": "49d70fd32acaee8a4736dfd545b0eb10a37ae424d034ad58607450e5f714bc2b"
+        }
+      },
+      "verifier_files": {
+        "test/memdb1.test": {
+          "content_hash": "4435042a608ccae4680768920146a0497d4b6f9192d84f98b64fd3c972acd8a7"
+        },
+        "test/softheap1.test": {
+          "content_hash": "25bbebe1574d6ca558db8a8f6a30f6ca8e5b24e36764b56b2fce809f479a0a1f"
+        }
+      }
+    },
+    "config.memory::memsys": {
+      "signatures": {
+        "src::mem2::sqlite3MemSetDefault": {
+          "file": "src/mem2.c",
+          "signature_hash": "aa3ff8777ba293e1229b6923d154e65e0675055bdccb4ea2f50222d4a34d75a0"
+        }
+      },
+      "verifier_files": {
+        "test/memsubsys1.test": {
+          "content_hash": "12d0beaf965117560b299c5f6bc004ce06a4aa0293e1907690f2cbd2f76aa3a4"
+        }
+      }
+    },
+    "config.mutex::threading_mode": {
+      "signatures": {
+        "src::main::sqlite3_config": {
+          "file": "src/main.c",
+          "signature_hash": "e5a6e90ff8c5f462d573c21d5cdd7c3d16ff97dcd85ecccbee8efd2727e7ec68"
+        }
+      },
+      "verifier_files": {
+        "test/mutex1.test": {
+          "content_hash": "9035e3594a0c6fab4e1d0a9465934a1af1e8e1197cc27056d605ee73f5e5529e"
+        },
+        "test/thread1.test": {
+          "content_hash": "24e752a24716fc5d8622ccdb5616440c7232b89f9a2a0f597df65c2a432dc668"
+        }
+      }
+    },
+    "config.mutex::threadsafe": {
+      "signatures": {
+        "src::mutex::sqlite3MutexInit": {
+          "file": "src/mutex.c",
+          "signature_hash": "7cea25d9bf7dba80d2d8160b9597207408fcffea1499891809a637da0f40aef2"
+        }
+      },
+      "verifier_files": {
+        "test/mutex1.test": {
+          "content_hash": "9035e3594a0c6fab4e1d0a9465934a1af1e8e1197cc27056d605ee73f5e5529e"
+        }
+      }
+    },
+    "config.page_cache::cache_size": {
+      "signatures": {
+        "src::pcache1::pcache1EnforceMaxPage": {
+          "file": "src/pcache1.c",
+          "signature_hash": "ad07c18272aae007203a156289caae7afbcac0dd9325cc2c027b18e9868f2422"
+        },
+        "src::pcache::sqlite3PcacheSetCachesize": {
+          "file": "src/pcache.c",
+          "signature_hash": "f7a4c27d175f867b8d5057fca40d91cefdbe1debc19b760da64f5e02593a8ba5"
+        }
+      },
+      "verifier_files": {
+        "test/pcache.test": {
+          "content_hash": "0ae8cc1ed318b9609557fd39cc9f5cc226d67df3346052a1cbe79b01ddb19762"
+        }
+      }
+    },
+    "config.pager::atomic_write": {
+      "signatures": {
+        "src::pager::sqlite3PagerCommitPhaseOne": {
+          "file": "src/pager.c",
+          "signature_hash": "79becc604acb5f3321b47289fa6e08ace5db56c2c887634003ce66ffc9449fc2"
+        }
+      },
+      "verifier_files": {
+        "test/atomic.test": {
+          "content_hash": "bb65fb206abf710b0eca83b895fac1e08ab5506b98ba0c54901cec3bcce6a294"
+        },
+        "test/atomic2.test": {
+          "content_hash": "a6baa15143246b406086008aa4567a4d16519f30a93a0a399d3e5989faf88e75"
+        }
+      }
+    },
+    "config.pager::cache_spill": {
+      "signatures": {
+        "src::pager::pagerStress": {
+          "file": "src/pager.c",
+          "signature_hash": "06b7739d957708d712d6a8e1081d2a194a839ae22ef32806c254be0770670e50"
+        }
+      },
+      "verifier_files": {
+        "test/pragma.test": {
+          "content_hash": "cc79cdf7b75d844810814c5ae9a655ff7c03f68fb32df9f068aaf34f99746db4"
+        }
+      }
+    },
+    "config.pager::journal_mode": {
+      "signatures": {
+        "src::pager::PAGER_JOURNALMODE_WAL": {
+          "file": "src/pager.h",
+          "signature_hash": "a9f100cbd99918cf61a46fb25dcf64c42f6217301dfe63c74def790514246480"
+        },
+        "src::pager::sqlite3PagerSetJournalMode": {
+          "file": "src/pager.c",
+          "signature_hash": "d2c13e5c41cc5a2568f71f17a9fa41046ed26f491a915fbaaea8fb3cd2e15e78"
+        }
+      },
+      "verifier_files": {
+        "test/jrnlmode.test": {
+          "content_hash": "05e75b03eff5a08dd8b74c5e216011ccabb055f4a39000fc09440fd2b99eeb52"
+        },
+        "test/walmode.test": {
+          "content_hash": "a81642aa917dc96246d6a89419e141c7e2370bf1c562724223dfc439a6b8279e"
+        }
+      }
+    },
+    "config.pager::journal_size_limit": {
+      "signatures": {
+        "src::pager::sqlite3PagerJournalSizeLimit": {
+          "file": "src/pager.c",
+          "signature_hash": "8777529f170e0dceb6252db9727f51148650491bb31b52118007f622f5c7fb8a"
+        }
+      },
+      "verifier_files": {
+        "test/jrnlmode.test": {
+          "content_hash": "05e75b03eff5a08dd8b74c5e216011ccabb055f4a39000fc09440fd2b99eeb52"
+        }
+      }
+    },
+    "config.pager::locking_mode": {
+      "signatures": {
+        "src::pager::sqlite3PagerLockingMode": {
+          "file": "src/pager.c",
+          "signature_hash": "7cc26a30df2e11926c7a0b2c9b25f085ae10c212fedf4db4b5a954eca6a398c3"
+        },
+        "src::wal::sqlite3WalHeapMemory": {
+          "file": "src/wal.c",
+          "signature_hash": "8024b1dad52e2503bcca8be0842186e97521daed05e3b545babdd9765e847d35"
+        }
+      },
+      "verifier_files": {
+        "test/exclusive.test": {
+          "content_hash": "9ed3c1a91d7e76734f0f36d0029dd3a875348b6f2b191a143f58ac2b1adfb5b2"
+        },
+        "test/walnoshm.test": {
+          "content_hash": "a50241c67574f44993505b62c31b973a452cb46d796e4c789d1349208166b2ce"
+        }
+      }
+    },
+    "config.pager::mmap_size": {
+      "signatures": {
+        "src::pager::getPageMMap": {
+          "file": "src/pager.c",
+          "signature_hash": "ef033b65c6f5e93149887617724d242136190d9135e1e2943886744d32285c2c"
+        },
+        "src::pager::sqlite3PagerSetMmapLimit": {
+          "file": "src/pager.c",
+          "signature_hash": "d1b952b163e8223c826ff87d18af2fd697c9eddf0ca1a9c2762b52720609af8b"
+        }
+      },
+      "verifier_files": {
+        "test/mmap1.test": {
+          "content_hash": "e7b08094c0524f7c10d64550fe9e11d412c6013797ed6345694f85932716f844"
+        }
+      }
+    },
+    "config.pager::synchronous": {
+      "signatures": {
+        "src::pager::PAGER_SYNCHRONOUS_EXTRA": {
+          "file": "src/pager.h",
+          "signature_hash": "9a7bcf89d0b6541a6ff50d841aa5534c44962d23b7ddac4933d8015cd71a6c35"
+        },
+        "src::pager::sqlite3PagerSetFlags": {
+          "file": "src/pager.c",
+          "signature_hash": "ff02fd56141723367eb6150eb676ba0efda12708c5d4964d40fa401a6681e340"
+        }
+      },
+      "verifier_files": {
+        "test/sync.test": {
+          "content_hash": "a062639671a0ef5296c413a556086bf1affbf3692aedba3571fca51d40a9cc51"
+        },
+        "test/sync2.test": {
+          "content_hash": "f4f2926e8bd7346224f07d07b003ad1102f94429f124a1b7f82051f5e88e64b8"
+        }
+      }
+    },
+    "config.planner::automatic_index": {
+      "signatures": {
+        "src::where::whereLoopAddBtree": {
+          "file": "src/where.c",
+          "signature_hash": "bdbc741b5742b97735a7f3f8cf6d69bd342217e8bb788a35e7749cffa6a302d8"
+        }
+      },
+      "verifier_files": {
+        "test/autoindex1.test": {
+          "content_hash": "f9fe05321671dcb137ebac420dcb58d38dff7579e358559b8e3ebb893405a0d5"
+        }
+      }
+    },
+    "config.schema::trusted_schema": {
+      "signatures": {
+        "src::callback::sqlite3FindFunction": {
+          "file": "src/callback.c",
+          "signature_hash": "17fc7b97a69f2f4e2ec3aaf8ff26055fc7c5feed8341766992fa7be84b305bcb"
+        }
+      },
+      "verifier_files": {
+        "test/trustschema1.test": {
+          "content_hash": "ad8dc552cb673df2a13f07ea57d73e839ba9244a045e02893d440387dddd1eee"
+        }
+      }
+    },
+    "config.sorter::threads": {
+      "signatures": {
+        "src::vdbesort::vdbeSorterCreateThread": {
+          "file": "src/vdbesort.c",
+          "signature_hash": "9e3351dc3a3551774186b2b1ac7dca8ab54daaab4d2dfd7a1fd8f6d4bb997f7e"
+        }
+      },
+      "verifier_files": {
+        "test/sort4.test": {
+          "content_hash": "ae9ed0838bc1667ff0f0fa0b8f8f6350a17ff6c15417f0a5ee705b9f97191142"
+        }
+      }
+    },
+    "config.vdbe::query_only": {
+      "signatures": {
+        "src::vdbe::sqlite3VdbeExec": {
+          "file": "src/vdbe.c",
+          "signature_hash": "11a95c1c79c0d1fb897f0b44460351a07f343f751f602efcfc3644197d82eacd"
+        }
+      },
+      "verifier_files": {
+        "test/pragma3.test": {
+          "content_hash": "f907e7a7e84ce1e06608f7606c11f079a34a6a94fc20f04c05d12ac6fcb8f340"
+        }
+      }
+    },
+    "config.wal::setlk_timeout": {
+      "signatures": {
+        "src::wal::walEnableBlocking": {
+          "file": "src/wal.c",
+          "signature_hash": "d7adbe793bb872115710d70b1eecff795795c5f6570910db01032eb292727fbd"
+        },
+        "src::wal::walEnableBlockingMs": {
+          "file": "src/wal.c",
+          "signature_hash": "545867500ba773a4795798b65e5ec8f138553393053d7ee21162c78b0da65907"
+        }
+      },
+      "verifier_files": {
+        "test/walsetlk.test": {
+          "content_hash": "9f8c33a29e4b71db360393601c91ecbe5d3dad103fbe0b99cb0cd36e95d103d4"
+        }
+      }
+    },
+    "config.wal::wal_checkpoint": {
+      "signatures": {
+        "src::wal::sqlite3WalCheckpoint": {
+          "file": "src/wal.c",
+          "signature_hash": "7edc5c259369c3b31f0d0e6d3db5721507370aeb077177792d7a9d6e12a8e45d"
+        }
+      },
+      "verifier_files": {
+        "test/e_walckpt.test": {
+          "content_hash": "47c9f8d0bc2c62f8f16ed9dec015b10a3e9d2fc513ad8617d21eb124ca96a83d"
+        },
+        "test/wal5.test": {
+          "content_hash": "2b13cd28ed73edec2c03504086606cc4d3e4f1bad7660dbd484f3b97ff4157f9"
+        },
+        "test/walckptnoop.test": {
+          "content_hash": "9bc24790b5b292c53573d273fb92be5fd65e157f139463da407a7f3d8fdacc5f"
+        }
+      }
+    }
+  }
+}
