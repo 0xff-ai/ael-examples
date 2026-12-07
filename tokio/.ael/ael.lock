@@ -1,0 +1,2383 @@
+{
+  "entities": {
+    "invariant.blocking_shutdown_does_not_interrupt_running_work": {
+      "verifier_files": {
+        "tokio/tests/rt_handle_block_on.rs": {
+          "content_hash": "77e3e15eb96f29a90f9ed987c877d6e7626a1e4e1cb4a357e2d6acea47bbf089"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::loom_blocking::blocking_shutdown": {
+          "file": "tokio/src/runtime/tests/loom_blocking.rs",
+          "signature_hash": "08f227718ebbf3c56904efd32d49d4eb5473649c03eb7d1ec0a95af509426d06",
+          "body_hash": "ee2a2a98f16406556e7f4fa3136c0318b9da85e2b4588dbc97bd0fbd7c0e2344"
+        }
+      }
+    },
+    "invariant.blocking_threads_bounded": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::loom_blocking::blocking_shutdown": {
+          "file": "tokio/src/runtime/tests/loom_blocking.rs",
+          "signature_hash": "08f227718ebbf3c56904efd32d49d4eb5473649c03eb7d1ec0a95af509426d06",
+          "body_hash": "ee2a2a98f16406556e7f4fa3136c0318b9da85e2b4588dbc97bd0fbd7c0e2344"
+        },
+        "tokio::tests::rt_threaded::max_blocking_threads": {
+          "file": "tokio/tests/rt_threaded.rs",
+          "signature_hash": "8efaf6db81f35655512bb63a33444ddd99503fef29f12d5cfa1bfa2589bddf46",
+          "body_hash": "15ce4ae3f929732f91d45316da61f9d0eb67a3979f073683a163357556cc9275"
+        }
+      }
+    },
+    "invariant.bounded_channel_drains_reservations": {
+      "verifier_symbols": {
+        "tokio::tests::sync_mpsc::ready_close_cancel_bounded": {
+          "file": "tokio/tests/sync_mpsc.rs",
+          "signature_hash": "5d09aa346a3b709fb8ba800347f345bc16439b9ed2221b14ca63ffa35aed3488",
+          "body_hash": "4ca88285fab8fcf4d58165af059acc5b485f74b8cba393c9852cd8e78ae00477"
+        },
+        "tokio::tests::sync_mpsc::recv_close_gets_none_reserved": {
+          "file": "tokio/tests/sync_mpsc.rs",
+          "signature_hash": "d3753847f0e584dd1421a9ef54171a1848ed15998db48cc983834c3e40cc0181",
+          "body_hash": "9a399ebe33362d8d214df2fd5842fd7f1ef9dfe221d6bb1669bb193775a8a4ec"
+        }
+      }
+    },
+    "invariant.cancellation_flows_downward": {
+      "verifier_symbols": {
+        "tokio-util::src::sync::tests::loom_cancellation_token::cancel_parent_and_child": {
+          "file": "tokio-util/src/sync/tests/loom_cancellation_token.rs",
+          "signature_hash": "f54350cf100c961af7eb15477464435e68d39a11b70eaa92c37bf8e5c440e2ab",
+          "body_hash": "9ecdd62910d0e112039651b2353db04b2c919f87f279968aa17ffa698950ec2d"
+        },
+        "tokio-util::tests::sync_cancellation_token::cancel_child_token_through_parent": {
+          "file": "tokio-util/tests/sync_cancellation_token.rs",
+          "signature_hash": "92f010ba3de7166a39bcc1dc56bccae37cd63a4fdb2fb60828c3df4402344ccb",
+          "body_hash": "904df7943163927a1bb811de8205640d325ca430284bfd73fd126f9c5f14ce6b"
+        },
+        "tokio-util::tests::sync_cancellation_token::cancel_child_token_without_parent": {
+          "file": "tokio-util/tests/sync_cancellation_token.rs",
+          "signature_hash": "3833245076acdceb72af5df3904d7da7d089d94593b50c9e208c71eb8824eadb",
+          "body_hash": "e3b0d74f9c41e8c1eff92bbf819c0860e40b42fe00ec21bc9ecdcd14d5bfab77"
+        },
+        "tokio-util::tests::sync_cancellation_token::create_child_token_after_parent_was_cancelled": {
+          "file": "tokio-util/tests/sync_cancellation_token.rs",
+          "signature_hash": "2efb6097d5540d77f834b38f7a6178d6988b2460dbc25acab79e250f7f540e5b",
+          "body_hash": "67e0bc65f24b1d6b21c613db118ad89ad80a44a4872168d2ecf49c79443c5460"
+        }
+      }
+    },
+    "invariant.coop_budget_bounds_task_poll": {
+      "verifier_symbols": {
+        "tokio::src::coop::test::bugeting": {
+          "file": "tokio/src/coop.rs",
+          "signature_hash": "41f6c5266c0e9e9134ec97ff5f049e573704752951713ed21f9b75a716638c83",
+          "body_hash": "5a6c762c84b5cc2d789b24e8f640e7e8a6af8776ac2dc4e416ad7e43b9fc0da2"
+        },
+        "tokio::tests::rt_threaded::coop_and_block_in_place": {
+          "file": "tokio/tests/rt_threaded.rs",
+          "signature_hash": "6323db19c69c6d0aa7e94efa3662c3ce45c1b7c15213a0a0377f8a9ed024a254",
+          "body_hash": "8cdbfdd5e41e9b84e6e366d070f652d5235bfe265d91c3a36aa972c9dbf47558"
+        }
+      }
+    },
+    "invariant.current_thread_driver_ownership": {
+      "verifier_symbols": {
+        "tokio::tests::rt_basic::spawned_task_does_not_progress_without_block_on": {
+          "file": "tokio/tests/rt_basic.rs",
+          "signature_hash": "5e7dd4db1df8aa82c5d4a590b7ceca383bee7657102cdb4e734b2961dc482ec1",
+          "body_hash": "1c30ad0dc5137e2ca96eb532fd576f6cbd519c87366df82c71ecf55c3094a342"
+        }
+      }
+    },
+    "invariant.delay_queue_deadline_order": {
+      "verifier_symbols": {
+        "tokio-util::tests::time_delay_queue::expires_before_last_insert": {
+          "file": "tokio-util/tests/time_delay_queue.rs",
+          "signature_hash": "ae747583e0d7d185d2cbdf41114b89716e0eae5f5c2b6095e302e5a5e07352f3",
+          "body_hash": "b63c84f5638ce5aca0454a7bf01656e8947fa8b49f95ac4d993a9107d23a9ada"
+        },
+        "tokio-util::tests::time_delay_queue::reset_entry": {
+          "file": "tokio-util/tests/time_delay_queue.rs",
+          "signature_hash": "6cbb0cba440e0c416f48344a02272b1ed1c9799ed94769fc5d009558cc2d842a",
+          "body_hash": "8eeb4351ef35f022b637b8040d7fda7d6c42191e7c8a6b2e068453c519089c35"
+        },
+        "tokio-util::tests::time_delay_queue::single_short_delay": {
+          "file": "tokio-util/tests/time_delay_queue.rs",
+          "signature_hash": "19e142592842c6439a85766abbb5fbf2271bc9386d0d125a65f9d79fadf5f135",
+          "body_hash": "21f51eb94c1db0eb8456f364ed6adca08ab9bafd6e84001b4e31d64d6558b567"
+        }
+      }
+    },
+    "invariant.driver_shutdown_wakes_waiters": {
+      "verifier_symbols": {
+        "tokio::tests::io_async_fd::driver_shutdown_wakes_pending_race": {
+          "file": "tokio/tests/io_async_fd.rs",
+          "signature_hash": "3f2a38e72909a74a89d88a57fbf468ef054e8ec0cf1c6e5600d7e4695dbed45c",
+          "body_hash": "b7d7a3bf760dd16db2b107dbcc39042aebd675f21d606d2e89c3d089e60f77f9"
+        },
+        "tokio::tests::io_driver_drop::drop_wakes": {
+          "file": "tokio/tests/io_driver_drop.rs",
+          "signature_hash": "14babb3f3021ce697d6fb00defcaee633c3c6dd384f5450bc3faceb6438a551f",
+          "body_hash": "6610ba2b600001ea029c42e4eed445297f23047e27442e1ac202b59269cdbee1"
+        },
+        "tokio::tests::io_driver_drop::tcp_doesnt_block": {
+          "file": "tokio/tests/io_driver_drop.rs",
+          "signature_hash": "15ef915c2c600e80d712151a1d40afb31ac0f966a6b2755c4115abf36115166b",
+          "body_hash": "d30aee6ee94868a0c6badeb3348e4dcb055facd15fbe79e1c04551c10f231d42"
+        }
+      }
+    },
+    "invariant.dropped_children_reaped": {
+      "verifier_symbols": {
+        "tokio::src::process::unix::orphan::test::drain_attempts_a_single_reap_of_all_queued_orphans": {
+          "file": "tokio/src/process/unix/orphan.rs",
+          "signature_hash": "92a6d9e6666e3409ca58363ff952de20b6624a2935b6946d68a692ae11d029d5",
+          "body_hash": "1611bf28cc96d9d4def78f675436252659582f279c2b733ec56675fff8a6b24c"
+        },
+        "tokio::src::process::unix::orphan::test::no_reap_if_no_signal_received": {
+          "file": "tokio/src/process/unix/orphan.rs",
+          "signature_hash": "ef8db2682232339886754cedb26e4e2eec67e1fbe60c11594fbef56662c6cb31",
+          "body_hash": "7ceb75a4d26684a80e77e62cfc535acecd8655ab5c9164472657f3cca6b5fc72"
+        },
+        "tokio::src::process::unix::reap::test::drop_enqueues_orphan_if_wait_fails": {
+          "file": "tokio/src/process/unix/reap.rs",
+          "signature_hash": "27cdaf6e5d72f6f3fbd0a035a593433d144eae19277e3e23ea09c1470c86310c",
+          "body_hash": "7c260d90ce6362298d6823fc3cc76f3abd1c9f843ea4645236c722712fe5d7a3"
+        }
+      }
+    },
+    "invariant.file_write_completion_boundary": {
+      "verifier_symbols": {
+        "tokio::src::fs::file::tests::sync_all_ordered_after_write": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "ee57295d503a49d862975f0e7f25d12d693f5e83cf3d882f7d4d076bcdae4c09",
+          "body_hash": "31508a863a86e4d05f345f0e5f0b5f421d2666dabf5ff2d497e955d030e323e8"
+        },
+        "tokio::src::fs::file::tests::write_read_flush_err": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "7f2b43f7b1004e9644d0b592570623ceab8f774ea522f85840460384e0672bbb",
+          "body_hash": "e9fa4afaa6773bcbd08fd4fc2349b7f98bd3c5bb8ddd55b8c3fea85ca7720737"
+        },
+        "tokio::src::fs::file::tests::write_write_err": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "d8c972db753e70c4fb5c924acb249286fd272992fdd3278a8fca1b159bf39070",
+          "body_hash": "1af4be88da83a4e70287683dc5a0ddef958bc5e66d370df51dbbb6abadef6c15"
+        }
+      }
+    },
+    "invariant.framed_eof_drains": {
+      "verifier_symbols": {
+        "tokio-util::tests::framed_read::multi_frames_on_eof": {
+          "file": "tokio-util/tests/framed_read.rs",
+          "signature_hash": "4b9ebb3796dd0a4cc03b667229cafe3cbeb8b98f5d48e108d52290f39ffde5b8",
+          "body_hash": "360dfdf9ac26775cc48bde6c1ce49c3a1ae0d1d6d9eeb352f82af7e79a15c361"
+        },
+        "tokio-util::tests::framed_read::read_eof_then_resume": {
+          "file": "tokio-util/tests/framed_read.rs",
+          "signature_hash": "8fe758c69d2efa56b90f0fcda9a7d9713ff331e5f33826e06786d148177b21bb",
+          "body_hash": "45052186834233fcb5e17a335cbb633b465ed0964ce9e56b73857fa78a3401fb"
+        }
+      }
+    },
+    "invariant.length_delimited_frame_limit": {
+      "verifier_symbols": {
+        "tokio-util::tests::length_delimited::read_max_frame_len": {
+          "file": "tokio-util/tests/length_delimited.rs",
+          "signature_hash": "7b436d9e8399a3c5bb33e62f58191210b924fb73932973e1204f20c0c803b147",
+          "body_hash": "ced450616b06e135c4a041dcfda22f8e9ed2cf3570576bd34f2d5df52ea65f41"
+        },
+        "tokio-util::tests::length_delimited::read_update_max_frame_len_in_flight": {
+          "file": "tokio-util/tests/length_delimited.rs",
+          "signature_hash": "c4f9b4f397dddae9908a3018569b21af664dfb76db5a7bd111a5bd7fb6151725",
+          "body_hash": "66e8f8cd6b836a7848b82abaef7a42b8875a74f6e2b2fa1964dcfb857ccb4f1f"
+        },
+        "tokio-util::tests::length_delimited::write_max_frame_len": {
+          "file": "tokio-util/tests/length_delimited.rs",
+          "signature_hash": "6430173ce9e2687db54ede186a0b0378a626f8f014964dd338bb7f55368724fc",
+          "body_hash": "5a4ab1a461779a3d3f08fd88182fef587c50d49e32f1c099feebee58a42866eb"
+        }
+      }
+    },
+    "invariant.local_tasks_stay_on_owner_thread": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::loom_local::wake_during_shutdown": {
+          "file": "tokio/src/runtime/tests/loom_local.rs",
+          "signature_hash": "7d35be043ec2b7e8fb8dde9cdcdb969c8d2bf183df7fa530c36a9c3d6052f416",
+          "body_hash": "2584e49abc3d890f38c745899238f80e0d9a22246ccf876cedc3f002fd3bc46d"
+        },
+        "tokio::tests::task_abort::remote_abort_local_set_3929": {
+          "file": "tokio/tests/task_abort.rs",
+          "signature_hash": "84038416ac07f4a26da5783947188c0255e625b36a8a53c621082911a993baed",
+          "body_hash": "32f6a757de977b67318362d58a9c6af49efc4647693b9aa4beb49908c0332333"
+        },
+        "tokio::tests::task_local_set::all_spawns_are_local": {
+          "file": "tokio/tests/task_local_set.rs",
+          "signature_hash": "a13fa9793470ab5974d3e500e01a33733fc1660496afb4516c2d9d02de8a608a",
+          "body_hash": "607b8a6811eae030318ee54bb3c275457d3490ba6fbdf38f0ca390daa5cfbf69"
+        },
+        "tokio::tests::task_local_set::drop_cancels_remote_tasks": {
+          "file": "tokio/tests/task_local_set.rs",
+          "signature_hash": "b93e76fc772698ea7519b9f1ce7e22b5c921acd95d26f956c5a6904b8c5380cb",
+          "body_hash": "10300f27534b37b5ec96c12df4fe97296ffd65024f527b597708cb902529e004"
+        }
+      }
+    },
+    "invariant.mpsc_bounded_capacity": {
+      "verifier_symbols": {
+        "tokio::src::sync::tests::loom_mpsc::closing_and_sending": {
+          "file": "tokio/src/sync/tests/loom_mpsc.rs",
+          "signature_hash": "be2966f552ec47f911deb9d8e053e54711143b59d0fda2a89609e6ff0ef25415",
+          "body_hash": "7fdde1b7b149ffedca4e990d05352f733904aedc54752e5742f3de3b1bba79a6"
+        },
+        "tokio::tests::sync_mpsc::drop_permit_releases_permit": {
+          "file": "tokio/tests/sync_mpsc.rs",
+          "signature_hash": "d213050c34b5622d8ef18c0d0b3dd69cfe914fe3f59aae2c325fd78f868d4dcc",
+          "body_hash": "719a7b6ff8834f81aa3eb49c2805a77bb8400ac9b30d07ba5cc3090955dc6c26"
+        },
+        "tokio::tests::sync_mpsc::send_recv_buffer_limited": {
+          "file": "tokio/tests/sync_mpsc.rs",
+          "signature_hash": "587f6d4421270b6061ccdcae26d4ac6215b720488e9244adcb965941d8a3f616",
+          "body_hash": "8ea10e474ee8ae381f213ff039cd5027ce6029d881eb6763858fb653f7b1288b"
+        }
+      }
+    },
+    "invariant.no_nested_blocking_runtime": {
+      "verifier_files": {
+        "tokio/tests/rt_handle_block_on.rs": {
+          "content_hash": "77e3e15eb96f29a90f9ed987c877d6e7626a1e4e1cb4a357e2d6acea47bbf089"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::task_blocking::useful_panic_message_when_dropping_rt_in_rt": {
+          "file": "tokio/tests/task_blocking.rs",
+          "signature_hash": "39c43f8d64348adcbeaf8826285238a29e7081d1cf8c50efd7659b4b5661cc4a",
+          "body_hash": "bf4a3c4e2a1563782bff58f7ef11c8bc2b315e6523448770bbcbf1ef9f7a942c"
+        }
+      }
+    },
+    "invariant.no_task_starvation": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::loom_pool::group_b::shutdown_with_notification": {
+          "file": "tokio/src/runtime/tests/loom_pool.rs",
+          "signature_hash": "b0cc71a2c715bb7cdd55b3096e4416ae5863960fe366f320b409afdc1f12638c",
+          "body_hash": "b2dfee5a980a8f303c89a62e8c1b6e4470e46bccc7523d8cab74b79e3f1091f7"
+        },
+        "tokio::tests::rt_threaded::wake_during_shutdown": {
+          "file": "tokio/tests/rt_threaded.rs",
+          "signature_hash": "7d35be043ec2b7e8fb8dde9cdcdb969c8d2bf183df7fa530c36a9c3d6052f416",
+          "body_hash": "47b21007a2e457ccb1cce374f029cc9a6e2d3a2f172862d0add72c33c2ae4ba6"
+        }
+      }
+    },
+    "invariant.oneshot_single_delivery": {
+      "verifier_symbols": {
+        "tokio::src::sync::tests::loom_oneshot::smoke": {
+          "file": "tokio/src/sync/tests/loom_oneshot.rs",
+          "signature_hash": "1b1818d4def79c6ef3a2d598e714a213addcad0e0bd15f236246ab89e95e597d",
+          "body_hash": "41baa8657c3821a4fe207921754bb1062e1a9315cbfa171feabb8f1589450ec2"
+        },
+        "tokio::tests::sync_oneshot::close_rx": {
+          "file": "tokio/tests/sync_oneshot.rs",
+          "signature_hash": "1369acfb0e16e92718194dc48c74ed08a49480c25120787c3a6b7cb597631198",
+          "body_hash": "c1b9513f268ae485e53956f7b01ca0ab3933df29642caf5366d7a35a1f7a372f"
+        },
+        "tokio::tests::sync_oneshot::send_recv": {
+          "file": "tokio/tests/sync_oneshot.rs",
+          "signature_hash": "0c2cd8dd126499246b3d87c608b047c177c434af7a2c54fe1626dd59b0a09ea7",
+          "body_hash": "0c2d91dfb9ae3e756ad99ac577ed91a3b823ba1e3eb29299153c786cf7a3df04"
+        }
+      }
+    },
+    "invariant.pause_requires_current_thread": {
+      "verifier_symbols": {
+        "tokio::tests::time_pause::pause_time_in_main_threads": {
+          "file": "tokio/tests/time_pause.rs",
+          "signature_hash": "de2aabe03282c34a818f90ceaed287525c060c4d3a669e2e0466b43da543df70",
+          "body_hash": "190023f87c5b86eb4df51ce68586aa4d4d981e688cff27f9a53d9d16899c5000"
+        },
+        "tokio::tests::time_pause::pause_time_in_spawn_threads": {
+          "file": "tokio/tests/time_pause.rs",
+          "signature_hash": "48ced6b2f24cd99eb396829e80ee75bc16198429c6a5d6760c111cbf76488187",
+          "body_hash": "92cec266101f96047d9151377941fa84f08c1ff91649f65422f376320f3c52f2"
+        },
+        "tokio::tests::time_pause::paused_time_is_deterministic": {
+          "file": "tokio/tests/time_pause.rs",
+          "signature_hash": "404b9e9d1c7fa140913d83f1be61c58973fe0346f8b4bea3abb38984d75d05e8",
+          "body_hash": "b04d152ac1bac5e2bcb223fe31115bd407a463684bb4ab44ec21f893d70c4fa0"
+        }
+      }
+    },
+    "invariant.readbuf_initialized_prefix": {
+      "verifier_files": {
+        "tokio/tests/io_read.rs": {
+          "content_hash": "d257a1034a02a41897486f23bf2e26f76ab2aa1366fb944ee83cbb2569d5e4a2"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::io_read_buf::read_buf": {
+          "file": "tokio/tests/io_read_buf.rs",
+          "signature_hash": "399c31c3382c1d09b2bab8b6129bc87670878bdaa16152977cf682d35b44f852",
+          "body_hash": "b1e67f23720d33f85fd5c6ee3ac8b881ed5d9a3928c50623987fc426cf2d8e36"
+        }
+      }
+    },
+    "invariant.run_queue_capacity_bound": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::queue::fits_256": {
+          "file": "tokio/src/runtime/tests/queue.rs",
+          "signature_hash": "1f6fc06ed5ef63b6cc547e19218216fef2258d82bf69f6fffefa8fa9856b80ed",
+          "body_hash": "14535cf0379a535030425ee80e2795f47ac87e5535d303fd396448895a7deaee"
+        },
+        "tokio::src::runtime::tests::queue::overflow": {
+          "file": "tokio/src/runtime/tests/queue.rs",
+          "signature_hash": "b993092434b84c77fe11fb75891cc1ddad54b1a7a7caf49caaac5a7d374204a4",
+          "body_hash": "e80a0d84afe7f85f9035d7398818e2fc8b9d6c92eb83734d13ee36096237e8a8"
+        }
+      }
+    },
+    "invariant.select_disables_completed_mismatches": {
+      "verifier_symbols": {
+        "tokio::tests::macros_select::future_panics_after_poll": {
+          "file": "tokio/tests/macros_select.rs",
+          "signature_hash": "516f7f5de6f5f41d55f0c2cef9436a25166321a1c89384b99d7dc0a25cf441a5",
+          "body_hash": "e063fc51bdcd788e691505541370be44b7f90a81a702bbfeccd4035ce2522816"
+        }
+      }
+    },
+    "invariant.semaphore_fifo_fairness": {
+      "verifier_symbols": {
+        "tokio::src::sync::tests::loom_rwlock::concurrent_read_write": {
+          "file": "tokio/src/sync/tests/loom_rwlock.rs",
+          "signature_hash": "92f3ceaa8bbcf728341145c0b4149f28189a167a054f7d81766349563da8cab9",
+          "body_hash": "9d558be3049cbf2946fdc66d67018b5b9a2592eef7a4c72a873ee1f1e380e340"
+        },
+        "tokio::src::sync::tests::loom_semaphore_batch::batch": {
+          "file": "tokio/src/sync/tests/loom_semaphore_batch.rs",
+          "signature_hash": "6c4e89d3a55c47898904562acac738428394414de84243368f05787b83d803c9",
+          "body_hash": "7ad5b2e486851fe5c57924cf99e58e016661a49df1b90ad3cba6241d817eb4c8"
+        },
+        "tokio::src::sync::tests::loom_semaphore_batch::concurrent_cancel": {
+          "file": "tokio/src/sync/tests/loom_semaphore_batch.rs",
+          "signature_hash": "acabc3b68bc5b8e29ae4ba4f8ffccbfc5215326ae08c2ba881eb04585d7f7044",
+          "body_hash": "0935f9e8392e085f2c51ef84f130d464d7f58aed6b39baad00ccc45171d557b8"
+        },
+        "tokio::src::sync::tests::semaphore_batch::cancel_acquire_releases_permits": {
+          "file": "tokio/src/sync/tests/semaphore_batch.rs",
+          "signature_hash": "bcde15bb4321fc834f822911691f50dd2a41f70ad5b86336f90bd3c5cb4468fe",
+          "body_hash": "f8aafcc0b785b7bee6d24ba1745ad001772698240aa9af0f6db47b146f3dfc09"
+        },
+        "tokio::src::sync::tests::semaphore_batch::poll_acquire_many_unavailable": {
+          "file": "tokio/src/sync/tests/semaphore_batch.rs",
+          "signature_hash": "b81769ecb149fdcbcfec9c8193e31d5ecfb05f497e38f3c65927abd37cba61d9",
+          "body_hash": "91d99c8f731249967b87a5fd9a88885474d50eec91a440198b4f149478af98e0"
+        }
+      }
+    },
+    "invariant.shutdown_cancels_all_tasks": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::loom_pool::group_a::racy_shutdown": {
+          "file": "tokio/src/runtime/tests/loom_pool.rs",
+          "signature_hash": "cec04d04d205de9d25ad81beb1e19777539bb8e702bf57ebb5e7b47323128e0f",
+          "body_hash": "8486b36986567c7f100611b1de1a73b93457731cc5c83f2c183526f790bd42a9"
+        },
+        "tokio::src::runtime::tests::loom_shutdown_join::join_handle_cancel_on_shutdown": {
+          "file": "tokio/src/runtime/tests/loom_shutdown_join.rs",
+          "signature_hash": "cb93e4c005e64369b9e4cf3cb354d2742f31a518e05857429fc00f700b9e5a50",
+          "body_hash": "6ef56722a7907b8cb4bcc42f564311336537e0a03201bf54e6bdbedd819990c6"
+        },
+        "tokio::src::runtime::tests::task::shutdown": {
+          "file": "tokio/src/runtime/tests/task.rs",
+          "signature_hash": "5b94da18bf63d33d439b15b2feb0173542cf8cd4dfd69dda72920d0dade29c52",
+          "body_hash": "c71c6b944983a00155edbc80dbcf4530917299c2340820bbb2dd5bbf7804791e"
+        },
+        "tokio::src::runtime::tests::task::spawn_during_shutdown": {
+          "file": "tokio/src/runtime/tests/task.rs",
+          "signature_hash": "2e8773329132824d6b84bb276db7ad1722398b7e2f829a8ba7d93f0dbea53bae",
+          "body_hash": "f7eb58d1e1e971974784106baa5c222cb81f2fa043901fa6596b205ede0803a0"
+        },
+        "tokio::tests::rt_threaded::drop_threadpool_drops_futures": {
+          "file": "tokio/tests/rt_threaded.rs",
+          "signature_hash": "cd9aa5a44775c3b9382b539ec9f25d26ffb6a4c59d46d0e2f2e58a25d9fd747e",
+          "body_hash": "9d7aea8be874e375d355c2eeda8b2465710afb94da62f011690f701f19bcfbb8"
+        }
+      }
+    },
+    "invariant.signal_handler_async_signal_safe": {
+      "verifier_symbols": {
+        "tokio::src::signal::registry::tests::broadcast_returns_if_at_least_one_event_fired": {
+          "file": "tokio/src/signal/registry.rs",
+          "signature_hash": "087719e82749fb3543e82c02c00d4d3033dc136a4bc6d7530719f094f20aab59",
+          "body_hash": "3cad262404778e1ef57a08ab1ca0d2587b9fb380d1bdd0977f2cf0efd9b15b4b"
+        },
+        "tokio::src::signal::registry::tests::record_invalid_event_does_nothing": {
+          "file": "tokio/src/signal/registry.rs",
+          "signature_hash": "83fff6e7b63be185a77ba0355c7dff8477456f026bf5a7928e4ff3b252f8b169",
+          "body_hash": "7de71b0ff6c87d21475b758820e271750526214dc9d931d13875a4d2d1762d23"
+        },
+        "tokio::tests::signal_multi_rt::multi_loop": {
+          "file": "tokio/tests/signal_multi_rt.rs",
+          "signature_hash": "f818aa454367bc1e51bd8a29c72264c93f199a307a82ad3b97c819de9b9b2615",
+          "body_hash": "3ba7fcbae4a5c6178f9a7937def3e8287cfd5931e5cff19348759186c774063d"
+        }
+      }
+    },
+    "invariant.stale_readiness_discarded": {
+      "verifier_symbols": {
+        "tokio::src::io::driver::scheduled_io::test_generations_assert_same": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "6eeb199167e8da16d22ba451f10182fcf20596c8669f6f8007f06463aa1c8b45",
+          "body_hash": "585151fd705d6c4cf23985d3c15359d69f468fae9a35c41f418e0d5e40e039bb"
+        },
+        "tokio::src::util::slab::test::issue_3014": {
+          "file": "tokio/src/util/slab.rs",
+          "signature_hash": "d2f73546f7748d0882be39fb14a5534cc9db86ed681efcac6d9acc63489348d7",
+          "body_hash": "a0bb4f9f0d57aed2c4ceb6a9e456022d07e87038741b4e3161568d2308207ab6"
+        },
+        "tokio::tests::io_driver::test_drop_on_notify": {
+          "file": "tokio/tests/io_driver.rs",
+          "signature_hash": "f6a9fd307c49ac515c3fd671f643f6a764e624513cbf9d0f51896d235505bc32",
+          "body_hash": "a43c8d21d6eb55bb3cb8acfc44e7c17deb04f7fb95ea421e2763fe213e50068f"
+        }
+      }
+    },
+    "invariant.task_freed_exactly_once": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::task::create_drop1": {
+          "file": "tokio/src/runtime/tests/task.rs",
+          "signature_hash": "62cce6b53ea5a5b169bec095d686e0f97cd6ed394e1c592275d0925d6eac5132",
+          "body_hash": "63e7b8df89c8e490a1bdfb31ae34536636929c35bf4189e462e34433a41b6184"
+        },
+        "tokio::src::runtime::tests::task::create_drop2": {
+          "file": "tokio/src/runtime/tests/task.rs",
+          "signature_hash": "a57954c4bc3363479aa926127bf66bc4bd982aac9062acb1250c6c0901e380bf",
+          "body_hash": "dc526b14b277b37ebeabd840b337c1a84d0406eb2f97eb489e33d9ee552d3f25"
+        },
+        "tokio::src::runtime::tests::task::unowned_poll": {
+          "file": "tokio/src/runtime/tests/task.rs",
+          "signature_hash": "f466221a5f483cea191e0b5bae1bdaf25d049cf1e6218cc2676ff7e29209605c",
+          "body_hash": "4b75f722861be22d8ae75567ae4ea55d28f54a9b069cc7161ec57bd412ed821e"
+        },
+        "tokio::src::runtime::tests::task_combinations::test_combinations": {
+          "file": "tokio/src/runtime/tests/task_combinations.rs",
+          "signature_hash": "cc8ac6c58c6e5b72282d8635a7153091ce3f4b00aa7be2cf6fd528c7b0384478",
+          "body_hash": "e087018119c2ae04ca649ec655e3abf8cbc6a12560c0381b26641571a8c9b84d"
+        }
+      }
+    },
+    "invariant.task_panics_contained": {
+      "verifier_symbols": {
+        "tokio::tests::task_abort::test_abort_task_that_panics_on_drop_contained": {
+          "file": "tokio/tests/task_abort.rs",
+          "signature_hash": "a4126f10cbf7f63a99006f7898dd95e0c6105ef67112e7f44a589481cf4d3551",
+          "body_hash": "219d7d780ead4d16b5e8c2aa96c913fe26da9f8346d0a6337bd7a666b06d046d"
+        },
+        "tokio::tests::task_abort::test_abort_task_that_panics_on_drop_returned": {
+          "file": "tokio/tests/task_abort.rs",
+          "signature_hash": "3817122fa4ec4b887f3b8e6afae412c25632e0455b645c2113e4279fb4c32908",
+          "body_hash": "2ca008434aae0c91af850926cdd26b2ea0bc91527231d1a0d95e4fc50afac185"
+        }
+      }
+    },
+    "invariant.task_single_poller": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::loom_pool::group_b::join_output": {
+          "file": "tokio/src/runtime/tests/loom_pool.rs",
+          "signature_hash": "4405037b0d1600884d7addeb6792ae5ec4e43629ce5ee6c895478b4d0b368e32",
+          "body_hash": "40f166a629baf370e50ee9a1ab46cf917124df93ea0c92607ce550283e8be058"
+        },
+        "tokio::src::runtime::tests::loom_pool::group_b::poll_drop_handle_then_drop": {
+          "file": "tokio/src/runtime/tests/loom_pool.rs",
+          "signature_hash": "f43711014d642dcecdc5e40f68397d2ab1edf57763f278d13b29fb275bdb4a9b",
+          "body_hash": "acdc07f91ca1e5e3cdb46823f3d4a6842cc2fd5f52a7323d2e500111d23d36d9"
+        },
+        "tokio::src::runtime::tests::task_combinations::test_combinations": {
+          "file": "tokio/src/runtime/tests/task_combinations.rs",
+          "signature_hash": "cc8ac6c58c6e5b72282d8635a7153091ce3f4b00aa7be2cf6fd528c7b0384478",
+          "body_hash": "e087018119c2ae04ca649ec655e3abf8cbc6a12560c0381b26641571a8c9b84d"
+        }
+      }
+    },
+    "invariant.timeout_poll_priority": {
+      "verifier_symbols": {
+        "tokio::tests::time_timeout::simultaneous_deadline_future_completion": {
+          "file": "tokio/tests/time_timeout.rs",
+          "signature_hash": "81d736acd2045b50ddbc85c4b98672f7fad4a0b93b19c3a3970a8099ed378d67",
+          "body_hash": "58b7a863beba180f6bb7c891e396ac963c06a1120cc26c4e7b59d0c1b7b94f44"
+        },
+        "tokio::tests::time_timeout::timeout_is_not_exhausted_by_future": {
+          "file": "tokio/tests/time_timeout.rs",
+          "signature_hash": "e9b886662eb7dc01189ae07a916941f3235445f53611b31bfa501c7c378fefa1",
+          "body_hash": "7d0e90623301e5b276b6899f3ca440f1e5b0e8c13bfbe45aaf519d60b65fa2d3"
+        }
+      }
+    },
+    "invariant.timer_unlinks_before_drop": {
+      "verifier_symbols": {
+        "tokio::tests::time_sleep::drop_after_reschedule_at_new_scheduled_time": {
+          "file": "tokio/tests/time_sleep.rs",
+          "signature_hash": "489213b31cbc2a08f6fa375f16a29ae3eb47f557df29ebad9a9ffc3207ecf25b",
+          "body_hash": "47e9367f71edbb5e46afe44190aee04afa7dca85e77596af09bfe5ded1162cba"
+        },
+        "tokio::tests::time_sleep::drop_from_wake": {
+          "file": "tokio/tests/time_sleep.rs",
+          "signature_hash": "a4ce6a15238ee2a0c072258c0775ee2632ed99b5056db9d3ed692e3c065d796d",
+          "body_hash": "c0b9c07abb3b7874e153eefe57d62decf8b9a38a51be762aa651ef5dc8dffa5b"
+        }
+      }
+    },
+    "invariant.timers_never_fire_early": {
+      "verifier_symbols": {
+        "tokio::src::time::driver::tests::reset_future": {
+          "file": "tokio/src/time/driver/tests/mod.rs",
+          "signature_hash": "3d55ba60ee2dba54c19255ddf3f1f232a5defa219764deaabcaf5afd07b130c6",
+          "body_hash": "8c2804ec353706e89eb4d14c2b01bc5c011d03900400fa38dab9d06b58309c18"
+        },
+        "tokio::tests::time_sleep::reset_future_sleep_before_fire": {
+          "file": "tokio/tests/time_sleep.rs",
+          "signature_hash": "65bec8d7c80a4dd703065f964e5dacffffa2c48297e8d238afdb2edfd36c746a",
+          "body_hash": "24e69e63a1bb7761e8f84a11ecb06cd4fb8b85d1a7640421f7d0b8824ea948d7"
+        },
+        "tokio::tests::time_sleep::sub_ms_delayed_sleep": {
+          "file": "tokio/tests/time_sleep.rs",
+          "signature_hash": "8550ad2d7934ecc6336121766eccea56117282b63ecced151f08bc452ebfe40a",
+          "body_hash": "3ba3058bf589653c6a05967c2b8a686547f99e3912df226ed2eea0ad63f9eb01"
+        }
+      }
+    },
+    "invariant.unix_child_exit_wakeup": {
+      "verifier_symbols": {
+        "tokio::src::process::unix::reap::test::reaper": {
+          "file": "tokio/src/process/unix/reap.rs",
+          "signature_hash": "084fba3afe71180834c48ec2a9a9bed542b30643af812692da94a53e9ead1a98",
+          "body_hash": "44e99fc1f757e0aa9a003dbcc6a9abed845d843e5115304e7b15712b57dede77"
+        }
+      }
+    },
+    "invariant.wake_outside_locks": {
+      "verifier_symbols": {
+        "tokio::src::sync::tests::notify::notify_clones_waker_before_lock": {
+          "file": "tokio/src/sync/tests/notify.rs",
+          "signature_hash": "280c25f884180195a8f353e1a5f8d7c93f7cde9ce908b14e9cd4218f37ad21d5",
+          "body_hash": "65159dd8305d3e9a7bc6ebf07cc5c017479d913e8ade0e59aed45f2ff9f94ec1"
+        }
+      }
+    },
+    "invariant.watch_observes_final_value": {
+      "verifier_symbols": {
+        "tokio::src::sync::tests::loom_watch::smoke": {
+          "file": "tokio/src/sync/tests/loom_watch.rs",
+          "signature_hash": "1b1818d4def79c6ef3a2d598e714a213addcad0e0bd15f236246ab89e95e597d",
+          "body_hash": "fa4e1a18f96727b2acdf63ad24f379cbde635217e4a30bfc67b3d61f55dddecf"
+        },
+        "tokio::tests::sync_watch::borrow_and_update": {
+          "file": "tokio/tests/sync_watch.rs",
+          "signature_hash": "b2e6e2660f50c380b8da310e435ab4e33049442a39f0668a9eb31606928a70d8",
+          "body_hash": "235441b16ab34e857f1616ef8d8459b898e30d14cd7df17844a5c192d2a003da"
+        },
+        "tokio::tests::sync_watch::rx_observes_final_value": {
+          "file": "tokio/tests/sync_watch.rs",
+          "signature_hash": "961f7bd9c23709fb5ddb0268b6013f1cab412c328c8910609362587eb39e0cf9",
+          "body_hash": "af07b0a9b498ff8b69c6c8288966ca9611e9b846138af8f40956cf74378d00fe"
+        }
+      }
+    },
+    "invariant.would_block_rearms_readiness": {
+      "verifier_symbols": {
+        "tokio::tests::io_async_fd::reset_readable": {
+          "file": "tokio/tests/io_async_fd.rs",
+          "signature_hash": "eec6825b7898cd4be931f6fb1fc6a5ac3b8738d94187a61cd23c39017bc54ea7",
+          "body_hash": "45047cc3421a996330f1ff23576892de788770f6a0b14c03fae2d0b9a14e5d0f"
+        },
+        "tokio::tests::tcp_stream::try_read_write": {
+          "file": "tokio/tests/tcp_stream.rs",
+          "signature_hash": "6efae38c3e9a6e4bd97bc42ffa0f414b433a061f723e6dbea722a68b685a8927",
+          "body_hash": "55474f5d5373d09c7621ace04addc26175a691be5f78224253de8eb6096c6855"
+        }
+      }
+    },
+    "measure.blocking_thread_cap": {
+      "verifier_symbols": {
+        "tokio::tests::rt_threaded::max_blocking_threads": {
+          "file": "tokio/tests/rt_threaded.rs",
+          "signature_hash": "8efaf6db81f35655512bb63a33444ddd99503fef29f12d5cfa1bfa2589bddf46",
+          "body_hash": "15ce4ae3f929732f91d45316da61f9d0eb67a3979f073683a163357556cc9275"
+        }
+      }
+    },
+    "measure.local_queue_capacity": {
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::queue::fits_256": {
+          "file": "tokio/src/runtime/tests/queue.rs",
+          "signature_hash": "1f6fc06ed5ef63b6cc547e19218216fef2258d82bf69f6fffefa8fa9856b80ed",
+          "body_hash": "14535cf0379a535030425ee80e2795f47ac87e5535d303fd396448895a7deaee"
+        }
+      }
+    },
+    "measure.timer_resolution_1ms": {
+      "verifier_symbols": {
+        "tokio::src::time::driver::tests::single_timer": {
+          "file": "tokio/src/time/driver/tests/mod.rs",
+          "signature_hash": "8f569361b05964109bc128717af798298d85f546cc19d007717a560273c33c0c",
+          "body_hash": "5cb1c9c0031a1f81ffbae3d2c613daab091cd561545571ac15d8aa1940319128"
+        }
+      }
+    },
+    "component.basic_scheduler": {
+      "signatures": {
+        "tokio::src::runtime::basic_scheduler::BasicScheduler": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "388d0b5709c000cd788af5e44e904dff79442a888cf650b76ed1a7638ad7a691"
+        },
+        "tokio::src::runtime::basic_scheduler::CoreGuard": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "8eb0e7ba8902392c2cdd39c05da57f9f50bc54871b74af947f892fd89753278f"
+        }
+      }
+    },
+    "component.blocking_pool": {
+      "signatures": {
+        "tokio::src::runtime::blocking::pool::BlockingPool": {
+          "file": "tokio/src/runtime/blocking/pool.rs",
+          "signature_hash": "10d9cb48fcc02b7b7d39c39581cfbeaf9b7ff60aa8e78e5fe911d6c699a63d81"
+        },
+        "tokio::src::runtime::blocking::schedule::NoopSchedule": {
+          "file": "tokio/src/runtime/blocking/schedule.rs",
+          "signature_hash": "12156e2ed5a9e95a4b11fa4811de593a9b964804c3a152b5285527337bcc31b2"
+        }
+      }
+    },
+    "component.fs": {
+      "signatures": {
+        "tokio::src::fs::file::File": {
+          "file": "tokio/src/fs/file.rs",
+          "signature_hash": "625af6e707d196cbefa566e00933d02fa76c121836fae15b631b50da7df961ca"
+        }
+      }
+    },
+    "component.io": {
+      "signatures": {
+        "tokio::src::io::async_fd::AsyncFd": {
+          "file": "tokio/src/io/async_fd.rs",
+          "signature_hash": "077c23e7bf4ddeb083c1fb9046d93c9ba4d9f1b4ade48e486878074d0eac7b98"
+        },
+        "tokio::src::io::async_read::AsyncRead": {
+          "file": "tokio/src/io/async_read.rs",
+          "signature_hash": "a3179e41fd5806204c64f3c60403b1f47c7c233234e8c082bc4315d2272c21ef"
+        },
+        "tokio::src::io::async_write::AsyncWrite": {
+          "file": "tokio/src/io/async_write.rs",
+          "signature_hash": "fa52f3309c0e6bafacbe1250e6e2b43a70c713c47224fe5b6520ecf612d7d191"
+        },
+        "tokio::src::io::poll_evented::PollEvented::new_with_interest_and_handle": {
+          "file": "tokio/src/io/poll_evented.rs",
+          "signature_hash": "96b334cb02a984adf0407ebf90aa88783bb208135d82fc555a9551cfc9db4bdd"
+        },
+        "tokio::src::io::read_buf::ReadBuf": {
+          "file": "tokio/src/io/read_buf.rs",
+          "signature_hash": "566c48e8f69696be97bdbcaa8d6cc431254804694f1a9f54b336758bb4477060"
+        },
+        "tokio::src::io::read_buf::ReadBuf::assume_init": {
+          "file": "tokio/src/io/read_buf.rs",
+          "signature_hash": "ef80a9c16d5ae925985f14a4835fb6dd914b5837e024574115c46bc8080fbea5"
+        },
+        "tokio::src::io::read_buf::ReadBuf::set_filled": {
+          "file": "tokio/src/io/read_buf.rs",
+          "signature_hash": "c15a5fc3ac2137fa64f5074ed8ee8ad46aae97d621dd6d624a6dff76f49f288c"
+        }
+      }
+    },
+    "component.io_driver": {
+      "signatures": {
+        "tokio::src::io::driver::Driver": {
+          "file": "tokio/src/io/driver/mod.rs",
+          "signature_hash": "eaa47f4ac34ce5147b7302ebdf3497e704e51ceb2065aeb53347edbf6edb47b7"
+        },
+        "tokio::src::io::driver::Handle": {
+          "file": "tokio/src/io/driver/mod.rs",
+          "signature_hash": "c70fce1db1e9f4d65985c43400ffebaa68c3f3ac123523f2672d21e10d1f3319"
+        },
+        "tokio::src::io::driver::registration::Registration::poll_read_io": {
+          "file": "tokio/src/io/driver/registration.rs",
+          "signature_hash": "baa233a6d91ca5f23ad1919476a3a7e9e708868aea1c8cf5db37836493d4306e"
+        },
+        "tokio::src::io::driver::scheduled_io::ScheduledIo": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "a27e15876ea4eecd6dd49e7c847858aa22d1efa715b3aa94cd3a1af02e76d960"
+        }
+      }
+    },
+    "component.loom": {
+      "signatures": {
+        "tokio::src::loom::std::mutex::Mutex": {
+          "file": "tokio/src/loom/std/mutex.rs",
+          "signature_hash": "d85b5a7fb2ea73e8051034b6dea0a1531c82402daa1ba6567edea1c015861a82"
+        }
+      }
+    },
+    "component.net": {
+      "signatures": {
+        "tokio::src::net::addr::ToSocketAddrs": {
+          "file": "tokio/src/net/addr.rs",
+          "signature_hash": "d7a740e305b992c79e7343167c3c0144ccef1df5cb10deffc8f6f56063cc28db"
+        },
+        "tokio::src::net::tcp::listener::TcpListener::bind": {
+          "file": "tokio/src/net/tcp/listener.rs",
+          "signature_hash": "37e774278ece6baa90b5a6555e3eb3e15b5e8b6f630533a8bf3f31a4891e0e66"
+        }
+      }
+    },
+    "component.park": {
+      "signatures": {
+        "tokio::src::park::Park": {
+          "file": "tokio/src/park/mod.rs",
+          "signature_hash": "f337271af284e6b4c17dc2d6122d1c28c4f7f9c82260067e81dcb72ef5db49e7"
+        },
+        "tokio::src::park::thread::CachedParkThread": {
+          "file": "tokio/src/park/thread.rs",
+          "signature_hash": "9957465ba8de7f663eb448d6318fc122efdd2300f3196872a235715c3ab5e48f"
+        }
+      }
+    },
+    "component.process": {
+      "signatures": {
+        "tokio::src::process::Child": {
+          "file": "tokio/src/process/mod.rs",
+          "signature_hash": "24f5f67ac749a79f5294add74e497a71ff8e5ce635d94d15520a191bae447271"
+        },
+        "tokio::src::process::Command": {
+          "file": "tokio/src/process/mod.rs",
+          "signature_hash": "48ef5dd9f35d2c2da14bcc5d7471f1efb9e4b633a1a6d62c8814923bec3f07cb"
+        },
+        "tokio::src::process::unix::reap::Reaper": {
+          "file": "tokio/src/process/unix/reap.rs",
+          "signature_hash": "911efa307daa2ed1684fb55cf1914448cf824a9049221338f82f3fcd25c17de5"
+        }
+      }
+    },
+    "component.runtime": {
+      "signatures": {
+        "tokio::src::runtime::builder::Builder": {
+          "file": "tokio/src/runtime/builder.rs",
+          "signature_hash": "56406f7b90b807fc48644054b2a7a0c0c4f723c2453259748de50c6789b0f8ab"
+        },
+        "tokio::src::runtime::handle::Handle": {
+          "file": "tokio/src/runtime/handle.rs",
+          "signature_hash": "888955629709085bd26163558e8a116f32201c7f12a097e729e393c0c97da0ae"
+        }
+      }
+    },
+    "component.signal": {
+      "signatures": {
+        "tokio::src::signal::registry::Globals": {
+          "file": "tokio/src/signal/registry.rs",
+          "signature_hash": "642abf21c75e5acca5864c609773389d641ec1d0493c4acd43bad971b7d6d439"
+        },
+        "tokio::src::signal::unix::Signal": {
+          "file": "tokio/src/signal/unix.rs",
+          "signature_hash": "bec691808d5eb3c12422633b24e9f76212daf5d1f6335edade54d920c8e66783"
+        },
+        "tokio::src::signal::unix::driver::Driver": {
+          "file": "tokio/src/signal/unix/driver.rs",
+          "signature_hash": "eaa47f4ac34ce5147b7302ebdf3497e704e51ceb2065aeb53347edbf6edb47b7"
+        }
+      }
+    },
+    "component.sync": {
+      "signatures": {
+        "tokio::src::sync::batch_semaphore::Semaphore": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "d23d4bf3a2e3823d98edb9289b8f986f6447b6d5b1ccc42c0f434191d4dc9759"
+        },
+        "tokio::src::sync::broadcast::Sender": {
+          "file": "tokio/src/sync/broadcast.rs",
+          "signature_hash": "23e5e4d1e550bf827b6da462949dee8246d5033fe3269050be390de8f5859dd1"
+        },
+        "tokio::src::sync::mutex::Mutex": {
+          "file": "tokio/src/sync/mutex.rs",
+          "signature_hash": "61a77b5ca09e4a8c70b8903d8eb1214a8814bf01d211799dfeed36b5e0091ce2"
+        },
+        "tokio::src::sync::notify::Notify": {
+          "file": "tokio/src/sync/notify.rs",
+          "signature_hash": "fe1c65899c3c770428504f69584472874881d8fca3e5ffef13929270ee5d8332"
+        },
+        "tokio::src::sync::notify::Notify::notify_waiters": {
+          "file": "tokio/src/sync/notify.rs",
+          "signature_hash": "297a8af17147b1bb296320cab07491c83816e5b12f12e4ebe3c2f48cfdc53e68"
+        },
+        "tokio::src::sync::oneshot::Sender": {
+          "file": "tokio/src/sync/oneshot.rs",
+          "signature_hash": "23e5e4d1e550bf827b6da462949dee8246d5033fe3269050be390de8f5859dd1"
+        },
+        "tokio::src::sync::rwlock::RwLock": {
+          "file": "tokio/src/sync/rwlock.rs",
+          "signature_hash": "195ab885884c54597261ad84801492d963e4e35f1acde7a49816296810324ef9"
+        }
+      }
+    },
+    "component.sync_mpsc": {
+      "signatures": {
+        "tokio::src::sync::mpsc::bounded::Receiver": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "be667a76477f191cf7cffc351272872b6e20e9ee291864976710504cbf837840"
+        },
+        "tokio::src::sync::mpsc::bounded::Sender": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "23e5e4d1e550bf827b6da462949dee8246d5033fe3269050be390de8f5859dd1"
+        },
+        "tokio::src::sync::mpsc::bounded::Sender::blocking_send": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "a461ba027733f35a473947768b1ea255828828f51111c44a4caadba7d5cbffd9"
+        },
+        "tokio::src::sync::mpsc::bounded::Sender::send_timeout": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "24fec0948cbd3e68f6c414b5ad0d347bd29af2b4ad622221fa1164dd3b07f180"
+        },
+        "tokio::src::sync::mpsc::chan::Chan": {
+          "file": "tokio/src/sync/mpsc/chan.rs",
+          "signature_hash": "c9ae5d4725b08025b2ee17b5baed6238ccb94cc74aba81e20b5df6d758be05fb"
+        },
+        "tokio::src::sync::mpsc::list::Tx": {
+          "file": "tokio/src/sync/mpsc/list.rs",
+          "signature_hash": "cddbf54239593bc8814b9ef12047b6e3a080b5c0e7f880e5f5a6c99e7efae4e9"
+        }
+      }
+    },
+    "component.task_api": {
+      "signatures": {
+        "tokio::src::task::local::LocalSet::run_until": {
+          "file": "tokio/src/task/local.rs",
+          "signature_hash": "8e7a58443be35e6d53d8fdf1c01b2ef4728e552502e508271193cb0ce19c4a8e"
+        }
+      }
+    },
+    "component.task_core": {
+      "signatures": {
+        "tokio::src::runtime::task::harness::Harness": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "d66c2de0645d0b3e40f6a8280d841157d5b19d92759c420c0529d8af1c46d34d"
+        },
+        "tokio::src::runtime::task::inject::Inject": {
+          "file": "tokio/src/runtime/task/inject.rs",
+          "signature_hash": "0cef149bebebc0c62f9d29a96a992f40984f83aa4a791942c720d1a9eae9c3f4"
+        },
+        "tokio::src::runtime::task::join::JoinHandle::abort": {
+          "file": "tokio/src/runtime/task/join.rs",
+          "signature_hash": "bb65f9f2cb5aabcfa72d641aea49864ad03719cb14fc1497de213037d952e32c"
+        },
+        "tokio::src::runtime::task::list::OwnedTasks": {
+          "file": "tokio/src/runtime/task/list.rs",
+          "signature_hash": "278417f0fc2ab08b202f30572fa7a1def3e490e2fd22763318e3b7b863acb1db"
+        },
+        "tokio::src::runtime::task::state::State": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "d2dcf1974199105a451bd832b147834128a3f6cfa713fe555bdef4175d33baa8"
+        }
+      }
+    },
+    "component.thread_pool": {
+      "signatures": {
+        "tokio::src::runtime::park::Parker": {
+          "file": "tokio/src/runtime/park.rs",
+          "signature_hash": "a1a9a6c6548b8a138ff3a9346e10406296cadaab2883dcd35560ffb438968fbc"
+        },
+        "tokio::src::runtime::queue::Local": {
+          "file": "tokio/src/runtime/queue.rs",
+          "signature_hash": "122495bd69712c5e83caca98c3460c61bdc3c31248fe412037397fdf61f54775"
+        },
+        "tokio::src::runtime::thread_pool::idle::Idle": {
+          "file": "tokio/src/runtime/thread_pool/idle.rs",
+          "signature_hash": "f592e930310afca413d2182b130be36df79e3155c1cf1a7d99e8807237944bdc"
+        },
+        "tokio::src::runtime::thread_pool::worker::Shared": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "93ecb091925cb78e519ddeaafe2f61679cd0240cd7c34d91708c08c6eef94695"
+        }
+      }
+    },
+    "component.time": {
+      "signatures": {
+        "tokio::src::time::instant::Instant": {
+          "file": "tokio/src/time/instant.rs",
+          "signature_hash": "1db36f651e8887ad71001a96d660484f0a9bb3eef6dc02c2d14b4afa78832a51"
+        },
+        "tokio::src::time::interval::Interval": {
+          "file": "tokio/src/time/interval.rs",
+          "signature_hash": "b1bbe111105884fdcfe2b8d8f1a407f01564f3c0fa3c3ff0d57ead6dba0e31a1"
+        },
+        "tokio::src::time::timeout::timeout": {
+          "file": "tokio/src/time/timeout.rs",
+          "signature_hash": "ebec735229aba1695a933270ebfe6d2ce0e5d4cf2c0deafa580f071edcf8fba2"
+        }
+      }
+    },
+    "component.time_driver": {
+      "signatures": {
+        "tokio::src::time::driver::Driver": {
+          "file": "tokio/src/time/driver/mod.rs",
+          "signature_hash": "1d802b89601378cd7ac8fa528fbc690a3110abf0c8b4fc31b9f54289bd002255"
+        },
+        "tokio::src::time::driver::entry::TimerEntry": {
+          "file": "tokio/src/time/driver/entry.rs",
+          "signature_hash": "e20604b99102c41feb365cd3b511603ac8f36115efb9eb06ef3f789aa15b2509"
+        },
+        "tokio::src::time::driver::wheel::Wheel": {
+          "file": "tokio/src/time/driver/wheel/mod.rs",
+          "signature_hash": "8c79a08fd7731316c02a520c47de12ab773cd984bd475a35c6ae6f43557dd8fe"
+        }
+      }
+    },
+    "component.tokio_macros": {
+      "signatures": {
+        "tokio-macros::src::entry::main": {
+          "file": "tokio-macros/src/entry.rs",
+          "signature_hash": "7d2e9d1b6496a7f1540b295723542003e9f63422c558c9b20a00c3e05a830735"
+        },
+        "tokio-macros::src::entry::test": {
+          "file": "tokio-macros/src/entry.rs",
+          "signature_hash": "088859d983087750c44d645d7c9123d9c3617127c4f0993d0c3fcf6486da666e"
+        },
+        "tokio-macros::src::select::declare_output_enum": {
+          "file": "tokio-macros/src/select.rs",
+          "signature_hash": "87c7d27f88c8198e142eaa87c6e114f777a5edfa315492c8e88ac85b9234fa7e"
+        }
+      }
+    },
+    "component.tokio_stream": {
+      "signatures": {
+        "tokio-stream::src::stream_ext::StreamExt": {
+          "file": "tokio-stream/src/stream_ext.rs",
+          "signature_hash": "cb1496b95771b45d95cb06a3cd5ed31d776dc36bee0cb50d8f1f29e04185480c"
+        },
+        "tokio-stream::src::stream_map::StreamMap": {
+          "file": "tokio-stream/src/stream_map.rs",
+          "signature_hash": "ebe244efea917bf5a889e9085d6ef2fb2116735b373611d9293ee58a0eece6b9"
+        }
+      }
+    },
+    "component.tokio_test": {
+      "signatures": {
+        "tokio-test::src::io::Mock": {
+          "file": "tokio-test/src/io.rs",
+          "signature_hash": "f2a6a91112b4c58a7e07d24066420063c7df80fbf46669aa8a210c77fa5cf532"
+        },
+        "tokio-test::src::task::Spawn": {
+          "file": "tokio-test/src/task.rs",
+          "signature_hash": "b118693961a2cfc5588d64da5922951666cd3092331512c867a17bed7fae4456"
+        }
+      }
+    },
+    "component.tokio_util_codec": {
+      "signatures": {
+        "tokio-util::src::codec::decoder::Decoder": {
+          "file": "tokio-util/src/codec/decoder.rs",
+          "signature_hash": "1b4149bcf4658b7f6b6af156b3b939eb0d9bf90edcb9016dcae9b8d66dfbbbd8"
+        },
+        "tokio-util::src::codec::encoder::Encoder": {
+          "file": "tokio-util/src/codec/encoder.rs",
+          "signature_hash": "a6d1f8ed8428c7e69afda239b07e6254d40611e776c01c5892f298e58bd5c231"
+        }
+      }
+    },
+    "component.tokio_util_sync": {
+      "signatures": {
+        "tokio-util::src::sync::cancellation_token::CancellationToken": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "79bfb390127b16d887143ff6d80ebdb94e3b408d3ba5dedabc87bfc29f2c7827"
+        }
+      }
+    },
+    "component.tokio_util_time": {
+      "signatures": {
+        "tokio-util::src::time::delay_queue::DelayQueue": {
+          "file": "tokio-util/src/time/delay_queue.rs",
+          "signature_hash": "9e2710b0f17bbf2f4d16d12d832fc2e0c0faae4edd8a0b8b4d62011e30b253a5"
+        }
+      }
+    },
+    "component.util": {
+      "signatures": {
+        "tokio::src::util::linked_list::LinkedList": {
+          "file": "tokio/src/util/linked_list.rs",
+          "signature_hash": "457513adc62b26058e0fe77bf750ba83129441a26c9c3feed720a37982795a4d"
+        },
+        "tokio::src::util::slab::Slab": {
+          "file": "tokio/src/util/slab.rs",
+          "signature_hash": "205daabc7e31a685b7a7dac6ee809e45b9ff17b3e826f9f5e956f6154971f34b"
+        },
+        "tokio::src::util::wake_list::WakeList": {
+          "file": "tokio/src/util/wake_list.rs",
+          "signature_hash": "eaca3ffae0497667a3caed197f4981a2ea59dbe199edb4e4bd9bda285280a884"
+        }
+      }
+    },
+    "state.basic_scheduler::core": {
+      "signatures": {
+        "tokio::src::runtime::basic_scheduler::Core": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "eb986a9ede254c7c9bafe309087f42bbaaec3a9803dd6637e9f5cf9fbb86d66c"
+        },
+        "tokio::src::runtime::basic_scheduler::CoreGuard::drop": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        }
+      }
+    },
+    "state.blocking_pool::pool_shared": {
+      "signatures": {
+        "tokio::src::runtime::blocking::pool::Shared": {
+          "file": "tokio/src/runtime/blocking/pool.rs",
+          "signature_hash": "94f2d6a1662e5bb3ea4ada3ff35367218835360d963890f4f69ce5a85cb76c7d"
+        }
+      }
+    },
+    "state.coop::budget": {
+      "signatures": {
+        "tokio::src::coop::Budget": {
+          "file": "tokio/src/coop.rs",
+          "signature_hash": "01ce2be100c8bcc9362bd6d85acc879e211d6ae5360c14622851413af73889fb"
+        },
+        "tokio::src::coop::budget": {
+          "file": "tokio/src/coop.rs",
+          "signature_hash": "91c3635ec64d611d034b480020ac1fc94f03a7b89e0b727c882233be501f9a6c"
+        },
+        "tokio::src::coop::with_unconstrained": {
+          "file": "tokio/src/coop.rs",
+          "signature_hash": "373469106da3743201f31efe3733d69e0ae64fa63fffbde32d90fa5be0bea010"
+        }
+      }
+    },
+    "state.fs::buffered_operation": {
+      "signatures": {
+        "tokio::src::fs::file::State": {
+          "file": "tokio/src/fs/file.rs",
+          "signature_hash": "7cee0e2aafcda750e1fa453e46feafffaffb7244a96ae38343c6af0aaa5ad63f"
+        }
+      }
+    },
+    "state.io_driver::readiness_slab": {
+      "signatures": {
+        "tokio::src::io::driver::ADDRESS": {
+          "file": "tokio/src/io/driver/mod.rs",
+          "signature_hash": "c14356b75c5ff5577fb67daff1ae5fc548501437b955f9bfcda2966be4c458c4"
+        },
+        "tokio::src::io::driver::scheduled_io::ScheduledIo": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "a27e15876ea4eecd6dd49e7c847858aa22d1efa715b3aa94cd3a1af02e76d960"
+        },
+        "tokio::src::io::driver::scheduled_io::Waiters": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "e9e233774f3ea1142c0e03d7ddce5e67b4abd0513eb4d3ced0811edb1782a070"
+        }
+      }
+    },
+    "state.process::orphan_queue": {
+      "signatures": {
+        "tokio::src::process::unix::orphan::OrphanQueueImpl": {
+          "file": "tokio/src/process/unix/orphan.rs",
+          "signature_hash": "fb2a7dd9ec613e418b7af9f013bfc61c79d5b93df15227a2e639d1db7eccd23c"
+        }
+      }
+    },
+    "state.runtime::current_handle": {
+      "signatures": {
+        "tokio::src::runtime::context::EnterGuard::drop": {
+          "file": "tokio/src/runtime/context.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        },
+        "tokio::src::runtime::context::enter": {
+          "file": "tokio/src/runtime/context.rs",
+          "signature_hash": "ce762b66fdc509fb33cc51ab8fd7a3ec4a2a5f2b9258a350a49a10da69f45cbc"
+        },
+        "tokio::src::runtime::context::try_current": {
+          "file": "tokio/src/runtime/context.rs",
+          "signature_hash": "04f7cc21855b1be148fdcb40d71945707142c238a3a58d8b6da62f4c5694e69c"
+        }
+      }
+    },
+    "state.runtime::entered": {
+      "signatures": {
+        "tokio::src::runtime::enter::EnterContext": {
+          "file": "tokio/src/runtime/enter.rs",
+          "signature_hash": "1a5e35b4e1e7baa9a0ce967f9594c5fb3f5304ba7e16cae4a157d83098b25c9d"
+        }
+      }
+    },
+    "state.signal::registry": {
+      "signatures": {
+        "tokio::src::signal::registry::Globals": {
+          "file": "tokio/src/signal/registry.rs",
+          "signature_hash": "642abf21c75e5acca5864c609773389d641ec1d0493c4acd43bad971b7d6d439"
+        },
+        "tokio::src::signal::registry::Registry": {
+          "file": "tokio/src/signal/registry.rs",
+          "signature_hash": "5145dd0ae726c07faf6551c29498404c34bf33bb417cfa71e2a4a7bc1b27bd5e"
+        }
+      }
+    },
+    "state.sync::semaphore_permits": {
+      "signatures": {
+        "tokio::src::sync::batch_semaphore::Semaphore": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "d23d4bf3a2e3823d98edb9289b8f986f6447b6d5b1ccc42c0f434191d4dc9759"
+        },
+        "tokio::src::sync::batch_semaphore::Semaphore::MAX_PERMITS": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "d47aae4fd335da012083a40dc05e16893cbd3bb601e0d60bf8f5fcbfc8bc8fcc"
+        }
+      }
+    },
+    "state.task_core::inject_queue": {
+      "signatures": {
+        "tokio::src::runtime::task::inject::Inject": {
+          "file": "tokio/src/runtime/task/inject.rs",
+          "signature_hash": "0cef149bebebc0c62f9d29a96a992f40984f83aa4a791942c720d1a9eae9c3f4"
+        }
+      }
+    },
+    "state.task_core::owned_tasks": {
+      "signatures": {
+        "tokio::src::runtime::task::list::LocalOwnedTasks": {
+          "file": "tokio/src/runtime/task/list.rs",
+          "signature_hash": "938a9879015885a07ac642f257a7da854320a617639d33b77d191c073660038f"
+        },
+        "tokio::src::runtime::task::list::LocalOwnedTasks::assert_owner": {
+          "file": "tokio/src/runtime/task/list.rs",
+          "signature_hash": "bd03f5e66d94b2213f5b5eb748ead27c69e73bb3988c48305c8fed5b438ca3ff"
+        },
+        "tokio::src::runtime::task::list::OwnedTasks": {
+          "file": "tokio/src/runtime/task/list.rs",
+          "signature_hash": "278417f0fc2ab08b202f30572fa7a1def3e490e2fd22763318e3b7b863acb1db"
+        }
+      }
+    },
+    "state.task_core::task_state": {
+      "signatures": {
+        "tokio::src::runtime::task::state::CANCELLED": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "c091918231fb0f3d5caeeceb0433782b904fa193291b74c3eae9978f157a11ff"
+        },
+        "tokio::src::runtime::task::state::COMPLETE": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "d8447618b5cee19956345be438124c0288e386d9af8eaeca6ed9192c4e31e6b2"
+        },
+        "tokio::src::runtime::task::state::INITIAL_STATE": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "3e2f30b0bccb77fc4d387613dd5f60e84c8644b79e5e28ed4531c098979e007b"
+        },
+        "tokio::src::runtime::task::state::RUNNING": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "e5bd71cb6a5bdd8ad55512f4e9c9003a7792d806299fe2d78b685a4012513edf"
+        },
+        "tokio::src::runtime::task::state::State": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "d2dcf1974199105a451bd832b147834128a3f6cfa713fe555bdef4175d33baa8"
+        }
+      }
+    },
+    "state.thread_pool::idle_workers": {
+      "signatures": {
+        "tokio::src::runtime::thread_pool::idle::Idle": {
+          "file": "tokio/src/runtime/thread_pool/idle.rs",
+          "signature_hash": "f592e930310afca413d2182b130be36df79e3155c1cf1a7d99e8807237944bdc"
+        },
+        "tokio::src::runtime::thread_pool::idle::Idle::notify_should_wakeup": {
+          "file": "tokio/src/runtime/thread_pool/idle.rs",
+          "signature_hash": "3dc9aa4b6106e2a44c30ccc2a1d806e8d591436e05b3db0f62d6a4867073411a"
+        },
+        "tokio::src::runtime::thread_pool::idle::Idle::transition_worker_to_searching": {
+          "file": "tokio/src/runtime/thread_pool/idle.rs",
+          "signature_hash": "069f9a5cbbe074f350b6b24c1a606b4b9b32b42cfa48a913eccd5d5fefc45ec3"
+        },
+        "tokio::src::runtime::thread_pool::worker::Shared::notify_if_work_pending": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "422ff7a9763df55a128e712935f65715e20306fb3f51a01eb7dbc331d1cc46b1"
+        }
+      }
+    },
+    "state.thread_pool::local_run_queue": {
+      "signatures": {
+        "tokio::src::runtime::queue::Local": {
+          "file": "tokio/src/runtime/queue.rs",
+          "signature_hash": "122495bd69712c5e83caca98c3460c61bdc3c31248fe412037397fdf61f54775"
+        },
+        "tokio::src::runtime::queue::Local::push_overflow": {
+          "file": "tokio/src/runtime/queue.rs",
+          "signature_hash": "6eef51b117e502f6e6022f899d955d23c65b81f1a1ad6f8bbea48739f735e9c5"
+        }
+      }
+    },
+    "state.time_driver::timer_entry": {
+      "signatures": {
+        "tokio::src::time::driver::entry::StateCell::extend_expiration": {
+          "file": "tokio/src/time/driver/entry.rs",
+          "signature_hash": "ba3d9e11a384d30d7417e2903e626de3a38a1d97da7b351d774879d85e7435c8"
+        },
+        "tokio::src::time::driver::entry::StateCell::mark_pending": {
+          "file": "tokio/src/time/driver/entry.rs",
+          "signature_hash": "4b7f464df75d36e7af19a6adfa2dff6e5961dc7f056b87c9c5deb2d2b22335a8"
+        },
+        "tokio::src::time::driver::entry::TimerEntry": {
+          "file": "tokio/src/time/driver/entry.rs",
+          "signature_hash": "e20604b99102c41feb365cd3b511603ac8f36115efb9eb06ef3f789aa15b2509"
+        }
+      }
+    },
+    "state.tokio_util_sync::cancellation_tree": {
+      "signatures": {
+        "tokio-util::src::sync::cancellation_token::CancellationToken": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "79bfb390127b16d887143ff6d80ebdb94e3b408d3ba5dedabc87bfc29f2c7827"
+        },
+        "tokio-util::src::sync::cancellation_token::CancellationTokenState": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "61d5409b8bd0b6988ac1598307bf41ea4d41ceb9cb2d6bb89fbb55fa25be527b"
+        }
+      }
+    },
+    "operation.basic_scheduler::block_on": {
+      "signatures": {
+        "tokio::src::runtime::basic_scheduler::BasicScheduler::block_on": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "2a4e2ec5021d79c5d2c216cced946c4714c594c4659ee8aff0492171fa18b6b5"
+        },
+        "tokio::src::runtime::basic_scheduler::Context::park": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "295cda97096b33f7f48f29b57f88e769eb6bb496072fdfc93e7514c8da0a65c0"
+        },
+        "tokio::src::runtime::basic_scheduler::CoreGuard::block_on": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "51c2fea147b9e12e18ad441fc8b4dc62f5c0ad2b4ca82ab9e12e5a6370c53144"
+        },
+        "tokio::src::runtime::basic_scheduler::REMOTE_FIRST_INTERVAL": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "94f1091df4f11781ab019739dc4ab0234f8939874bc01ff9a661f85cda84ab37"
+        }
+      }
+    },
+    "operation.basic_scheduler::shutdown": {
+      "signatures": {
+        "tokio::src::runtime::basic_scheduler::BasicScheduler::drop": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        }
+      }
+    },
+    "operation.basic_scheduler::spawn": {
+      "signatures": {
+        "tokio::src::runtime::basic_scheduler::Spawner::spawn": {
+          "file": "tokio/src/runtime/basic_scheduler.rs",
+          "signature_hash": "460071d826ce6c743d47ded3524bbf448d77419b08a211c1477ced832d4cf2ef"
+        }
+      }
+    },
+    "operation.blocking_pool::run_blocking_task": {
+      "signatures": {
+        "tokio::src::runtime::blocking::pool::Inner::run": {
+          "file": "tokio/src/runtime/blocking/pool.rs",
+          "signature_hash": "b11a2cc33a3579baab1dba0c45144793535b8ca063d350473539aa3e6c72d1e7"
+        },
+        "tokio::src::runtime::blocking::task::BlockingTask::poll": {
+          "file": "tokio/src/runtime/blocking/task.rs",
+          "signature_hash": "a41525b0cbaed89f6a1146b546138176d9e99b34ef6fd4d678eb485bb6f4f58b"
+        }
+      }
+    },
+    "operation.blocking_pool::shutdown": {
+      "signatures": {
+        "tokio::src::runtime::blocking::pool::BlockingPool::shutdown": {
+          "file": "tokio/src/runtime/blocking/pool.rs",
+          "signature_hash": "8753b76df5a138cde1d3702fbe9600b10ea3e32225b10dea9a75b1024bbceb7f"
+        },
+        "tokio::src::runtime::blocking::shutdown::Receiver::wait": {
+          "file": "tokio/src/runtime/blocking/shutdown.rs",
+          "signature_hash": "42fc1311e6222e1d6d1c090bd43d65993c8a0cc1cdfd98ab3f7502d0db81029c"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::task_blocking::can_shutdown_with_zero_timeout_in_runtime": {
+          "file": "tokio/tests/task_blocking.rs",
+          "signature_hash": "f0da9e8e2de658439227fd028a69d5510e123087463940c876789b4b8fcbf768",
+          "body_hash": "0e02f93d814aa1e8174845913c72873b956dc1abdd5ab8260806639cebb565aa"
+        }
+      }
+    },
+    "operation.blocking_pool::spawn": {
+      "signatures": {
+        "tokio::src::runtime::blocking::pool::Spawner::spawn": {
+          "file": "tokio/src/runtime/blocking/pool.rs",
+          "signature_hash": "b32740f1a2b663020115296a737397c125282d137bb4f0a7814857d40aef32c3"
+        },
+        "tokio::src::runtime::blocking::pool::spawn_blocking": {
+          "file": "tokio/src/runtime/blocking/pool.rs",
+          "signature_hash": "9e5cca3d5e9ceac38209787425acabf0d775cf005cedf8d719a60811ee07fb33"
+        }
+      }
+    },
+    "operation.fs::file_flush": {
+      "signatures": {
+        "tokio::src::fs::file::File::poll_flush": {
+          "file": "tokio/src/fs/file.rs",
+          "signature_hash": "f7670a06c2e49781cb44c384a4dd76f314e7c587449617efee302e2acc27b72f"
+        },
+        "tokio::src::fs::file::Inner::complete_inflight": {
+          "file": "tokio/src/fs/file.rs",
+          "signature_hash": "84aace20f922bf9fc60d169201451ffe1f17384854093288dc0438456da315e5"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::fs::file::tests::flush_while_idle": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "61c1c50cef3b37993f9d7f3895331e73e9a56d939b89cc3dfb5ef2d557cde54e",
+          "body_hash": "b5047880e12086bd202c5be0f4d38b2f41f379256d9ec83776353f9c3e85360d"
+        },
+        "tokio::src::fs::file::tests::write_read_flush_err": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "7f2b43f7b1004e9644d0b592570623ceab8f774ea522f85840460384e0672bbb",
+          "body_hash": "e9fa4afaa6773bcbd08fd4fc2349b7f98bd3c5bb8ddd55b8c3fea85ca7720737"
+        }
+      }
+    },
+    "operation.fs::file_write": {
+      "signatures": {
+        "tokio::src::fs::file::File::poll_write": {
+          "file": "tokio/src/fs/file.rs",
+          "signature_hash": "1bbb5a6a9984d3595a1bfd6ae558873b559b868680eda90a09f27e1341508a0e"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::fs::file::tests::write_twice_before_dispatch": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "3f54821eff148ff02bb1ad13396cb84a5c0dadada81af1919e67313275ca759c",
+          "body_hash": "7cf5ca44123edb572dee3e95783051d69a1e33909b3076473263fdea9fa12fc8"
+        },
+        "tokio::src::fs::file::tests::write_write_err": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "d8c972db753e70c4fb5c924acb249286fd272992fdd3278a8fca1b159bf39070",
+          "body_hash": "1af4be88da83a4e70287683dc5a0ddef958bc5e66d370df51dbbb6abadef6c15"
+        }
+      }
+    },
+    "operation.fs::sync_to_storage": {
+      "signatures": {
+        "tokio::src::fs::file::File::sync_all": {
+          "file": "tokio/src/fs/file.rs",
+          "signature_hash": "17e8b2cf36b7388ee38a5b976c6da2215482a4f1bd03cbbf2aba19d60af969f5"
+        },
+        "tokio::src::fs::file::File::sync_data": {
+          "file": "tokio/src/fs/file.rs",
+          "signature_hash": "a9034b199757efa54e0e0b2f2d4e67850f64fa7a9ea2310dfe6340f569ad873d"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::fs::file::tests::sync_all_err_ordered_after_write": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "909333492be5e4990ee06f466f5a72189cb7c4ec7e191631d63c6315110e2bed",
+          "body_hash": "88ae30ef43c9c11b9422e8753279d75a861f44ba6d6755612c2dcb9b38da844d"
+        },
+        "tokio::src::fs::file::tests::sync_all_ordered_after_write": {
+          "file": "tokio/src/fs/file/tests.rs",
+          "signature_hash": "ee57295d503a49d862975f0e7f25d12d693f5e83cf3d882f7d4d076bcdae4c09",
+          "body_hash": "31508a863a86e4d05f345f0e5f0b5f421d2666dabf5ff2d497e955d030e323e8"
+        }
+      }
+    },
+    "operation.io_driver::poll_io": {
+      "signatures": {
+        "tokio::src::io::driver::registration::Registration::poll_io": {
+          "file": "tokio/src/io/driver/registration.rs",
+          "signature_hash": "0f80b4054cc23e357e03af6c515083d0761093264c580de462bbcfcdb2c02bf7"
+        },
+        "tokio::src::io::driver::registration::Registration::poll_ready": {
+          "file": "tokio/src/io/driver/registration.rs",
+          "signature_hash": "5f6b3f772e27c168f7abcc271f005340c16323e9fb0f497751936d9c5b8b70f7"
+        },
+        "tokio::src::io::driver::registration::Registration::try_io": {
+          "file": "tokio/src/io/driver/registration.rs",
+          "signature_hash": "4dafa8cdc81315d7705dd9690a1021cb52036cca7bba428971d4a586954f0283"
+        },
+        "tokio::src::io::driver::scheduled_io::ScheduledIo::clear_readiness": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "638e8b1db7dae9087187c3676ce4d2f134ee129246cc118ddac09c6ba4d1e623"
+        }
+      }
+    },
+    "operation.io_driver::register": {
+      "signatures": {
+        "tokio::src::io::driver::Inner::add_source": {
+          "file": "tokio/src/io/driver/mod.rs",
+          "signature_hash": "457c2e9e20fec57498b82fb00662347015cfe3e35ecbe8927187408cf490ed38"
+        },
+        "tokio::src::io::driver::registration::Registration::new_with_interest_and_handle": {
+          "file": "tokio/src/io/driver/registration.rs",
+          "signature_hash": "25bf7fdbe13ec493eab3f47fb8b2bb96d7c5fb3af4fb2df7f0f9a3dce35b1859"
+        }
+      }
+    },
+    "operation.io_driver::shutdown": {
+      "signatures": {
+        "tokio::src::io::driver::Inner::drop": {
+          "file": "tokio/src/io/driver/mod.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        },
+        "tokio::src::io::driver::scheduled_io::ScheduledIo::shutdown": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "ef12438e008d619b231f3eb6af1b6c5115c0dadd8499b8023519a27d6cdda33d"
+        }
+      }
+    },
+    "operation.io_driver::turn": {
+      "signatures": {
+        "tokio::src::io::driver::Driver::dispatch": {
+          "file": "tokio/src/io/driver/mod.rs",
+          "signature_hash": "f712f6c6b4c045b162de347c8e318913ec66797bfadf4a14af2fdaa71e267983"
+        },
+        "tokio::src::io::driver::Driver::turn": {
+          "file": "tokio/src/io/driver/mod.rs",
+          "signature_hash": "e1c9081f12ef4db7d61a0a7fa57d664c9d3d8cd61fddb5def6abfd85da27e2e7"
+        },
+        "tokio::src::io::driver::scheduled_io::ScheduledIo::set_readiness": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "82dd426f86e436f8575d086ddf0a7040390774d27c8f0408fb4badbc68bf5d59"
+        },
+        "tokio::src::io::driver::scheduled_io::ScheduledIo::wake0": {
+          "file": "tokio/src/io/driver/scheduled_io.rs",
+          "signature_hash": "38f43f1774e36795dd3a8be18ef30a668f65b9a9ae54318fb4c860abe83cf2ca"
+        }
+      }
+    },
+    "operation.net::accept": {
+      "signatures": {
+        "tokio::src::net::tcp::listener::TcpListener::accept": {
+          "file": "tokio/src/net/tcp/listener.rs",
+          "signature_hash": "f47d92c861799188d0d1ef60ff1f58fc7bfc6147f9940a4d93cce04293bdfb7d"
+        },
+        "tokio::src::net::tcp::listener::TcpListener::poll_accept": {
+          "file": "tokio/src/net/tcp/listener.rs",
+          "signature_hash": "5dded284a04cb3602573d3c7349bbb6c5c4b6eb5dc35d3bbf0ac01f434b6a0d7"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::tcp_accept::accept_many": {
+          "file": "tokio/tests/tcp_accept.rs",
+          "signature_hash": "70a43546c87b63e8f7742b7363f33a410b1548280e877508082d9ea5d937e1ac",
+          "body_hash": "ffc195c7a86675924a8207e68e9a9c98f33ae03f12185c16a7daaec6c2b56be7"
+        }
+      }
+    },
+    "operation.net::connect": {
+      "signatures": {
+        "tokio::src::net::tcp::stream::TcpStream::connect": {
+          "file": "tokio/src/net/tcp/stream.rs",
+          "signature_hash": "e48a1c48f41506e799bbdfd93df034053aaf3f0391ed3bb2ca9d085fa5df976b"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::tcp_connect::connect_v4": {
+          "file": "tokio/tests/tcp_connect.rs",
+          "signature_hash": "663213c66a311accc43d6b7a1e9d51260bbdfa39e873996a8083feab992acae2",
+          "body_hash": "ef381786b3d3c2bb8758bf6588132675dafa8f62987856b8767f047acad7469e"
+        }
+      }
+    },
+    "operation.park::block_on_thread": {
+      "signatures": {
+        "tokio::src::park::thread::CachedParkThread::block_on": {
+          "file": "tokio/src/park/thread.rs",
+          "signature_hash": "35572846ecd038c9c4ccd9a193cd5cd1b7b0e8a2f7e969f3c1045787da4a06c8"
+        }
+      }
+    },
+    "operation.process::reap_orphans": {
+      "signatures": {
+        "tokio::src::process::unix::orphan::OrphanQueueImpl::reap_orphans": {
+          "file": "tokio/src/process/unix/orphan.rs",
+          "signature_hash": "f80551d125fdbbd8d8ff7ee09689ef1c3fd2e8a83199232ec9b3ced4928b98fe"
+        },
+        "tokio::src::process::unix::reap::Reaper::drop": {
+          "file": "tokio/src/process/unix/reap.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        }
+      }
+    },
+    "operation.process::spawn": {
+      "signatures": {
+        "tokio::src::process::Command::spawn": {
+          "file": "tokio/src/process/mod.rs",
+          "signature_hash": "f753c637e1bea798f72ada948fea6671d51c0cd614027beb5fc0b0be3e0b7d78"
+        },
+        "tokio::src::process::unix::spawn_child": {
+          "file": "tokio/src/process/unix/mod.rs",
+          "signature_hash": "c325e888f4abcba942ee96a862f7d1f79dee3d0a0655147cca8b02b00cf17210"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::process_kill_on_drop::kill_on_drop": {
+          "file": "tokio/tests/process_kill_on_drop.rs",
+          "signature_hash": "ee4521fe2a2e4cab6a5090ca9a660626359b7a2a514a7eef59a9844e721a31ff",
+          "body_hash": "15c1391c35d2d393304d92aacda517bd7ac97a579e31c906c8624919b397e954"
+        }
+      }
+    },
+    "operation.process::wait": {
+      "signatures": {
+        "tokio::src::process::Child::wait": {
+          "file": "tokio/src/process/mod.rs",
+          "signature_hash": "e7ad5e70558f0fbe99710156e68f385d4a63d14fa9f7268f8b9235c88d1b0387"
+        },
+        "tokio::src::process::unix::reap::Reaper::poll": {
+          "file": "tokio/src/process/unix/reap.rs",
+          "signature_hash": "82d7a79358d5369f1bdc25669e4a3012a09eab79e6dc4b1bf3b009bcd8b9848a"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::process_smoke::simple": {
+          "file": "tokio/tests/process_smoke.rs",
+          "signature_hash": "f2fb50cb4b538b63761b635d3418582af4706e10882a273caa3ad793261c9d14",
+          "body_hash": "0cda7b33a604af77d3341324562376c50ae1936a08e2fd5d9863f0637e793f81"
+        }
+      }
+    },
+    "operation.runtime::block_on": {
+      "signatures": {
+        "tokio::src::runtime::enter::Enter": {
+          "file": "tokio/src/runtime/enter.rs",
+          "signature_hash": "8c8a1f72f13945a8bc657c71d87b462b542842ecb47bc75ec4ce1c8fe530c30d"
+        },
+        "tokio::src::runtime::handle::Handle::block_on": {
+          "file": "tokio/src/runtime/handle.rs",
+          "signature_hash": "30b7a4f4dae0b92ce3f2142017514b10aaf8b45b97910469a9be5535fec9060e"
+        }
+      }
+    },
+    "operation.runtime::build": {
+      "signatures": {
+        "tokio::src::runtime::builder::Builder::build": {
+          "file": "tokio/src/runtime/builder.rs",
+          "signature_hash": "84ce0ff0823999aa64bf10019edcb6f3569cd74891772f79b2f1a180ac8fdbe2"
+        },
+        "tokio::src::runtime::builder::Builder::build_basic_runtime": {
+          "file": "tokio/src/runtime/builder.rs",
+          "signature_hash": "fb349c5daf9ec10d38e7b0ce2f559845dda8766b93b883100fffb58130d86e12"
+        },
+        "tokio::src::runtime::driver::Driver::new": {
+          "file": "tokio/src/runtime/driver.rs",
+          "signature_hash": "e20fd35090d03a6b35ef8d3e19f865e05d51ba981bb2fc90f6b7c4e423e5938c"
+        }
+      }
+    },
+    "operation.runtime::shutdown": {
+      "signatures": {
+        "tokio::src::runtime::handle::Handle::shutdown": {
+          "file": "tokio/src/runtime/handle.rs",
+          "signature_hash": "1595aa9a3942dc4fe59c3de70f86f156d3a4b77db4797e50d1b48c81cafb53c1"
+        }
+      }
+    },
+    "operation.runtime::spawn": {
+      "signatures": {
+        "tokio::src::runtime::handle::Handle::spawn": {
+          "file": "tokio/src/runtime/handle.rs",
+          "signature_hash": "67f4fbaf32bc473e1945de265ff42b98627701cc8ba85294d396aad8c0582d8e"
+        },
+        "tokio::src::runtime::spawner::Spawner::spawn": {
+          "file": "tokio/src/runtime/spawner.rs",
+          "signature_hash": "22d5bf67c94eee61b172cec590b0f14ce5d3041c0346a27da5ce7144b73e3287"
+        }
+      }
+    },
+    "operation.signal::dispatch_signals": {
+      "signatures": {
+        "tokio::src::signal::registry::Globals::broadcast": {
+          "file": "tokio/src/signal/registry.rs",
+          "signature_hash": "24f1fc65e8f380877809c2397f02703d201eef7f3138990adf9e8129061e9582"
+        },
+        "tokio::src::signal::unix::driver::Driver::process": {
+          "file": "tokio/src/signal/unix/driver.rs",
+          "signature_hash": "6708d658ab877f28c87519a8df33cbd972145bf141325414081087b8fce3d967"
+        }
+      }
+    },
+    "operation.signal::os_handler": {
+      "signatures": {
+        "tokio::src::signal::unix::action": {
+          "file": "tokio/src/signal/unix.rs",
+          "signature_hash": "85931660ef16bac97808d632accae554743b84a59ea69913bfd190ea72040fdd"
+        }
+      }
+    },
+    "operation.signal::signal": {
+      "signatures": {
+        "tokio::src::signal::unix::signal": {
+          "file": "tokio/src/signal/unix.rs",
+          "signature_hash": "daaa1d1a4bcee26875694399bd0ac003c69de45f3d1868d48a460a1e087b1864"
+        },
+        "tokio::src::signal::unix::signal_enable": {
+          "file": "tokio/src/signal/unix.rs",
+          "signature_hash": "bf9cff27af606884546b4a7ce6bbe38ab1b6e2d54bf56bcddbcd90b843cccef0"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::signal::unix::tests::signal_enable_error_on_forbidden_input": {
+          "file": "tokio/src/signal/unix.rs",
+          "signature_hash": "749d165ae2328f83f71d42e79b93e1fc80227bf01f42290b204a1c43fa465ce0",
+          "body_hash": "cc5b04af8038852afae939fde172d5d0520f3c295632a00a7c96e351e1ba59f2"
+        },
+        "tokio::src::signal::unix::tests::signal_enable_error_on_invalid_input": {
+          "file": "tokio/src/signal/unix.rs",
+          "signature_hash": "0f44c8b1fc7d3df638b91852ccaf218823fc53055b157f1e96617033d7506279",
+          "body_hash": "d9efeb5f34b7eef629f4d4cd62a2b8e284c0f9a4a918a5f4acb50120c1746fb4"
+        },
+        "tokio::tests::signal_no_rt::no_runtime_panics_creating_signals": {
+          "file": "tokio/tests/signal_no_rt.rs",
+          "signature_hash": "960d406f9519475ed3b227a51270a0e501d2ba82f9af2082a08dacb7aa8fa4d3",
+          "body_hash": "2b40a01f5ee6d80ad2685f89e1193cd07dcedada2af20193df3f8fd76b221b79"
+        },
+        "tokio::tests::signal_notify_both::notify_both": {
+          "file": "tokio/tests/signal_notify_both.rs",
+          "signature_hash": "11f567bb3439a4f36e745885fc73e90702021b1e72697af96416f4a34bc094ad",
+          "body_hash": "18f37cffc2ae64f6e9c6f36b667a73aeccc1ceef4f07a6befdb92351c01bbcbd"
+        }
+      }
+    },
+    "operation.sync::channel": {
+      "signatures": {
+        "tokio::src::sync::watch::channel": {
+          "file": "tokio/src/sync/watch.rs",
+          "signature_hash": "ce779d9f01a6d79c1dce27308e2dd56d2f448285efef973db461d27660363346"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::sync_watch::single_rx_recv": {
+          "file": "tokio/tests/sync_watch.rs",
+          "signature_hash": "2515a81c933f3f6d127e0242fdb74d719cb5db00e69ea20678d7fe21d9e91dfb",
+          "body_hash": "5317780ce4bb332b60f706bb6fbabf90517996457d6cc7af228dbee98389d8e7"
+        }
+      }
+    },
+    "operation.sync::oneshot_recv": {
+      "verifier_symbols": {
+        "tokio::tests::sync_oneshot::close_rx": {
+          "file": "tokio/tests/sync_oneshot.rs",
+          "signature_hash": "1369acfb0e16e92718194dc48c74ed08a49480c25120787c3a6b7cb597631198",
+          "body_hash": "c1b9513f268ae485e53956f7b01ca0ab3933df29642caf5366d7a35a1f7a372f"
+        }
+      }
+    },
+    "operation.sync::oneshot_send": {
+      "signatures": {
+        "tokio::src::sync::oneshot::Sender::send": {
+          "file": "tokio/src/sync/oneshot.rs",
+          "signature_hash": "2cfd5c29879f7849c37dddce8cc21fd9eabfd0337b0604e969a4059684fa00a8"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::sync_oneshot::send_recv": {
+          "file": "tokio/tests/sync_oneshot.rs",
+          "signature_hash": "0c2cd8dd126499246b3d87c608b047c177c434af7a2c54fe1626dd59b0a09ea7",
+          "body_hash": "0c2d91dfb9ae3e756ad99ac577ed91a3b823ba1e3eb29299153c786cf7a3df04"
+        }
+      }
+    },
+    "operation.sync::semaphore_acquire": {
+      "signatures": {
+        "tokio::src::sync::batch_semaphore::Acquire::drop": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        },
+        "tokio::src::sync::batch_semaphore::Semaphore::poll_acquire": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "6c334edb84081f191c4542623b15e1526bd1d6f14a87d3842387b4253fcb2c93"
+        },
+        "tokio::src::sync::batch_semaphore::Semaphore::try_acquire": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "c5c49b3ffb6cabb3adc6afab5c70714985e03f8507395a9cd7910dccb1a1aca0"
+        }
+      }
+    },
+    "operation.sync::semaphore_close": {
+      "signatures": {
+        "tokio::src::sync::batch_semaphore::Semaphore::close": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "7eab791b2820119e806934f1c244a0d0997e1b5cdcba39c1e2c12da3601f82b7"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::sync::tests::semaphore_batch::close_semaphore_notifies_permit1": {
+          "file": "tokio/src/sync/tests/semaphore_batch.rs",
+          "signature_hash": "290ceb0e884470c61024d5335e17c40c66e13ff11cc551e9dbe247f112e86f89",
+          "body_hash": "ec7e07f02b01b9aeb330e171b2617239f06d30507a7e323810a5c1d2b5610454"
+        },
+        "tokio::src::sync::tests::semaphore_batch::close_semaphore_prevents_acquire": {
+          "file": "tokio/src/sync/tests/semaphore_batch.rs",
+          "signature_hash": "25c0f87e310dfa3f985a543df42771f14444b7131238fde60629f55f7cc2f8f8",
+          "body_hash": "76fd643c02ebfbe781be938d944d6edb46f005d39b7bbd9734c92dc81ac37c67"
+        }
+      }
+    },
+    "operation.sync::semaphore_release": {
+      "signatures": {
+        "tokio::src::sync::batch_semaphore::Semaphore::add_permits_locked": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "eb368207fc8597ca9726811e0e0bc9fe978558e30ca4a79af30ce28e557870e2"
+        },
+        "tokio::src::sync::batch_semaphore::Semaphore::release": {
+          "file": "tokio/src/sync/batch_semaphore.rs",
+          "signature_hash": "d60a89c4501dd8b6f949e9a07ac8bd8e7a27b6a131c87b919b4cafe6fa0c39a3"
+        }
+      }
+    },
+    "operation.sync::watch_changed": {
+      "signatures": {
+        "tokio::src::sync::watch::Receiver::changed": {
+          "file": "tokio/src/sync/watch.rs",
+          "signature_hash": "063206a9281487f14368ac4283c3c4a1d77e8dabb4be874006f885dc6222d68b"
+        },
+        "tokio::src::sync::watch::maybe_changed": {
+          "file": "tokio/src/sync/watch.rs",
+          "signature_hash": "b7836254cb89e6ad8448fbff8d63dffc0ad0f2b2a104bf3aced7444394560e07"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::sync::watch::tests::watch_spurious_wakeup": {
+          "file": "tokio/src/sync/watch.rs",
+          "signature_hash": "1f187fe4147656c69675c2d00fb8f164ef159845cfa21424aee41e6ecc5b5317",
+          "body_hash": "186f931983ab78576f0a0392233545ae4eebed14c9257a7675d6b25f8a93523a"
+        }
+      }
+    },
+    "operation.sync::watch_send": {
+      "signatures": {
+        "tokio::src::sync::watch::Sender::send": {
+          "file": "tokio/src/sync/watch.rs",
+          "signature_hash": "f8369e6eeb0a43f688284fced6b732cb686a685f25c679f849c78ff0c1203c53"
+        },
+        "tokio::src::sync::watch::Sender::send_replace": {
+          "file": "tokio/src/sync/watch.rs",
+          "signature_hash": "8c8b5c92e94d5a9bc116f3ee085d4c5f6e79b9068511cce8c04c3b440b044d42"
+        }
+      }
+    },
+    "operation.sync_mpsc::close_receiver": {
+      "signatures": {
+        "tokio::src::sync::mpsc::bounded::Receiver::close": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "142676154118e0c61d584050d53d932acbb27490f9b7e61d371f4ee76485ac22"
+        },
+        "tokio::src::sync::mpsc::chan::Rx::close": {
+          "file": "tokio/src/sync/mpsc/chan.rs",
+          "signature_hash": "bafcc092ae9d7f64da986f27398d0098e0581b0bfb1045e34f861d9ccf424517"
+        }
+      }
+    },
+    "operation.sync_mpsc::recv": {
+      "signatures": {
+        "tokio::src::sync::mpsc::bounded::Receiver::recv": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "4d4e462ad2efd4e7602ee6c0e8a1404e0c6fb27543b1002e5fcdb688f3e60dcd"
+        },
+        "tokio::src::sync::mpsc::chan::Rx::recv": {
+          "file": "tokio/src/sync/mpsc/chan.rs",
+          "signature_hash": "ae833211580d30f4a553ce7c3f860ce60261664b8ee166e12ab622bae0f90205"
+        }
+      }
+    },
+    "operation.sync_mpsc::reserve_capacity": {
+      "signatures": {
+        "tokio::src::sync::mpsc::bounded::OwnedPermit::drop": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        },
+        "tokio::src::sync::mpsc::bounded::Permit::drop": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        },
+        "tokio::src::sync::mpsc::bounded::Sender::reserve_inner": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "55f3ff58f2855110cfea5d227d927aea00da219740e43e0755c7fef518401547"
+        }
+      }
+    },
+    "operation.sync_mpsc::send": {
+      "signatures": {
+        "tokio::src::sync::mpsc::bounded::Permit::send": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "83d44190662cbe397be018f18f66a69fafeb53c65c313f5236ed664adad17d7c"
+        },
+        "tokio::src::sync::mpsc::bounded::Sender::reserve": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "94688e5a2703e3a4ebbb88fa18838684dba178fac097cb06baa3263acf89d17a"
+        },
+        "tokio::src::sync::mpsc::bounded::Sender::send": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "743ea149b882d229b8969bd4d14d451769645ace735aaf71b57bc6a29ee010ac"
+        },
+        "tokio::src::sync::mpsc::bounded::channel": {
+          "file": "tokio/src/sync/mpsc/bounded.rs",
+          "signature_hash": "8ddd30832fc68ab5757fd630c7faf9a3e90211f55020701f7f4703424558ddfe"
+        }
+      }
+    },
+    "operation.sync_mpsc::try_recv": {
+      "signatures": {
+        "tokio::src::sync::mpsc::chan::Rx::try_recv": {
+          "file": "tokio/src/sync/mpsc/chan.rs",
+          "signature_hash": "5c8254db7e66dcb8ba325451b2c673082a664b6650969fc577f8b1f4c978b4a1"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::sync::tests::loom_mpsc::try_recv": {
+          "file": "tokio/src/sync/tests/loom_mpsc.rs",
+          "signature_hash": "3513767e8fe7acb07dd6af7b8e3c465feebdb5da41a45951258a890555d58728",
+          "body_hash": "10ba7683ad864c395c7b0bac8d81c661ddc593e3da051a99e5a6cf90aaccd4d2"
+        }
+      }
+    },
+    "operation.task_api::spawn_local": {
+      "signatures": {
+        "tokio::src::task::local::LocalSet::spawn_local": {
+          "file": "tokio/src/task/local.rs",
+          "signature_hash": "613df10896cdf1213a63a43d0fb0b435efc010c76f3d49bca48cf8dc12c39998"
+        },
+        "tokio::src::task::local::LocalSet::tick": {
+          "file": "tokio/src/task/local.rs",
+          "signature_hash": "2a1ff7860fc7e57a77d3f31a11dcb2b355208df4cfdc44ad362481415a24bdb5"
+        },
+        "tokio::src::task::local::Shared::schedule": {
+          "file": "tokio/src/task/local.rs",
+          "signature_hash": "90f4905873f05497540b92a58aafe92d213a9c58e8277713930057ec4f2a1ca2"
+        }
+      }
+    },
+    "operation.task_core::abort": {
+      "signatures": {
+        "tokio::src::runtime::task::harness::Harness::remote_abort": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "cb2e05ffeb014ca0c0a46523e785ab4a057a5ca140da364543ace64404ebfd2a"
+        },
+        "tokio::src::runtime::task::join::JoinHandle::abort": {
+          "file": "tokio/src/runtime/task/join.rs",
+          "signature_hash": "bb65f9f2cb5aabcfa72d641aea49864ad03719cb14fc1497de213037d952e32c"
+        },
+        "tokio::src::runtime::task::state::State::transition_to_notified_and_cancel": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "8f0b8ebe108da170ebd14967f73eaf89305a60c12c5ee42a46f67d179a710aec"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::task_abort::test_abort_wakes_task_3964": {
+          "file": "tokio/tests/task_abort.rs",
+          "signature_hash": "274de67693c1d73a438175ebed2a517ea04deec373d3030bae746376b9f954b0",
+          "body_hash": "3602dcdc1bf14cf70923ab753ef124089e86e335088db65460995106fa122dbf"
+        }
+      }
+    },
+    "operation.task_core::bind": {
+      "signatures": {
+        "tokio::src::runtime::task::list::LocalOwnedTasks::bind": {
+          "file": "tokio/src/runtime/task/list.rs",
+          "signature_hash": "078acac083d80b0e200ce4ce9f9fef075f3e41ddb7267ef6d374a77629bcf31f"
+        },
+        "tokio::src::runtime::task::list::OwnedTasks::bind": {
+          "file": "tokio/src/runtime/task/list.rs",
+          "signature_hash": "9a8b83305010100eec646b984c7704b3eb550fd6dd067443e21c8c68a5c47b4c"
+        },
+        "tokio::src::runtime::task::raw::RawTask::new": {
+          "file": "tokio/src/runtime/task/raw.rs",
+          "signature_hash": "e151bc2a6353ddeb162cefe0d822e1bc7d53675ed7c2d1015902ac8e158e154c"
+        }
+      }
+    },
+    "operation.task_core::join": {
+      "signatures": {
+        "tokio::src::runtime::task::harness::Harness::drop_join_handle_slow": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "450eeea197eb2f9365c55ddb90d9bff9acf9b2727ce4cd1d869fb147a2c04a4b"
+        },
+        "tokio::src::runtime::task::harness::Harness::try_read_output": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "6e4c390dc615f820fcee68320aef9c73eb9bac98370313d9a072689efb382600"
+        }
+      }
+    },
+    "operation.task_core::poll": {
+      "signatures": {
+        "tokio::src::runtime::task::harness::Harness::complete": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "b4b0535b455cb8c2cbc5ec451fa1179f8b359dccf85a1f588d4f61b3073a6ee4"
+        },
+        "tokio::src::runtime::task::harness::Harness::poll": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "c7421ecec6347caf11e820f41ecadf20deabbe5b97a3e1ff3460b06be41ccfd1"
+        },
+        "tokio::src::runtime::task::harness::Harness::poll_inner": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "adf953139e3030c5c161de1172e96c2bfff2e1cc2418af5fb655c64424d30b23"
+        },
+        "tokio::src::runtime::task::harness::cancel_task": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "9627649fbb5e16759293302b13f485670240140968f1555b5f0067557460c107"
+        },
+        "tokio::src::runtime::task::harness::poll_future": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "a8f8286c373b233e218fddc172ff59e6e89275d80616c796994be671b2143976"
+        },
+        "tokio::src::runtime::task::state::State::transition_to_idle": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "86df189312bcd36554c45cd14a2a1c16338fdc52f89b5f7fbecb388e3897cc2b"
+        },
+        "tokio::src::runtime::task::state::State::transition_to_running": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "c1bf14c5172ed304b35be9c069ade1fa064251778f58fd59454d53f8cd5635f3"
+        }
+      }
+    },
+    "operation.task_core::shutdown_all": {
+      "signatures": {
+        "tokio::src::runtime::task::harness::Harness::shutdown": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "e84e31d89142daf156cf54b391dd3f1b56fd427e246031c6512f7f98776704ac"
+        },
+        "tokio::src::runtime::task::list::OwnedTasks::close_and_shutdown_all": {
+          "file": "tokio/src/runtime/task/list.rs",
+          "signature_hash": "38867852b1100e3056a0b190fbe2ea713b25c435ccb98f92feafe1b2a15bf0eb"
+        },
+        "tokio::src::runtime::task::state::State::transition_to_shutdown": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "2d7f10f4de5406f5d07914f4a01e03cd5a998a38370698fe0efd00b33410fd23"
+        }
+      }
+    },
+    "operation.task_core::wake": {
+      "signatures": {
+        "tokio::src::runtime::task::harness::Harness::wake_by_ref": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "2345bc4f8cec18850a1a6edbd820ae321c623a3e12af4692191a055d3b018446"
+        },
+        "tokio::src::runtime::task::harness::Harness::wake_by_val": {
+          "file": "tokio/src/runtime/task/harness.rs",
+          "signature_hash": "270a7a7773c1cedd8334d4dacef94795694fd08cda345778f85a9c633e016a58"
+        },
+        "tokio::src::runtime::task::state::State::transition_to_notified_by_val": {
+          "file": "tokio/src/runtime/task/state.rs",
+          "signature_hash": "d96484d107d615562745933517c88d3bb8f3b1d1d5437872e6ede63c55d477bc"
+        }
+      }
+    },
+    "operation.thread_pool::bind_and_schedule": {
+      "signatures": {
+        "tokio::src::runtime::thread_pool::worker::Shared::bind_new_task": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "769776b46d200133863aea169ab274445dee645fe6c54798400896aee51428f4"
+        }
+      }
+    },
+    "operation.thread_pool::close": {
+      "signatures": {
+        "tokio::src::runtime::thread_pool::Spawner::shutdown": {
+          "file": "tokio/src/runtime/thread_pool/mod.rs",
+          "signature_hash": "851d3ad346d37e1a04ee125914a524c4a05615a01cc75eafa0313cc25b77aa8f"
+        },
+        "tokio::src::runtime::thread_pool::worker::Shared::close": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "d148870740d44514b12bd469e24fb6662f5b7ad0065508fd9b4ed01dbe3a70f0"
+        }
+      }
+    },
+    "operation.thread_pool::finalize_shutdown": {
+      "signatures": {
+        "tokio::src::runtime::thread_pool::worker::Core::pre_shutdown": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "e3808833e460ff5fa291b5035a4ddb4e9c2844004829e582e7bb2ab91e7ca4a3"
+        },
+        "tokio::src::runtime::thread_pool::worker::Shared::shutdown": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "4ae3fe9ae79252ae797348d08f77d2f87c947d313a52de567c68c0f4f456c0d3"
+        }
+      }
+    },
+    "operation.thread_pool::hand_off_core": {
+      "signatures": {
+        "tokio::src::runtime::thread_pool::worker::block_in_place": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "dadb84083fa76889acfda5ba63f65ab06275cccc03fff2fe551b9d1449758d87"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::rt_threaded::test_block_in_place1": {
+          "file": "tokio/tests/rt_threaded.rs",
+          "signature_hash": "f01a24bb0741f1df40ae613b002dfbf1c7bb1495037c526d668c3308ddfeedcb",
+          "body_hash": "6795220e2b94cadfb75b5b8c9fa4d7d188f28120e961a2e00d4bc53ecc83a1ba"
+        },
+        "tokio::tests::task_blocking::coop_disabled_in_block_in_place": {
+          "file": "tokio/tests/task_blocking.rs",
+          "signature_hash": "d0e1c517a8d826c64d8896beb1edfa7f6fae3fc195e9bd35f208b542e9438974",
+          "body_hash": "4fa8e8180ce4c260b2651d56dc58b2fc34206fd05a1c1b0a24a745bac0b087a5"
+        },
+        "tokio::tests::task_blocking::no_block_in_basic_block_on": {
+          "file": "tokio/tests/task_blocking.rs",
+          "signature_hash": "c59aaff7107e2159416641ac4ff15cab6be8c26f3b2f628ec1d464b75f90ebca",
+          "body_hash": "4b269c48e306600844c47011046bc42530e06a44361e0e87b0419c943e92267b"
+        },
+        "tokio::tests::task_blocking::no_block_in_basic_scheduler": {
+          "file": "tokio/tests/task_blocking.rs",
+          "signature_hash": "8915d6331213bea299b460e27136a22b1de99091087587b6516f3267456319aa",
+          "body_hash": "91d671ce4d9a4f8ef881b63e323161bbdb8299cb4457dc7d84a7b27c93ea9ca1"
+        }
+      }
+    },
+    "operation.thread_pool::run_worker": {
+      "signatures": {
+        "tokio::src::runtime::thread_pool::worker::Context::maintenance": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "1350857697cb8e94053fe9fe2344c5b3e8d216062053876043534a9e48d7b5b1"
+        },
+        "tokio::src::runtime::thread_pool::worker::Context::run": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "befe68aae8cfe6048dc954bd32a0a207813678f1f9f3249acc63b71b3d126556"
+        },
+        "tokio::src::runtime::thread_pool::worker::Context::run_task": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "283202ae6bc06cae2b13c38be12c8ccebb3470dbc3f1dfc7738fe64c05084f94"
+        },
+        "tokio::src::runtime::thread_pool::worker::Core::next_task": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "e0460f59ae5cd6f56e5c1c6c074ac12b90f39fcd007d320d16fde928efd14073"
+        },
+        "tokio::src::runtime::thread_pool::worker::run": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "46ec0a3b738fba5cce76a228c8ee826230b3ab7eb3b260b24a1963bf7c3f5734"
+        }
+      }
+    },
+    "operation.thread_pool::schedule": {
+      "signatures": {
+        "tokio::src::runtime::queue::Local::push_back": {
+          "file": "tokio/src/runtime/queue.rs",
+          "signature_hash": "b0539e427f2c3949aa5580b498cb2938969b5fa03e1e18b87f70dae0aa055641"
+        },
+        "tokio::src::runtime::thread_pool::worker::Arc::yield_now": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "029e014933c944e409fa029f043579c05145d73d0512486681d4592faa414e83"
+        },
+        "tokio::src::runtime::thread_pool::worker::Shared::schedule": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "21c6e1de2e6aa5a5ba95ec0076b62ac80f0d97bbab125f63f5b2f0b7a5e86e82"
+        },
+        "tokio::src::runtime::thread_pool::worker::Shared::schedule_local": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "dbdf8c4d74cb355ecea67a97c0c419bf82a8c14d5eafe67b25ce693851ddda00"
+        }
+      }
+    },
+    "operation.thread_pool::steal": {
+      "signatures": {
+        "tokio::src::runtime::queue::Steal::steal_into": {
+          "file": "tokio/src/runtime/queue.rs",
+          "signature_hash": "f6c59b1a601bb2ac21fb6abf199db8e5f40499dfa49b0f940e31e95bc08ca2fe"
+        },
+        "tokio::src::runtime::queue::Steal::steal_into2": {
+          "file": "tokio/src/runtime/queue.rs",
+          "signature_hash": "88a1d2f2a56e1047f73b8fb7441e3366916b31de9350c6fe4e9d80547ecfd974"
+        },
+        "tokio::src::runtime::thread_pool::worker::Core::steal_work": {
+          "file": "tokio/src/runtime/thread_pool/worker.rs",
+          "signature_hash": "3cedf32d1175dfc8e5868e40d0bfc4fb4d47ccd0287fb87eb6d31b0e30620a1c"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::src::runtime::tests::loom_queue::chained_steal": {
+          "file": "tokio/src/runtime/tests/loom_queue.rs",
+          "signature_hash": "69281b6bd8f9991284fd4a9db7070fdbcf4a1560f63754ff189b94b9813f508e",
+          "body_hash": "245346e75894b5c245ea6e2f10f4a9637d9277803ff8a6067ec8c8350a28909b"
+        },
+        "tokio::src::runtime::tests::loom_queue::multi_stealer": {
+          "file": "tokio/src/runtime/tests/loom_queue.rs",
+          "signature_hash": "96713a0ee2ee92c5d7284d1ea6bf668366fb0b6401d6cf5f5f41f7f8c2654d02",
+          "body_hash": "a698b33d8b9c76580025159ba0606be342984ed74d4963da9c7a65b7cbffbdc2"
+        },
+        "tokio::src::runtime::tests::loom_queue::steal_overflow": {
+          "file": "tokio/src/runtime/tests/loom_queue.rs",
+          "signature_hash": "fb2bf653a0c447c35b20ef6c7c4d22a6b51993977781a1d758fac1cb9b2644a1",
+          "body_hash": "1b5f58bf4411fcfc6dbb5f31470bce62e1a6c3844f8172c9d41072b6c5b78953"
+        },
+        "tokio::src::runtime::tests::queue::steal_batch": {
+          "file": "tokio/src/runtime/tests/queue.rs",
+          "signature_hash": "68dfc214984340b1ef8c8464664f8be7968fdf794318c9cfb917a231d7492e69",
+          "body_hash": "b00254f10e8857377ff61bafca1de34c90139aaa40a5bbbe9785853e2725138a"
+        }
+      }
+    },
+    "operation.time::interval_tick": {
+      "signatures": {
+        "tokio::src::time::interval::Interval::tick": {
+          "file": "tokio/src/time/interval.rs",
+          "signature_hash": "43818de58c6f0561135e980311236510d5b4563acb2c837ddff21be7c296c5d7"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::time_interval::burst": {
+          "file": "tokio/tests/time_interval.rs",
+          "signature_hash": "863e24b4e010617d9ea6fedf43d59eeaf87cefe264dd93e923f749a27771a9bf",
+          "body_hash": "fff68054f871200d4af8f366b3adadaab2a377737eeb479fcae8518d9cda45f5"
+        }
+      }
+    },
+    "operation.time::pause": {
+      "verifier_symbols": {
+        "tokio::tests::time_pause::exact_1ms_advance": {
+          "file": "tokio/tests/time_pause.rs",
+          "signature_hash": "738cee41ec0af5baa4fa3632841647da5882ea28aae3b2e33c066d0a0818c30b",
+          "body_hash": "376718ff37cf9163dedda1f6bdfe6a7586aa03de2189508904c538bae3488448"
+        }
+      }
+    },
+    "operation.time::poll_timeout": {
+      "signatures": {
+        "tokio::src::time::timeout::Timeout::poll": {
+          "file": "tokio/src/time/timeout.rs",
+          "signature_hash": "a479396fc8cee36dcc8c4be26808c88f25a8ffc809c53ac0ef770893eaf2a4cc"
+        }
+      }
+    },
+    "operation.time::sleep": {
+      "signatures": {
+        "tokio::src::time::driver::sleep::Sleep::poll_elapsed": {
+          "file": "tokio/src/time/driver/sleep.rs",
+          "signature_hash": "6409e0b7dd96191b42bd8d41ed5ea7b7070eec0596fa14a51ebca58d9f436db0"
+        },
+        "tokio::src::time::driver::sleep::sleep": {
+          "file": "tokio/src/time/driver/sleep.rs",
+          "signature_hash": "1d0078bdbdd78f50ed934a15b7f9debcf4bfe4f66e05b1d23719e9febe22854a"
+        },
+        "tokio::src::time::driver::sleep::sleep_until": {
+          "file": "tokio/src/time/driver/sleep.rs",
+          "signature_hash": "28b57da32183236d4f7da78334b93219a0a8b469ad6eaf8f37dbbe2af1877e22"
+        }
+      },
+      "verifier_symbols": {
+        "tokio::tests::time_sleep::creating_sleep_outside_of_context": {
+          "file": "tokio/tests/time_sleep.rs",
+          "signature_hash": "bc3fdb1133019725962ea8574203be6e71ed4bc698db7c402614afa1108dd3f1",
+          "body_hash": "61c9c04da0bd5d8c54ad42df3244c778cdf6df9ddf8cf74b53d927d9dee6c07f"
+        },
+        "tokio::tests::time_sleep::delayed_sleep_level_0": {
+          "file": "tokio/tests/time_sleep.rs",
+          "signature_hash": "e225e597b77794f92933d9fa7d9f02fd912c7b0f0c7e57f25b49dc183ec908fc",
+          "body_hash": "79154865cbcb1bd1faa53938f6dee099fc42e7027bbd2e180ec205e93cc1c268"
+        }
+      }
+    },
+    "operation.time_driver::drop_sleep": {
+      "signatures": {
+        "tokio::src::time::driver::Handle::clear_entry": {
+          "file": "tokio/src/time/driver/mod.rs",
+          "signature_hash": "0998203b4a53c29d4a8635a8e9af1f05761e6dd1647705b61e46125941ae754d"
+        },
+        "tokio::src::time::driver::entry::TimerEntry::cancel": {
+          "file": "tokio/src/time/driver/entry.rs",
+          "signature_hash": "e4ea3f71aeeb9bdc74651de211bca59f6a5614a97655f3e9e7701dcc8bc4a1c4"
+        },
+        "tokio::src::time::driver::entry::TimerEntry::drop": {
+          "file": "tokio/src/time/driver/entry.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        },
+        "tokio::src::time::driver::wheel::Wheel::remove": {
+          "file": "tokio/src/time/driver/wheel/mod.rs",
+          "signature_hash": "d672e890ddf5de0ca2b159d5ca35fdc51fba747bf6a153cba802c8f9ff763821"
+        }
+      }
+    },
+    "operation.time_driver::park": {
+      "signatures": {
+        "tokio::src::time::driver::Driver::park_internal": {
+          "file": "tokio/src/time/driver/mod.rs",
+          "signature_hash": "3d0baae5332222530ec4d6da0f372f57c0d4e0bb8a92d0599d0aa1f3b20a6105"
+        },
+        "tokio::src::time::driver::Handle::process_at_time": {
+          "file": "tokio/src/time/driver/mod.rs",
+          "signature_hash": "89948044f54bb340f05cc589d8d7d9a7348c30181f76b5c13006bda70d19dec8"
+        },
+        "tokio::src::time::driver::wheel::Wheel::poll": {
+          "file": "tokio/src/time/driver/wheel/mod.rs",
+          "signature_hash": "99802b1b349a45afa4f41418cfaffdad99eda17274cbd0c18bca7d5c442a1668"
+        }
+      }
+    },
+    "operation.time_driver::reregister": {
+      "signatures": {
+        "tokio::src::time::driver::Handle::reregister": {
+          "file": "tokio/src/time/driver/mod.rs",
+          "signature_hash": "14adc3cc9bc3fa996bc99c36b5b16191e4af9755b0ea88c3f01d640438f88e07"
+        },
+        "tokio::src::time::driver::entry::TimerEntry::reset": {
+          "file": "tokio/src/time/driver/entry.rs",
+          "signature_hash": "c95747dca890b886a69f897690ab7077024b4c0ee99ce5de07c27a39bcc666a5"
+        }
+      }
+    },
+    "operation.time_driver::shutdown": {
+      "signatures": {
+        "tokio::src::time::driver::Driver::shutdown": {
+          "file": "tokio/src/time/driver/mod.rs",
+          "signature_hash": "e2b4b97ee81cd4c2a79a9bb666a00b069a7d953be0571a42f26f99ab1fe6b4fa"
+        }
+      }
+    },
+    "operation.tokio_macros::expand_entry": {
+      "signatures": {
+        "tokio-macros::src::entry::build_config": {
+          "file": "tokio-macros/src/entry.rs",
+          "signature_hash": "e05ce834825d62f7cfa8438eccbcb498ef502a040841422f0618d1eb99411ea2"
+        },
+        "tokio-macros::src::entry::parse_knobs": {
+          "file": "tokio-macros/src/entry.rs",
+          "signature_hash": "836a0b136ea92cfee90afa76ca579ab457ae6b7f9d7f4a411be2e85f0bf2d8ad"
+        }
+      },
+      "verifier_symbols": {
+        "tests-build::tests::macros::compile_fail_full": {
+          "file": "tests-build/tests/macros.rs",
+          "signature_hash": "10ef8ad461ff38e31c1a3075db3e75ad58aab4e191246dfa2dd068e00005c93b",
+          "body_hash": "b3e0ae1dda32de097c1a99c543417d2b4f15f151b27ccda0397b8f8962387263"
+        },
+        "tests-integration::tests::macros_main::main_with_spawn": {
+          "file": "tests-integration/tests/macros_main.rs",
+          "signature_hash": "a3dcf32611c4c763014bf5f346adf3a45c61b68eb1130d65d8f6de0bed1bd978",
+          "body_hash": "0dfaed447b6db01a5d71e7b325d761ae2c0abc1c345bad5ad9e266df4ea80083"
+        }
+      }
+    },
+    "operation.tokio_macros_internal::select_branch": {
+      "verifier_symbols": {
+        "tokio::tests::macros_select::biased_one_not_ready": {
+          "file": "tokio/tests/macros_select.rs",
+          "signature_hash": "dbe78d9c77692b6573e44fb2716961aa8e34244b1531582b638991f1fa06deab",
+          "body_hash": "4b6b0ae3b3b557323bc32756bfc3ff0d38824d7defcd3bc7bcdc7cb0f1aa8fda"
+        },
+        "tokio::tests::macros_select::disable_with_if": {
+          "file": "tokio/tests/macros_select.rs",
+          "signature_hash": "1b868efe61eb5a6721475129cfb2816c6b46b648a09b648390a4a7c14a00507c",
+          "body_hash": "349e28d42d70369f0a9d8d0bd6c9956bf9441cc66103b113081080c24f351ed6"
+        }
+      }
+    },
+    "operation.tokio_util_codec::decode_length_delimited": {
+      "signatures": {
+        "tokio-util::src::codec::length_delimited::LengthDelimitedCodec::decode": {
+          "file": "tokio-util/src/codec/length_delimited.rs",
+          "signature_hash": "5834f3f6457b5a85b3bd540289b2f725af410353449a0e48a870c0fa3f6ed5db"
+        },
+        "tokio-util::src::codec::length_delimited::LengthDelimitedCodec::decode_head": {
+          "file": "tokio-util/src/codec/length_delimited.rs",
+          "signature_hash": "1c37ddffb0630da8e848698d2236d294d22819eb4b2adf0315c053a0c35c7af5"
+        }
+      }
+    },
+    "operation.tokio_util_codec::flush_frames": {
+      "signatures": {
+        "tokio-util::src::codec::framed_impl::FramedImpl::poll_close": {
+          "file": "tokio-util/src/codec/framed_impl.rs",
+          "signature_hash": "717b5383d5dc432db1b334cf9554d7be461e5e0f3a2c2370a83892b29778c360"
+        },
+        "tokio-util::src::codec::framed_impl::FramedImpl::poll_flush": {
+          "file": "tokio-util/src/codec/framed_impl.rs",
+          "signature_hash": "edf4e716d61ce50bdc57488b1c9a7c2931e8d33e8b255d3fcddde5ccdcef5754"
+        },
+        "tokio-util::src::codec::framed_impl::FramedImpl::poll_ready": {
+          "file": "tokio-util/src/codec/framed_impl.rs",
+          "signature_hash": "b32a681531bffe7220573ff5fcf13ae64f5772861765cdda12f4df6b8ff39276"
+        },
+        "tokio-util::src::codec::framed_impl::FramedImpl::start_send": {
+          "file": "tokio-util/src/codec/framed_impl.rs",
+          "signature_hash": "9b1eb88579fa68e38f9279a289d024b368aea8ce4bc3fd5d10837e6b8e900d3f"
+        }
+      },
+      "verifier_symbols": {
+        "tokio-util::tests::framed_write::write_hits_backpressure": {
+          "file": "tokio-util/tests/framed_write.rs",
+          "signature_hash": "7044d68ffee7645bff7cb577a3c64608022d5a1060f91e4eb6039bec9ab1797f",
+          "body_hash": "cf07b3a2789b356a37de6e735af6f6f25a695f6584b7edbbc0e4efe58ce1f48a"
+        }
+      }
+    },
+    "operation.tokio_util_codec::read_frame": {
+      "signatures": {
+        "tokio-util::src::codec::decoder::Decoder::decode_eof": {
+          "file": "tokio-util/src/codec/decoder.rs",
+          "signature_hash": "6bc673049150660867b91328eb2eea4236bf214913e6b4f867b2d5c1e086c878"
+        },
+        "tokio-util::src::codec::framed_impl::FramedImpl::poll_next": {
+          "file": "tokio-util/src/codec/framed_impl.rs",
+          "signature_hash": "7cab40a9bb856707a87dcde76ea42a506b6072703b05e13b49ec9d9cb4a379e9"
+        }
+      }
+    },
+    "operation.tokio_util_sync::await_cancellation": {
+      "signatures": {
+        "tokio-util::src::sync::cancellation_token::CancellationToken::cancelled": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "163b67728e8fb1072f56efd17460cf19509915f462d4d52ce8e602e21c43d464"
+        },
+        "tokio-util::src::sync::cancellation_token::WaitForCancellationFuture::drop": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "cc2428f9b819a37b3e4a7c0a79962b6c6bb4990c90c9156ee86be366776da06a"
+        },
+        "tokio-util::src::sync::cancellation_token::WaitForCancellationFuture::poll": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "353bfd97f19dc7e09432bd0e41be7e777bcbd01e704e4388383aa0809dbb344d"
+        }
+      },
+      "verifier_symbols": {
+        "tokio-util::tests::sync_cancellation_token::cancel_token": {
+          "file": "tokio-util/tests/sync_cancellation_token.rs",
+          "signature_hash": "58bcbe8170cc54d33c8a10315df5e3d90aa35036c12f2c925b018803012aa65b",
+          "body_hash": "a7147ce8a9ee391fafef8db22ed5dae48a682e1b53df50b18213a2eab35ba0e9"
+        }
+      }
+    },
+    "operation.tokio_util_sync::cancel": {
+      "signatures": {
+        "tokio-util::src::sync::cancellation_token::CancellationToken::cancel": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "c633155a44de6b9631a7aa58292fb822a646ea6ac5f15a991999e23dfc372000"
+        },
+        "tokio-util::src::sync::cancellation_token::CancellationToken::child_token": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "717f23cd7d9a34079f1c3a44c0512fcd125dc5342f9e9be7166a5655c1f32042"
+        },
+        "tokio-util::src::sync::cancellation_token::CancellationTokenState::cancel": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "7ad3a254f9953919e0db765416f4ab572b613745c0becf7d501f5af08433252e"
+        },
+        "tokio-util::src::sync::cancellation_token::CancellationTokenState::unregister_child": {
+          "file": "tokio-util/src/sync/cancellation_token.rs",
+          "signature_hash": "4a7360a251a2ffe58e0bf71ede6226285f15b72342de707928a14fc91eee1dc2"
+        }
+      }
+    },
+    "operation.tokio_util_time::delay_queue_poll_expired": {
+      "signatures": {
+        "tokio-util::src::time::delay_queue::DelayQueue::poll_expired": {
+          "file": "tokio-util/src/time/delay_queue.rs",
+          "signature_hash": "404acec9b7d379eef0d69e539ac9a7a6752225b3a32dab053eee100150354092"
+        },
+        "tokio-util::src::time::delay_queue::DelayQueue::reset_at": {
+          "file": "tokio-util/src/time/delay_queue.rs",
+          "signature_hash": "b5ab91b1b6289b12f50a3b5dedd5d1b19dfa13e212d6835496dfc86d559af4db"
+        }
+      },
+      "verifier_symbols": {
+        "tokio-util::tests::time_delay_queue::delay_queue_poll_expired_when_empty": {
+          "file": "tokio-util/tests/time_delay_queue.rs",
+          "signature_hash": "22f6f7a79b3e0ad154ec396a85159633c87c32e8af82a8e4fa21e6626fafb8c3",
+          "body_hash": "debe2c0018fcf9aeb2471ed31cd80e07f75f31c9a66307d2c77099cbc467babd"
+        },
+        "tokio-util::tests::time_delay_queue::expire_first_key_when_reset_to_expire_earlier": {
+          "file": "tokio-util/tests/time_delay_queue.rs",
+          "signature_hash": "73a4c079cfb0ec8a13882bf888821c4b56b7763ce7ed4027aada081992039dfc",
+          "body_hash": "487b76e57c7ef958877d3e390e05b3354a2b0202aa5f0b7f9ed7219c4eef0229"
+        }
+      }
+    }
+  }
+}
