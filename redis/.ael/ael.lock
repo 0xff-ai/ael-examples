@@ -1,0 +1,2220 @@
+{
+  "entities": {
+    "invariant.acl_checked_before_execution": {
+      "verifier_files": {
+        "tests/unit/acl.tcl": {
+          "content_hash": "bb34e6ea756297bb9ecfa5a919ba0f60795a301c1b7c862e97040d7a31e597c3"
+        },
+        "tests/unit/moduleapi/aclcheck.tcl": {
+          "content_hash": "ae6938031d68b3c670c4c1e41f73754f1d792d4fe05bc1f6a05e94aad8ded3e3"
+        }
+      }
+    },
+    "invariant.aof_always_durable": {
+      "verifier_files": {
+        "tests/integration/aof.tcl": {
+          "content_hash": "41595bbd1a60af421d31cf6dafc4175c1931c48b502ef2f9801482f832ab9728"
+        }
+      }
+    },
+    "invariant.atomic_durable_file_replace": {
+      "verifier_files": {
+        "tests/integration/aof-multi-part.tcl": {
+          "content_hash": "441e6de426663ac22519532d2a55c2121259ff6cf7f9abcb58ecf542b48e34c5"
+        },
+        "tests/integration/rdb.tcl": {
+          "content_hash": "b6c158bdc988f0999105f6152c887d3263d2dd873983acbc27fbeb3466bc20bb"
+        }
+      }
+    },
+    "invariant.cluster_slot_single_owner": {
+      "verifier_files": {
+        "tests/cluster/tests/08-update-msg.tcl": {
+          "content_hash": "f04016a837e27ccceab887608dfefb035b265e9456f94fefeb0ea4df3fd01d67"
+        },
+        "tests/cluster/tests/14-consistency-check.tcl": {
+          "content_hash": "bda6757791a4d2f1803ddf00c04cd3f5f0a42cd9d342e827be885ee961c4b544"
+        }
+      }
+    },
+    "invariant.cluster_vote_durable_before_send": {
+      "verifier_files": {
+        "tests/cluster/tests/02-failover.tcl": {
+          "content_hash": "1f0fbc5a81c757710e3181864805425d9d02922f4f01ec1a93a0bcdb69741b6f"
+        },
+        "tests/cluster/tests/03-failover-loop.tcl": {
+          "content_hash": "060f6ce3bb94073858fb7a41e1a18f5f1099f31d5e311ff27e136afdab452584"
+        }
+      }
+    },
+    "invariant.corrupt_payload_never_crashes": {
+      "verifier_files": {
+        "tests/integration/corrupt-dump-fuzzer.tcl": {
+          "content_hash": "7e513ce2e2895168dd7a6f565cb573f9b14b258740c770ef8c546ecce7cadb47"
+        },
+        "tests/integration/corrupt-dump.tcl": {
+          "content_hash": "b5709216c306371a4b2672ba615598582e17f75a3c1a2a337b47f0ec0df3b74b"
+        }
+      }
+    },
+    "invariant.io_threads_no_keyspace_access": {
+      "verifier_files": {
+        "tests/unit/networking.tcl": {
+          "content_hash": "853c61ce77fe6fb667cdca431d2b2a1227cd12503da72d28d26df275c9c3b706"
+        },
+        "tests/unit/protocol.tcl": {
+          "content_hash": "2d963326d96973e34e68ecf6505f49198f134bd7892b412106d2345abf0acbd2"
+        }
+      }
+    },
+    "invariant.main_thread_owns_dataset": {
+      "verifier_files": {
+        "tests/unit/lazyfree.tcl": {
+          "content_hash": "87c5a9eed1761ac3a679dff43ba220d4b988d5b73b6e03cbc55fb57f7d068469"
+        },
+        "tests/unit/moduleapi/blockedclient.tcl": {
+          "content_hash": "b38d8a5871799b14dce2cb8e407f675c8f4cdd33861beb29c8982d178e8e52fe"
+        }
+      }
+    },
+    "invariant.module_api_lookup_by_name": {
+      "verifier_files": {
+        "tests/unit/moduleapi/basics.tcl": {
+          "content_hash": "3e819ece1fd07f298fd586dfd70e0ce14f0f547cb1b17fade36cdf046ce31527"
+        },
+        "tests/unit/moduleapi/misc.tcl": {
+          "content_hash": "95b82397e4affa928c73134f6b7c0c61e4b631281eb9bcda79ecfd2b3753eaaa"
+        }
+      }
+    },
+    "invariant.paused_dataset_is_static": {
+      "verifier_files": {
+        "tests/unit/pause.tcl": {
+          "content_hash": "75b94feb7ea341a3d2528c1242fd8702e3a404ac91633e9a5e2236ed6c978a33"
+        }
+      }
+    },
+    "invariant.propagation_matches_execution": {
+      "verifier_files": {
+        "tests/unit/maxmemory.tcl": {
+          "content_hash": "2fb100b6251a109e512b3146eb8c7a6c0811d8942e459963279e4164d18e29ac"
+        },
+        "tests/unit/moduleapi/propagate.tcl": {
+          "content_hash": "96e721d53e9cf9b4e3ab8205dad2dae1b4357db4208633dd99a7563d4b3f74c3"
+        },
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "invariant.replica_dataset_follows_master": {
+      "verifier_files": {
+        "tests/unit/expire.tcl": {
+          "content_hash": "3cd281cba7ab9ad60d52650aebbc75497504a3222669b69160e86e8f5fac73c0"
+        }
+      }
+    },
+    "invariant.script_atomicity": {
+      "verifier_files": {
+        "tests/unit/functions.tcl": {
+          "content_hash": "f8775072d0719023190489a74939952ce0aea32ea83c97595a58e1d9d02f2410"
+        },
+        "tests/unit/scripting.tcl": {
+          "content_hash": "2fcd1e84258306a07dd82c06ac4a83ea3b04723338909eff762cbf9c5c6c6abf"
+        }
+      }
+    },
+    "invariant.sentinel_single_leader_per_epoch": {
+      "verifier_files": {
+        "tests/sentinel/tests/00-base.tcl": {
+          "content_hash": "806ac8f7798fb8a8317f677d7c63da18d44e595b828aad2ee588dc9c08ce2ae7"
+        },
+        "tests/sentinel/tests/06-ckquorum.tcl": {
+          "content_hash": "6fd73f1d78281cd2ccc6e5fb11a55c5f4427f33651715c54d93483e554d91097"
+        }
+      }
+    },
+    "invariant.single_snapshot_child": {
+      "verifier_files": {
+        "tests/unit/aofrw.tcl": {
+          "content_hash": "cc30415973d1757f765df34f01db283023f3b6d50fd7b5ad413041a8d51a4644"
+        }
+      }
+    },
+    "invariant.watched_key_aborts_exec": {
+      "verifier_files": {
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "state.datatypes::stream_cgroups": {
+      "signatures": {
+        "src::stream::streamCG": {
+          "file": "src/stream.h",
+          "signature_hash": "99d7bfd86d91f3d1b8cb5f2bb58fd8650ff162da373e02b2a6c894c8332982ac"
+        },
+        "src::stream::streamConsumer": {
+          "file": "src/stream.h",
+          "signature_hash": "aef14a6f2e4cd84c41607469b88a0c8a24e7ade0c00bd3198325f9d671b93823"
+        },
+        "src::stream::streamNACK": {
+          "file": "src/stream.h",
+          "signature_hash": "49655a43253f22654c2bab17876aa8f1a0dd731df52f36a3b6a9b5041657f183"
+        }
+      }
+    },
+    "state.persistence::aof_manifest": {
+      "signatures": {
+        "src::aof::aofManifestFreeAndUpdate": {
+          "file": "src/aof.c",
+          "signature_hash": "b204b3d95b56b18326add6f0128bdbe6cc7bfea9e01c9c1c88787b05248ca314"
+        }
+      }
+    },
+    "operation.acl::authenticate": {
+      "signatures": {
+        "src::acl::ACLAuthenticateUser": {
+          "file": "src/acl.c",
+          "signature_hash": "e3c847186c0fc0d29f843582ee2a665d5ce3cb4967479b3a51b9fa067a930cab"
+        },
+        "src::acl::ACLCheckUserCredentials": {
+          "file": "src/acl.c",
+          "signature_hash": "0c9ba8b53d132487cc271cc888fbdb03113ab49c71b8df486fbea5719673a2b0"
+        },
+        "src::acl::time_independent_strcmp": {
+          "file": "src/acl.c",
+          "signature_hash": "230218f3b3670fd56807617a4b43dd3e6f4445dcc12b5c4348354ae2450f4b29"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/acl.tcl": {
+          "content_hash": "bb34e6ea756297bb9ecfa5a919ba0f60795a301c1b7c862e97040d7a31e597c3"
+        },
+        "tests/unit/auth.tcl": {
+          "content_hash": "5650ec627ed47d5edb56556804062198565ec2a77c74fb6cbbff80a468300398"
+        }
+      }
+    },
+    "operation.acl::check_permissions": {
+      "signatures": {
+        "src::acl::ACLCheckAllPerm": {
+          "file": "src/acl.c",
+          "signature_hash": "8ef26ac4036a1753feed479b397d89beda4d63b83973425ab5c7460c4bd95dc1"
+        },
+        "src::acl::ACLCheckAllUserCommandPerm": {
+          "file": "src/acl.c",
+          "signature_hash": "ad88300efba78a8d025d4bae22b03432abb6e14e1517ed384eec8c41798ff032"
+        },
+        "src::acl::ACLCheckCommandPerm": {
+          "file": "src/acl.c",
+          "signature_hash": "11894802a3c86d644792a4160dca68e490043069f2ca73d8ab61c7e33a758f98"
+        },
+        "src::acl::ACLCheckKey": {
+          "file": "src/acl.c",
+          "signature_hash": "f7114245d93716185dd0aa86e1da4e3665d00b9de2109dc9234f454d7d6e5ca0"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/acl.tcl": {
+          "content_hash": "bb34e6ea756297bb9ecfa5a919ba0f60795a301c1b7c862e97040d7a31e597c3"
+        },
+        "tests/unit/moduleapi/aclcheck.tcl": {
+          "content_hash": "ae6938031d68b3c670c4c1e41f73754f1d792d4fe05bc1f6a05e94aad8ded3e3"
+        }
+      }
+    },
+    "operation.acl::load_file": {
+      "signatures": {
+        "src::acl::ACLLoadFromFile": {
+          "file": "src/acl.c",
+          "signature_hash": "e1ea89e82aa1f0ed05cfd4bbb6b5ee498a4e3ba436fc8d29d9a2975b17771643"
+        },
+        "src::acl::ACLSaveToFile": {
+          "file": "src/acl.c",
+          "signature_hash": "3fb146ba27e3586740e47d756659291f272dcc8023ec272e51cfcd016b0a0567"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/acl.tcl": {
+          "content_hash": "bb34e6ea756297bb9ecfa5a919ba0f60795a301c1b7c862e97040d7a31e597c3"
+        }
+      }
+    },
+    "operation.acl::set_user": {
+      "signatures": {
+        "src::acl::ACLKillPubsubClientsIfNeeded": {
+          "file": "src/acl.c",
+          "signature_hash": "a8ee6b37c761ef7e0e2db929650e50a108094aeaf00a3892b7bcbf1eeff755a1"
+        },
+        "src::acl::ACLSetUser": {
+          "file": "src/acl.c",
+          "signature_hash": "c8a930f1667f7681081fe765bc0a58250b6e2435a375caaaa936fb8a0228238f"
+        },
+        "src::acl::aclCommand": {
+          "file": "src/acl.c",
+          "signature_hash": "a1c18973f7c9643d3f389ad5c8ba9c1600810a95d7df9cd70a58dd37c153aeb2"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/acl.tcl": {
+          "content_hash": "bb34e6ea756297bb9ecfa5a919ba0f60795a301c1b7c862e97040d7a31e597c3"
+        }
+      }
+    },
+    "operation.background_jobs::submit_job": {
+      "signatures": {
+        "src::bio::bioCreateFsyncJob": {
+          "file": "src/bio.c",
+          "signature_hash": "19b0e8c3aa3e7ccf5c0f3448a153d47578ec0c4106a55747b71fcdd6cfe99ce8"
+        },
+        "src::bio::bioCreateLazyFreeJob": {
+          "file": "src/bio.c",
+          "signature_hash": "1aa280bcf7ba0b93e1f155f0ac81a42db7fc0ba6d0dc7106877618313a877b61"
+        },
+        "src::bio::bioSubmitJob": {
+          "file": "src/bio.c",
+          "signature_hash": "b056b28b6bc3b21ed87ebb6b5fd4482cd7abd003644cff5a88b7fb3c95afc9af"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/lazyfree.tcl": {
+          "content_hash": "87c5a9eed1761ac3a679dff43ba220d4b988d5b73b6e03cbc55fb57f7d068469"
+        }
+      }
+    },
+    "operation.background_jobs::worker_loop": {
+      "signatures": {
+        "src::bio::bioProcessBackgroundJobs": {
+          "file": "src/bio.c",
+          "signature_hash": "45f72cd352c7314e2bddeea0a3aa25a14f9420d7ab4b139d078b75c03bd31ed8"
+        }
+      }
+    },
+    "operation.cli_tools::benchmark_main": {
+      "signatures": {
+        "src::redis-benchmark::main": {
+          "file": "src/redis-benchmark.c",
+          "signature_hash": "4af846744ea8289cc8b01df89ba3619c6924c216001920febf732d0ebcde8853"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/redis-benchmark.tcl": {
+          "content_hash": "48654e9cffb1e9ebf27d8f2845fcf9cc7b9aa50edbb1022f43d24c8348f5b87a"
+        }
+      }
+    },
+    "operation.cli_tools::cli_main": {
+      "signatures": {
+        "src::redis-cli::cliSendCommand": {
+          "file": "src/redis-cli.c",
+          "signature_hash": "52d59d1d83b4c77904ecd5964d42730c11d5fb98a832e8ecac2c6de7e5e62ad3"
+        },
+        "src::redis-cli::main": {
+          "file": "src/redis-cli.c",
+          "signature_hash": "4af846744ea8289cc8b01df89ba3619c6924c216001920febf732d0ebcde8853"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/redis-cli.tcl": {
+          "content_hash": "8061a67d37f0c25b72ecb6b31756b53100eeee383f9f8317cd30dad13da4a4f9"
+        }
+      }
+    },
+    "operation.cluster::grant_vote": {
+      "signatures": {
+        "src::cluster::clusterSendFailoverAuthIfNeeded": {
+          "file": "src/cluster.c",
+          "signature_hash": "be482bf6954a5c49ce091540fd9a4991018812a7abdad5e1773b4600b15210df"
+        },
+        "src::cluster::clusterSendMessage": {
+          "file": "src/cluster.c",
+          "signature_hash": "88ad90411f9a84411b23b0a71fc455104a156e5f8b9c0f7ec13c8f620ddaf7b6"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/02-failover.tcl": {
+          "content_hash": "1f0fbc5a81c757710e3181864805425d9d02922f4f01ec1a93a0bcdb69741b6f"
+        }
+      }
+    },
+    "operation.cluster::migrate_keys": {
+      "signatures": {
+        "src::cluster::migrateCommand": {
+          "file": "src/cluster.c",
+          "signature_hash": "24f8a9c7cc39ab83a6e059b2d9ac7f2b0cab04cf4467007b1b4a3457cb4ba47c"
+        },
+        "src::cluster::restoreCommand": {
+          "file": "src/cluster.c",
+          "signature_hash": "0118e237f819e3eef47ddb2ed116f26aae8de6d9136cc339d46c0d7af0db8fac"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/04-resharding.tcl": {
+          "content_hash": "1c0df78be934f54fb426f364d0f71896a6891d0f37de69aa4f7bc6af66137b59"
+        },
+        "tests/unit/dump.tcl": {
+          "content_hash": "626bac9813d29616ae8cdafbfa45071d9fdc63f060cbac42e78202dff99c91e1"
+        }
+      }
+    },
+    "operation.cluster::process_packet": {
+      "signatures": {
+        "src::cluster::clusterProcessGossipSection": {
+          "file": "src/cluster.c",
+          "signature_hash": "53234c0a00a0eaa881bfce6377167376b77f7380ea868291a3bf01ab8494623c"
+        },
+        "src::cluster::clusterProcessPacket": {
+          "file": "src/cluster.c",
+          "signature_hash": "10b1f97370cf1631b62f0ba88ce1e80bc2be3e7e6c956fd80630d2f9a6922ee7"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/01-faildet.tcl": {
+          "content_hash": "0b110e9840235f94e8015bebf7152be50842a6e5a89095e1d98f6ef8804bd426"
+        },
+        "tests/cluster/tests/24-links.tcl": {
+          "content_hash": "4a868f521796a3f45c6136c9bcea368626b4a74db217fa22320f11a5e44e9722"
+        }
+      }
+    },
+    "operation.cluster::replica_failover": {
+      "signatures": {
+        "src::cluster::clusterBumpConfigEpochWithoutConsensus": {
+          "file": "src/cluster.c",
+          "signature_hash": "42026602b61a6ca1038987ab54073758b9544ce5de96d4a7e2cb94309781172b"
+        },
+        "src::cluster::clusterHandleSlaveFailover": {
+          "file": "src/cluster.c",
+          "signature_hash": "ad7205148bfea3726ca8128ca113c0c09669ddc0713d2fbb502cc4e64e1a0778"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/02-failover.tcl": {
+          "content_hash": "1f0fbc5a81c757710e3181864805425d9d02922f4f01ec1a93a0bcdb69741b6f"
+        },
+        "tests/cluster/tests/10-manual-failover.tcl": {
+          "content_hash": "4560a6cfe70938c1d2478ff82f6585639f95be4fb3737d046bd2ba8d77179404"
+        }
+      }
+    },
+    "operation.cluster::route_command": {
+      "signatures": {
+        "src::cluster::clusterRedirectClient": {
+          "file": "src/cluster.c",
+          "signature_hash": "d3289d9ca196932dc6102547a2ecdd4e1d3a601d364db51b7b062cf096cb2661"
+        },
+        "src::cluster::getNodeByQuery": {
+          "file": "src/cluster.c",
+          "signature_hash": "dee79f757b4520fe1511256645d1ad78a79c5ee2c4bf07dcc5900ab9f7a412e9"
+        },
+        "src::cluster::keyHashSlot": {
+          "file": "src/cluster.c",
+          "signature_hash": "4f73d0a9e9e413e267677c8afacda5660bf09074a99179ec7337bf3afb5676bf"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/20-half-migrated-slot.tcl": {
+          "content_hash": "a5d414208019665a2dc53018d092b698150cd032afb1d464f4719df90c1254ed"
+        },
+        "tests/unit/cluster.tcl": {
+          "content_hash": "45598a6d1396a9112565de3aaa1b367573a4839dfb569f8d931107b8159433ba"
+        }
+      }
+    },
+    "operation.cluster::save_config": {
+      "signatures": {
+        "src::cluster::clusterLoadConfig": {
+          "file": "src/cluster.c",
+          "signature_hash": "0a01e2bd1182f46db6506916d20f46f6ab3cd2f9b416af1ebf214f327a80b366"
+        },
+        "src::cluster::clusterSaveConfig": {
+          "file": "src/cluster.c",
+          "signature_hash": "9447bc7b6d4cff9476effb79aad328a27e93794ab017a04570fd7c4cf11bf0d4"
+        },
+        "src::cluster::clusterSaveConfigOrDie": {
+          "file": "src/cluster.c",
+          "signature_hash": "14a4204a74cb4d7549392268a60ea94866e3b1e5abc84f4086dd935c8ce17ca3"
+        }
+      }
+    },
+    "operation.cluster::set_slot_state": {
+      "signatures": {
+        "src::cluster::askingCommand": {
+          "file": "src/cluster.c",
+          "signature_hash": "7c242a15ebac803240b842b4a47f523d7f15fbcb0cc7eb2a12ebf05a369ba3d5"
+        },
+        "src::cluster::clusterCommand": {
+          "file": "src/cluster.c",
+          "signature_hash": "c250e66216b2c7caf9d31ff6598f1ca22163f21d77eb82fab4faa8591cf8dc59"
+        },
+        "src::cluster::countKeysInSlot": {
+          "file": "src/cluster.c",
+          "signature_hash": "e99b863b40e8140206bdd3d18e8d5069f8f20beeb56ee55bd507fe198033773d"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/04-resharding.tcl": {
+          "content_hash": "1c0df78be934f54fb426f364d0f71896a6891d0f37de69aa4f7bc6af66137b59"
+        },
+        "tests/cluster/tests/20-half-migrated-slot.tcl": {
+          "content_hash": "a5d414208019665a2dc53018d092b698150cd032afb1d464f4719df90c1254ed"
+        }
+      }
+    },
+    "operation.cluster::update_slots_config": {
+      "signatures": {
+        "src::cluster::clusterHandleConfigEpochCollision": {
+          "file": "src/cluster.c",
+          "signature_hash": "a324da344d1446f6c7faccfc7cd0218cf65eef914c98a934719343024e91ed3c"
+        },
+        "src::cluster::clusterUpdateSlotsConfigWith": {
+          "file": "src/cluster.c",
+          "signature_hash": "f8c20c0f964e7d389740c59ffc684450e9f92073300a137401c907f27dafc339"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/08-update-msg.tcl": {
+          "content_hash": "f04016a837e27ccceab887608dfefb035b265e9456f94fefeb0ea4df3fd01d67"
+        }
+      }
+    },
+    "operation.cluster::update_state": {
+      "signatures": {
+        "src::cluster::clusterBeforeSleep": {
+          "file": "src/cluster.c",
+          "signature_hash": "e57f7c7e3b6c24da3e1605aa622d467dc950558fb1e553206bb1423570e0dc90"
+        },
+        "src::cluster::clusterCron": {
+          "file": "src/cluster.c",
+          "signature_hash": "b98510b68b39c0959e346958b3a3bda51133dc445d462f2f71e6d0e27898c1af"
+        },
+        "src::cluster::clusterUpdateState": {
+          "file": "src/cluster.c",
+          "signature_hash": "0ec3cc85dc3d1dc58fa8fd5bc104e59165a1de725788bf1bf5fd6f449ab4927c"
+        }
+      },
+      "verifier_files": {
+        "tests/cluster/tests/00-base.tcl": {
+          "content_hash": "238664059fe49a74c9829b69cbd34b9453b162864f759897fb952ffcf14e576e"
+        }
+      }
+    },
+    "operation.datatypes::blocking_pop": {
+      "signatures": {
+        "src::t_list::blmoveGenericCommand": {
+          "file": "src/t_list.c",
+          "signature_hash": "16c0731f955015d7b5b11020b6c7a7fd6d25014c71f32eb5f11ac6ba5613ae43"
+        },
+        "src::t_stream::xreadCommand": {
+          "file": "src/t_stream.c",
+          "signature_hash": "0d2ac6499f75a3fe9f3dcba0a6d9c0f3e89c5bdf4358e41ca45e2b48cabdcb93"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/block-repl.tcl": {
+          "content_hash": "0eb6c1f0527834e75f3377d65ab2170b82d9d8bb12ef1a57334caee4f1a23d21"
+        },
+        "tests/unit/type/list.tcl": {
+          "content_hash": "e03227881316f2993004f0aecdbba5131ac302b0f11d301f8d28fa61486708f7"
+        }
+      }
+    },
+    "operation.datatypes::encoding_conversion": {
+      "signatures": {
+        "src::t_hash::hashTypeConvert": {
+          "file": "src/t_hash.c",
+          "signature_hash": "0c875c26918ba2a5826f09a8b893b0ca01057521492722995d3c0da48c9bcba7"
+        },
+        "src::t_list::listTypePush": {
+          "file": "src/t_list.c",
+          "signature_hash": "f1de53fc5e0def59b6377bc5f0818488beb8e16e6dc7e6d62fbb07ffb24dbb42"
+        },
+        "src::t_set::setTypeConvert": {
+          "file": "src/t_set.c",
+          "signature_hash": "0093ce3fac046a5c9da40282a8613166a88a1b2caa3b0ac2722e931c5f324baf"
+        },
+        "src::t_zset::zsetConvert": {
+          "file": "src/t_zset.c",
+          "signature_hash": "ca913ed28fff9afce573885d45e54c9db1142d4a9261deef13f8454cf8d6a4c3"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/type/hash.tcl": {
+          "content_hash": "594f4b37bd5419b0369ece55ac26c09eacab11d49c2c0da94dfd42b8c4fcef93"
+        },
+        "tests/unit/type/list.tcl": {
+          "content_hash": "e03227881316f2993004f0aecdbba5131ac302b0f11d301f8d28fa61486708f7"
+        },
+        "tests/unit/type/set.tcl": {
+          "content_hash": "d28a5d41654f3a47ae0756033428003f112738daade914d369dc3ae6840e9f44"
+        },
+        "tests/unit/type/zset.tcl": {
+          "content_hash": "8e92aab5fa8063a5bf4298d258f030623ff8a3b92ca8023ed60713ac98a8e3eb"
+        }
+      }
+    },
+    "operation.datatypes::hyperloglog": {
+      "signatures": {
+        "src::hyperloglog::isHLLObjectOrReply": {
+          "file": "src/hyperloglog.c",
+          "signature_hash": "fa945a75e59b2847a847d742d07c7f49b96ef6993f85e32cc85aec73dea12d8b"
+        },
+        "src::hyperloglog::pfaddCommand": {
+          "file": "src/hyperloglog.c",
+          "signature_hash": "1f27280c0b0b5308f433b91bc200d4daad460f28c90c57c22023c0d78c2b800c"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/hyperloglog.tcl": {
+          "content_hash": "182236963dbb3b6ef27a1aa12a56a3fa07ec7ab74e58025ccf1c177acd669f87"
+        }
+      }
+    },
+    "operation.datatypes::stream_append": {
+      "signatures": {
+        "src::t_stream::streamAppendItem": {
+          "file": "src/t_stream.c",
+          "signature_hash": "25f57b7aa1f1f190b4f7ae1043c1d8943b62fc126f02952155585614add30603"
+        },
+        "src::t_stream::streamIncrID": {
+          "file": "src/t_stream.c",
+          "signature_hash": "5e296f980b099a76cef4bea63557b651b2a4144b25e397a34a117ced0af64dfa"
+        },
+        "src::t_stream::xaddCommand": {
+          "file": "src/t_stream.c",
+          "signature_hash": "78f46a024f75113683ea3cfedd76970e9dfeebbab9c3b5be37b21e3c28a3d091"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/type/stream-cgroups.tcl": {
+          "content_hash": "83c5c7cff3ec42fa7e937f2f32012ad5d46faf601b2fe61afd6f7788227caa0c"
+        },
+        "tests/unit/type/stream.tcl": {
+          "content_hash": "0ec264ca1e9da30b1c01e0758517fed413bf158c61ef5b48eb4b5f870d2a2efa"
+        }
+      }
+    },
+    "operation.datatypes::stream_cgroup_deliver_ack": {
+      "signatures": {
+        "src::t_stream::xackCommand": {
+          "file": "src/t_stream.c",
+          "signature_hash": "d56364ddde469d076de1dda463ae41815842f566612d92c1bc3e6308253ac10d"
+        },
+        "src::t_stream::xautoclaimCommand": {
+          "file": "src/t_stream.c",
+          "signature_hash": "08cd77c390a7815e5c5c7424dc11515d648a9c873680942717034d500e8a020a"
+        },
+        "src::t_stream::xclaimCommand": {
+          "file": "src/t_stream.c",
+          "signature_hash": "f832ff7ffeb5af3bbbbd4bacf3f179d489e6d2ef6cbaac7705a16b5bd203859a"
+        },
+        "src::t_stream::xgroupCommand": {
+          "file": "src/t_stream.c",
+          "signature_hash": "e729c7163f6fb2e8ab15fd09d6f135392f41bfa534cf4c9be5bd0a0d86612bf6"
+        },
+        "src::t_stream::xreadCommand": {
+          "file": "src/t_stream.c",
+          "signature_hash": "0d2ac6499f75a3fe9f3dcba0a6d9c0f3e89c5bdf4358e41ca45e2b48cabdcb93"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/type/stream-cgroups.tcl": {
+          "content_hash": "83c5c7cff3ec42fa7e937f2f32012ad5d46faf601b2fe61afd6f7788227caa0c"
+        }
+      }
+    },
+    "operation.datatypes::string_set": {
+      "signatures": {
+        "src::t_string::setGenericCommand": {
+          "file": "src/t_string.c",
+          "signature_hash": "200953d022a60d3c86226e65c6bbe1a9c01bc418582175c07a19009744ee257d"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/expire.tcl": {
+          "content_hash": "3cd281cba7ab9ad60d52650aebbc75497504a3222669b69160e86e8f5fac73c0"
+        },
+        "tests/unit/type/string.tcl": {
+          "content_hash": "65ab04b5ac12238c31e9ee972a292058d60b02bb294760d9257f953319e3a8ab"
+        }
+      }
+    },
+    "operation.event_loop::process_events": {
+      "signatures": {
+        "src::ae::aeMain": {
+          "file": "src/ae.c",
+          "signature_hash": "104f08ebb9c6dcbac126fbb499c525cca120fcc0a268eea2004aba24262733aa"
+        },
+        "src::ae::aeProcessEvents": {
+          "file": "src/ae.c",
+          "signature_hash": "1c4ac02599f091f713d5fd154041bda5e57531f34315e7d314664dabafa1cdaf"
+        }
+      }
+    },
+    "operation.event_loop::register_handlers": {
+      "signatures": {
+        "src::ae::aeCreateFileEvent": {
+          "file": "src/ae.c",
+          "signature_hash": "95ad9ffbe4edcc10567368eb59fb6272fcfbee3445fc935e1659b84452962fb6"
+        },
+        "src::ae::aeCreateTimeEvent": {
+          "file": "src/ae.c",
+          "signature_hash": "e5779e4633355fafc4f8b187da1b18c8576f0bac7dcf48891a9a3c78f516d94d"
+        },
+        "src::anet::anetTcpServer": {
+          "file": "src/anet.c",
+          "signature_hash": "40688f5e0b15d73bdaa2d930fba4529fb1f9fbf87cd7bb5c98251a116b25dca8"
+        }
+      }
+    },
+    "operation.keyspace::active_defrag": {
+      "verifier_files": {
+        "tests/unit/memefficiency.tcl": {
+          "content_hash": "f4169910ff9830563c06b7348baf7315fd7d1a512ef7c1755fce7499d4c1b718"
+        }
+      }
+    },
+    "operation.keyspace::active_expire": {
+      "signatures": {
+        "src::expire::activeExpireCycle": {
+          "file": "src/expire.c",
+          "signature_hash": "7def2f9b4d583d496627e8e4356469f297012934595baf233b6ee34ec2cf982e"
+        },
+        "src::expire::expireSlaveKeys": {
+          "file": "src/expire.c",
+          "signature_hash": "1d208138caebaac0d8f54b5096f197b165d1f361f47669d6dd95ca2b6eaae240"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/expire.tcl": {
+          "content_hash": "3cd281cba7ab9ad60d52650aebbc75497504a3222669b69160e86e8f5fac73c0"
+        }
+      }
+    },
+    "operation.keyspace::delete_expired": {
+      "signatures": {
+        "src::db::deleteExpiredKeyAndPropagate": {
+          "file": "src/db.c",
+          "signature_hash": "c9732ab85bbbdc1c71451d64e0b91da921935eb1ff8cbf062e9af1d933915e98"
+        },
+        "src::db::propagateDeletion": {
+          "file": "src/db.c",
+          "signature_hash": "ddc9a427cfa20b889a6e6379af1ef8c1ac7e04d1086eb780b93bcd64dc5f1dec"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/expire.tcl": {
+          "content_hash": "3cd281cba7ab9ad60d52650aebbc75497504a3222669b69160e86e8f5fac73c0"
+        }
+      }
+    },
+    "operation.keyspace::lazy_free": {
+      "signatures": {
+        "src::lazyfree::emptyDbAsync": {
+          "file": "src/lazyfree.c",
+          "signature_hash": "6541bb22136e72240c9b9f72fe6fdcb80f920c70ba344a926541d85765f312f7"
+        },
+        "src::lazyfree::freeObjAsync": {
+          "file": "src/lazyfree.c",
+          "signature_hash": "f76bd9e7f62f5d627e933a93b4919c70946987447fc7afa0f87fa4c7a6bee337"
+        },
+        "src::lazyfree::lazyfreeGetFreeEffort": {
+          "file": "src/lazyfree.c",
+          "signature_hash": "01c0e0b68da719e81cf09eba37231b01a31574a8a3d05b7eb132d8184a338b4c"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/lazyfree.tcl": {
+          "content_hash": "87c5a9eed1761ac3a679dff43ba220d4b988d5b73b6e03cbc55fb57f7d068469"
+        }
+      }
+    },
+    "operation.keyspace::lookup_key": {
+      "signatures": {
+        "src::db::expireIfNeeded": {
+          "file": "src/db.c",
+          "signature_hash": "e3e1623ee1ca3393e6a692b87be562043e6ba964163fdb8034ff2aa64a4d9860"
+        },
+        "src::db::lookupKey": {
+          "file": "src/db.c",
+          "signature_hash": "577fb597ff8759c6617dab75116a4d72f0908b81c54a35aceb401b559eead734"
+        },
+        "src::db::lookupKeyRead": {
+          "file": "src/db.c",
+          "signature_hash": "13c054148cb3bb37a4912831236f0dde1fc8eba63a812bf14840ff7eb4083621"
+        },
+        "src::db::lookupKeyWrite": {
+          "file": "src/db.c",
+          "signature_hash": "dabb4931eabd2200efac6f7a9d206fe24332feadf7cdab3135417721b3dd364f"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/expire.tcl": {
+          "content_hash": "3cd281cba7ab9ad60d52650aebbc75497504a3222669b69160e86e8f5fac73c0"
+        },
+        "tests/unit/pause.tcl": {
+          "content_hash": "75b94feb7ea341a3d2528c1242fd8702e3a404ac91633e9a5e2236ed6c978a33"
+        }
+      }
+    },
+    "operation.keyspace::mutate_key": {
+      "signatures": {
+        "src::db::dbAdd": {
+          "file": "src/db.c",
+          "signature_hash": "be5c95a83fe952da92f1414522bff541d43d57cc3ace427e1d13fe6026eeeaea"
+        },
+        "src::db::dbDelete": {
+          "file": "src/db.c",
+          "signature_hash": "35c8018e4d8021e4f0f53189f6183a2ef288789414bb169ff07405a16ba5a969"
+        },
+        "src::db::setKey": {
+          "file": "src/db.c",
+          "signature_hash": "f31604da9e19bbe16e2780cbfb2daf472455944ce4ef06320c2b1f30e15586a2"
+        },
+        "src::db::signalModifiedKey": {
+          "file": "src/db.c",
+          "signature_hash": "008d9f22863bf7bc6fcbf3a848e634dfd25dd47d0306542fef300ca845702b03"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/keyspace.tcl": {
+          "content_hash": "eb9e0809558fcc7a619aa46f000906d0769c6552ebcb8b4d5b082b5cf69a87c7"
+        }
+      }
+    },
+    "operation.keyspace::perform_evictions": {
+      "signatures": {
+        "src::evict::isSafeToPerformEvictions": {
+          "file": "src/evict.c",
+          "signature_hash": "3435607489b06c55ae9884b741d3fdbf5f2a56d304584184acced83d153805eb"
+        },
+        "src::evict::performEvictions": {
+          "file": "src/evict.c",
+          "signature_hash": "71b6c12698576127dbcf91ccbd47853f5fb4e57baddb4bc84ceb7f5363da3e70"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/maxmemory.tcl": {
+          "content_hash": "2fb100b6251a109e512b3146eb8c7a6c0811d8942e459963279e4164d18e29ac"
+        }
+      }
+    },
+    "operation.libs::dict_rehash": {
+      "signatures": {
+        "src::dict::dictExpand": {
+          "file": "src/dict.c",
+          "signature_hash": "7431d774c54f7b0dc1ef701fa01458e1e0fd405f59aa2a8005055c1d6e9fec94"
+        },
+        "src::dict::dictRehash": {
+          "file": "src/dict.c",
+          "signature_hash": "89f042c7e311e84e098533c95f7dbdfd163deee7ff0dd92dc577df5626a34420"
+        },
+        "src::dict::dictScan": {
+          "file": "src/dict.c",
+          "signature_hash": "20b1cc10dd29a9e6bb804a0c2ec05604326fb8c497fb9a38965b2acfabf57687"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/other.tcl": {
+          "content_hash": "a82343e4fd282de9be3b5d9c774cf6258b633a8f9b57c18bebcd6b4d7c4e6365"
+        }
+      },
+      "verifier_symbols": {
+        "src::dict::dictTest": {
+          "file": "src/dict.c",
+          "signature_hash": "1c6df6847ee092627300dbf07f56edf6d78a756ae12865a1aacd944ebeb9b3d1",
+          "body_hash": "71fa8d4813fc200656b01e86ca5baefb75292303308908c4293e48f8a155be10"
+        }
+      }
+    },
+    "operation.libs::tracked_alloc": {
+      "signatures": {
+        "src::zmalloc::zmalloc": {
+          "file": "src/zmalloc.c",
+          "signature_hash": "5fbc9df468f468f17fcca0b730064e0f8ac54ff3e66ad7b2916fafd982d323c4"
+        }
+      },
+      "verifier_symbols": {
+        "src::intset::intsetTest": {
+          "file": "src/intset.c",
+          "signature_hash": "98caaabb411ddb8af39b56f1926bca99d919683e2292bac78ec144d8dcb10ed6",
+          "body_hash": "d72851f1a61a4d2b745f936fe9468625db2e0c3e2d50c15fa59c5b53f7fb631a"
+        },
+        "src::quicklist::quicklistTest": {
+          "file": "src/quicklist.c",
+          "signature_hash": "97806e037bf755f8932a41ae2dcd8f37da25fbbe9f9898a2d3b622b16cdf852b",
+          "body_hash": "ef1e038a9f5ecea36992df95b7d8c116fc9002e9b696b70c38450d7c6aa27f40"
+        },
+        "src::sds::sdsTest": {
+          "file": "src/sds.c",
+          "signature_hash": "e5e6b8111546652153b2bf16acf620cc6a13faee545203c06522ca16fb5c94ff",
+          "body_hash": "ae4accd237423469f339c3e7516be6daab7bb5684451e5552ce4f8d93794a1c0"
+        }
+      }
+    },
+    "operation.libs::validate_encoding": {
+      "signatures": {
+        "src::listpack::lpValidateIntegrity": {
+          "file": "src/listpack.c",
+          "signature_hash": "6cbca73f184127c3c7a9b24ec532c484ecff6ddd13f3133d92c14157a09d561f"
+        },
+        "src::ziplist::ziplistValidateIntegrity": {
+          "file": "src/ziplist.c",
+          "signature_hash": "f358d5a8cd21dc57fd0073280707b35d6bc823d4feb63bb90f6db0d91096da09"
+        }
+      },
+      "verifier_symbols": {
+        "src::listpack::listpackTest": {
+          "file": "src/listpack.c",
+          "signature_hash": "9be273aeec91d98336e37e50aced21628334c752f43acbc12e5a097a15304c80",
+          "body_hash": "a78a8167ed8b2796dffd5f367801a600622632871b512698e8d5ba8f98e3df8d"
+        },
+        "src::ziplist::ziplistTest": {
+          "file": "src/ziplist.c",
+          "signature_hash": "4e2cb01af44c019c5a002eaf250236c4fb676ff68896ed67c61358bb8069a58b",
+          "body_hash": "111375da092eec863ef4540862bbc77fcde847cd55c2b84d44f6d69ee321e5ea"
+        }
+      }
+    },
+    "operation.module_api::block_client": {
+      "signatures": {
+        "src::module::RM_BlockClient": {
+          "file": "src/module.c",
+          "signature_hash": "aae0e947de3c0c35abcdeeb7009b13dd5f825b90ba3211a68e5c374ef57f2fae"
+        },
+        "src::module::RM_UnblockClient": {
+          "file": "src/module.c",
+          "signature_hash": "949460f86f36668636843d0052d52b2f4461fac51d60f245e8e1fd27def0d52a"
+        },
+        "src::module::moduleHandleBlockedClients": {
+          "file": "src/module.c",
+          "signature_hash": "2ac9a9617e81d42af77fa01f1142c49f6e50516a55932879fb6adcb11b8e34c0"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/blockonbackground.tcl": {
+          "content_hash": "d18617d49a1fea8fc7a131577d92fdf20009e0c00ec08d03f5ae4df899e629c0"
+        },
+        "tests/unit/moduleapi/blockonkeys.tcl": {
+          "content_hash": "a308b73ca4f32a958faef4b4a2440008f7c8eede9fb0673d36a468fc4b2e65d1"
+        }
+      }
+    },
+    "operation.module_api::command_filters": {
+      "signatures": {
+        "src::module::moduleCallCommandFilters": {
+          "file": "src/module.c",
+          "signature_hash": "61ff147d6eee58660a8bb6ed6d881b6837221ac27a1d4407116f4fab4b33026c"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/commandfilter.tcl": {
+          "content_hash": "98b6f43f4bb4002e0441b4834a229c5b2b339cd3457b71a9160da0b5fb572c4d"
+        }
+      }
+    },
+    "operation.module_api::create_data_type": {
+      "signatures": {
+        "src::module::RM_CreateDataType": {
+          "file": "src/module.c",
+          "signature_hash": "b9868e1739e9e89b52c0a38a879c2eeefd294a2a9ccaa9d308da6265aa20ff8d"
+        },
+        "src::module::moduleTypeLookupModuleByID": {
+          "file": "src/module.c",
+          "signature_hash": "1dba66b4d6035073908977dab77f052b167e94aefe0074c97b67a45746d76f64"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/datatype.tcl": {
+          "content_hash": "e1887b4b6baff3b3e21eb483d9aa206655db923c71b3a3247a742a0c01447f04"
+        },
+        "tests/unit/moduleapi/testrdb.tcl": {
+          "content_hash": "681ef767a07d920720d9977f9b6ee6edc17aedcca69af30b4ba19d94ecbf2d63"
+        }
+      }
+    },
+    "operation.module_api::fork": {
+      "signatures": {
+        "src::module::RM_Fork": {
+          "file": "src/module.c",
+          "signature_hash": "ece891df071d6cda717e5a4f968bd4124456eb0e28ed33f2358d21abb3c579cf"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/fork.tcl": {
+          "content_hash": "f1c5d8538e864053d5ab217c95525e253239da2c1fc898a781e757cf6f137243"
+        }
+      }
+    },
+    "operation.module_api::gil": {
+      "signatures": {
+        "src::module::RM_ThreadSafeContextLock": {
+          "file": "src/module.c",
+          "signature_hash": "83aa999be8e88d9450d66e5ceb26b26822b4769f262da0b8f8507866b5cc0ec7"
+        },
+        "src::module::RM_ThreadSafeContextUnlock": {
+          "file": "src/module.c",
+          "signature_hash": "d91d6b14a9d1cefb987952426c09cd22c2601db5294593de6b1b439764a34cb1"
+        },
+        "src::module::moduleAcquireGIL": {
+          "file": "src/module.c",
+          "signature_hash": "37bcb930bcaa388e0417dbdac0e898f6e52f81a2f3973c6cf4b755cb0c6d8e91"
+        },
+        "src::module::moduleReleaseGIL": {
+          "file": "src/module.c",
+          "signature_hash": "fb751bb429b8278eb4982b0c253d295f407a87765771d5daa97b54c149a6c17b"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/blockedclient.tcl": {
+          "content_hash": "b38d8a5871799b14dce2cb8e407f675c8f4cdd33861beb29c8982d178e8e52fe"
+        }
+      }
+    },
+    "operation.module_api::load_module": {
+      "signatures": {
+        "src::module::RM_GetApi": {
+          "file": "src/module.c",
+          "signature_hash": "f0d4d59600f2e7781a34ff20a2c63a2fe72e9b65e963ca16f654fac88fc8235e"
+        },
+        "src::module::moduleLoad": {
+          "file": "src/module.c",
+          "signature_hash": "dca34b867b4836f47b05326c70a8591eec4ccf2213a3740aff16009f875179e9"
+        },
+        "src::module::moduleRegisterCoreAPI": {
+          "file": "src/module.c",
+          "signature_hash": "007bb0a95223b1c6fc4653da2f1a06f4e35a5ae654154531cd32c2cff858d0bb"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/basics.tcl": {
+          "content_hash": "3e819ece1fd07f298fd586dfd70e0ce14f0f547cb1b17fade36cdf046ce31527"
+        },
+        "tests/unit/moduleapi/infra.tcl": {
+          "content_hash": "61349ad9e49ca432ffbd926200786859856d5dd22d8ce7650625c6812a2ca0dc"
+        }
+      }
+    },
+    "operation.module_api::rm_call": {
+      "signatures": {
+        "src::module::RM_Call": {
+          "file": "src/module.c",
+          "signature_hash": "80d236e0270f169aab3716ae4a14243a1b4d0a24c019824f44a465a928acf75e"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/aclcheck.tcl": {
+          "content_hash": "ae6938031d68b3c670c4c1e41f73754f1d792d4fe05bc1f6a05e94aad8ded3e3"
+        },
+        "tests/unit/moduleapi/misc.tcl": {
+          "content_hash": "95b82397e4affa928c73134f6b7c0c61e4b631281eb9bcda79ecfd2b3753eaaa"
+        },
+        "tests/unit/moduleapi/propagate.tcl": {
+          "content_hash": "96e721d53e9cf9b4e3ab8205dad2dae1b4357db4208633dd99a7563d4b3f74c3"
+        }
+      }
+    },
+    "operation.module_api::unload_module": {
+      "signatures": {
+        "src::module::moduleUnload": {
+          "file": "src/module.c",
+          "signature_hash": "818402aae5a6b200ec64583f255f5144a1ddc01705bf7316b89862ca7047586f"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/infra.tcl": {
+          "content_hash": "61349ad9e49ca432ffbd926200786859856d5dd22d8ce7650625c6812a2ca0dc"
+        }
+      }
+    },
+    "operation.modules::example_onload": {
+      "signatures": {
+        "src::modules::helloworld::RedisModule_OnLoad": {
+          "file": "src/modules/helloworld.c",
+          "signature_hash": "7b5d68519f21b7a01cc338548bd513247f7fb414ff379b17c8b8bf9a94a0c525"
+        }
+      }
+    },
+    "operation.networking::block_client": {
+      "signatures": {
+        "src::blocked::blockClient": {
+          "file": "src/blocked.c",
+          "signature_hash": "1efbe48df49488ef6cded7eb108c8bc66fee5c255f657d6567845cc3df35360a"
+        },
+        "src::blocked::handleClientsBlockedOnKeys": {
+          "file": "src/blocked.c",
+          "signature_hash": "497d4dce0861a025092b1e1bfb57c7555eea20eabbaccbfa3f4f351013ef70a3"
+        },
+        "src::timeout::handleBlockedClientsTimeout": {
+          "file": "src/timeout.c",
+          "signature_hash": "fb75340ad4a12f10e62ed62793e79a716f63513090bead92b088fe8ada52d67a"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/type/list.tcl": {
+          "content_hash": "e03227881316f2993004f0aecdbba5131ac302b0f11d301f8d28fa61486708f7"
+        }
+      }
+    },
+    "operation.networking::enforce_output_limits": {
+      "signatures": {
+        "src::networking::checkClientOutputBufferLimits": {
+          "file": "src/networking.c",
+          "signature_hash": "228e23f294c5fb736d6743332d9fb3d8785262cfc936bd0c703fe46185c070ff"
+        },
+        "src::networking::closeClientOnOutputBufferLimitReached": {
+          "file": "src/networking.c",
+          "signature_hash": "1568854e9d4addab7b2b2d59f961cb9b670e68f58c1ddf849482daab2e5ca322"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/obuf-limits.tcl": {
+          "content_hash": "56fb4410f4a5866d6ae9e96284d63334b08116e5d066f315d176544e77ebb9a8"
+        }
+      }
+    },
+    "operation.networking::evict_clients": {
+      "signatures": {
+        "src::networking::evictClients": {
+          "file": "src/networking.c",
+          "signature_hash": "f1a99678d93383d181bda107d1d3447319deed4649f645a7941306b8ac9ec9f6"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/client-eviction.tcl": {
+          "content_hash": "88c207b4ea095c8c8d6344ed5be1e53085c8f2bac799d04efd94840c2604439b"
+        }
+      }
+    },
+    "operation.networking::free_client": {
+      "signatures": {
+        "src::networking::freeClient": {
+          "file": "src/networking.c",
+          "signature_hash": "3b289dcc3c4e73159c18dbeeabd0ef16710345990f87e14c9dc939c1585813cb"
+        },
+        "src::networking::freeClientAsync": {
+          "file": "src/networking.c",
+          "signature_hash": "a6809dcf432deb25a82c0c9ef349e0514ddee6125772117a92856f8b3a3c6973"
+        },
+        "src::networking::freeClientsInAsyncFreeQueue": {
+          "file": "src/networking.c",
+          "signature_hash": "81b85ac495a4424d8d3af6560266ee2c1eebbfb91fddaa021bb3ad57436c6528"
+        }
+      }
+    },
+    "operation.networking::io_thread_read": {
+      "signatures": {
+        "src::networking::handleClientsWithPendingReadsUsingThreads": {
+          "file": "src/networking.c",
+          "signature_hash": "020676d8949dbb67b272b1eeeb06bff9666573ba56f9ebae9eb928d0c45c7e0f"
+        },
+        "src::networking::postponeClientRead": {
+          "file": "src/networking.c",
+          "signature_hash": "1b7dfbe91123830ca2f5e6608363fa36dcd6e646598adb80a3db23f41a931217"
+        },
+        "src::networking::processPendingCommandsAndResetClient": {
+          "file": "src/networking.c",
+          "signature_hash": "56d2b0f8f4ea5bf606189698f3945cc1c194ab7f2881ed02afbf51122ade9889"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/networking.tcl": {
+          "content_hash": "853c61ce77fe6fb667cdca431d2b2a1227cd12503da72d28d26df275c9c3b706"
+        },
+        "tests/unit/protocol.tcl": {
+          "content_hash": "2d963326d96973e34e68ecf6505f49198f134bd7892b412106d2345abf0acbd2"
+        }
+      }
+    },
+    "operation.networking::pause_clients": {
+      "signatures": {
+        "src::networking::areClientsPaused": {
+          "file": "src/networking.c",
+          "signature_hash": "2d1f4a1bcd85bf257fd4d048f2625503dad27827ce1606dd8659a0b6e8b5ecb1"
+        },
+        "src::networking::checkClientPauseTimeoutAndReturnIfPaused": {
+          "file": "src/networking.c",
+          "signature_hash": "8fd3d9b6bf38b175ce0efd9bc2f9eb0bbd90b6c5b63b5387b46669e4827afe61"
+        },
+        "src::networking::pauseClients": {
+          "file": "src/networking.c",
+          "signature_hash": "1f7ac743500e22a87ac9942198ac0cf7783476b9fa544cead44683a88a9078a7"
+        },
+        "src::networking::unpauseClients": {
+          "file": "src/networking.c",
+          "signature_hash": "912f1be93d355565374680042c24d89c2f35beacd6df4fdad3aa1df440c5c0e0"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/pause.tcl": {
+          "content_hash": "75b94feb7ea341a3d2528c1242fd8702e3a404ac91633e9a5e2236ed6c978a33"
+        }
+      }
+    },
+    "operation.networking::read_query": {
+      "signatures": {
+        "src::networking::processInlineBuffer": {
+          "file": "src/networking.c",
+          "signature_hash": "7a7c443a1e3e890779f43304ee0d5fb5f398b93d6f04ddffc840a0607b0939c7"
+        },
+        "src::networking::processInputBuffer": {
+          "file": "src/networking.c",
+          "signature_hash": "ebad59b85e4780003cdf0171f19007cc9eaf6eddd662e19154f03f07cc4fc969"
+        },
+        "src::networking::processMultibulkBuffer": {
+          "file": "src/networking.c",
+          "signature_hash": "4b2811d7da9d289f2fc6b01a81f0d313b754093fce33b383f816388b84337b4d"
+        },
+        "src::networking::readQueryFromClient": {
+          "file": "src/networking.c",
+          "signature_hash": "ce76ce47046ccaead2f06a659bf7dbf7766b1b01e1a400da6866568cdc30d8d3"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/protocol.tcl": {
+          "content_hash": "2d963326d96973e34e68ecf6505f49198f134bd7892b412106d2345abf0acbd2"
+        },
+        "tests/unit/querybuf.tcl": {
+          "content_hash": "6cc2a6619f55b9c4b14136ff5f45bf042585a7ad116aadac8210faf4e731c0ce"
+        }
+      }
+    },
+    "operation.networking::write_replies": {
+      "signatures": {
+        "src::networking::IOThreadMain": {
+          "file": "src/networking.c",
+          "signature_hash": "4b3b69c4b07fec7beba57cdf781afab9b274edacb8c0b9589897636a2c3d940c"
+        },
+        "src::networking::handleClientsWithPendingWrites": {
+          "file": "src/networking.c",
+          "signature_hash": "0458b4b4a4fd4101ece14bf811840bf38b606c33e2f26ea4ccf402e5aed3333a"
+        },
+        "src::networking::handleClientsWithPendingWritesUsingThreads": {
+          "file": "src/networking.c",
+          "signature_hash": "695e924661024f6acba0340d58a504527597050a204261220f048b3fcfb2f74b"
+        },
+        "src::networking::writeToClient": {
+          "file": "src/networking.c",
+          "signature_hash": "85a37b9ad3ed712f573693e150f68309f976380ab2d6d500e2bbe56a3743eb42"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/networking.tcl": {
+          "content_hash": "853c61ce77fe6fb667cdca431d2b2a1227cd12503da72d28d26df275c9c3b706"
+        }
+      }
+    },
+    "operation.persistence::aof_background_fsync": {
+      "signatures": {
+        "src::aof::aofFsyncInProgress": {
+          "file": "src/aof.c",
+          "signature_hash": "cdf2f304a2ff3b79bfe707258cd29bc8c2d120c9e694ddfc00415e7be568f32c"
+        },
+        "src::aof::aof_background_fsync": {
+          "file": "src/aof.c",
+          "signature_hash": "a0e32cfaa2948cdb97912bc483ce0d0615e70c07f9adfb4f9dd4d7f250212a56"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof.tcl": {
+          "content_hash": "41595bbd1a60af421d31cf6dafc4175c1931c48b502ef2f9801482f832ab9728"
+        }
+      }
+    },
+    "operation.persistence::aof_feed": {
+      "signatures": {
+        "src::aof::catAppendOnlyGenericCommand": {
+          "file": "src/aof.c",
+          "signature_hash": "4a607c928eea269cc65fd2a3d805d7470af024cf1dcdcef12306f28b93f378b0"
+        },
+        "src::aof::feedAppendOnlyFile": {
+          "file": "src/aof.c",
+          "signature_hash": "83d95af8a4c572292b30053e1d5a991b464b38e37296d3990adaaf09f117d320"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof.tcl": {
+          "content_hash": "41595bbd1a60af421d31cf6dafc4175c1931c48b502ef2f9801482f832ab9728"
+        }
+      }
+    },
+    "operation.persistence::aof_flush": {
+      "signatures": {
+        "src::aof::aofWrite": {
+          "file": "src/aof.c",
+          "signature_hash": "ea2c99a723a6e02e2d0f32aac95e36785a23c3894aa9de2cbeb61559c0d7d7a7"
+        },
+        "src::aof::flushAppendOnlyFile": {
+          "file": "src/aof.c",
+          "signature_hash": "424255663f3e27a11cf4e97b28cd14c7681460e82e9733535420b5199170afb4"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof.tcl": {
+          "content_hash": "41595bbd1a60af421d31cf6dafc4175c1931c48b502ef2f9801482f832ab9728"
+        }
+      }
+    },
+    "operation.persistence::aof_load": {
+      "signatures": {
+        "src::aof::aofLoadManifestFromDisk": {
+          "file": "src/aof.c",
+          "signature_hash": "70e11612bb09420de4be17ead4972f9a84f65c0c4e8e08e716d1dec4cbbd20c5"
+        },
+        "src::aof::aofOpenIfNeededOnServerStart": {
+          "file": "src/aof.c",
+          "signature_hash": "8c6e900421c464e8e0f0ba7209f0b52ab7f2f63e9e2cf86c7f96e2d0ca0091dd"
+        },
+        "src::aof::aofUpgradePrepare": {
+          "file": "src/aof.c",
+          "signature_hash": "0989a6c1c71193b81d0bd08a88b30dd1878f72eb952f3a56347192a57fd2f270"
+        },
+        "src::aof::loadAppendOnlyFiles": {
+          "file": "src/aof.c",
+          "signature_hash": "f79160f632a4d1b65c63dc81bd37e79a5cd1d7173d3da1f64b209e39000f9163"
+        },
+        "src::aof::loadSingleAppendOnlyFile": {
+          "file": "src/aof.c",
+          "signature_hash": "2e478150a256659a03feb47c6cab43e38079c818b23d294f5358acb2e9da6a92"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof-multi-part.tcl": {
+          "content_hash": "441e6de426663ac22519532d2a55c2121259ff6cf7f9abcb58ecf542b48e34c5"
+        },
+        "tests/integration/aof.tcl": {
+          "content_hash": "41595bbd1a60af421d31cf6dafc4175c1931c48b502ef2f9801482f832ab9728"
+        }
+      }
+    },
+    "operation.persistence::aof_manifest_persist": {
+      "signatures": {
+        "src::aof::persistAofManifest": {
+          "file": "src/aof.c",
+          "signature_hash": "a4d364c36dfbc6cd2cf3a3972a9d07aebf7773b8cd032b1de3101b60f218d0f6"
+        },
+        "src::aof::writeAofManifestFile": {
+          "file": "src/aof.c",
+          "signature_hash": "38457ff1823e937df76e16e07c43a0ee03d9bae08e0a70849f3a74c85d286125"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof-multi-part.tcl": {
+          "content_hash": "441e6de426663ac22519532d2a55c2121259ff6cf7f9abcb58ecf542b48e34c5"
+        }
+      }
+    },
+    "operation.persistence::aof_rewrite": {
+      "signatures": {
+        "src::aof::aofRewriteLimited": {
+          "file": "src/aof.c",
+          "signature_hash": "cfd73d9ef4520018954d4e4069e86c11cc2898ac850b84d9e942efb68d719a41"
+        },
+        "src::aof::openNewIncrAofForAppend": {
+          "file": "src/aof.c",
+          "signature_hash": "b6f87f1e37f496be4573b51968e995d5cf85e808e07ca9726565b2406b81af35"
+        },
+        "src::aof::rewriteAppendOnlyFileBackground": {
+          "file": "src/aof.c",
+          "signature_hash": "9d506060a2fbd64534b6e58df4e64fe790d2668a31ebaf2c07e51683012aee79"
+        },
+        "src::aof::rewriteAppendOnlyFileRio": {
+          "file": "src/aof.c",
+          "signature_hash": "59f1aec05f94a0c5388b5f2b93fe39fbabe30d3104ae208015be1c130596d049"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof-multi-part.tcl": {
+          "content_hash": "441e6de426663ac22519532d2a55c2121259ff6cf7f9abcb58ecf542b48e34c5"
+        },
+        "tests/unit/aofrw.tcl": {
+          "content_hash": "cc30415973d1757f765df34f01db283023f3b6d50fd7b5ad413041a8d51a4644"
+        }
+      }
+    },
+    "operation.persistence::aof_rewrite_done": {
+      "signatures": {
+        "src::aof::aofDelHistoryFiles": {
+          "file": "src/aof.c",
+          "signature_hash": "d191240cd3ffed80c8bb5d7044c69fc3bed34e5144e50946a79fcea0b7dc7b07"
+        },
+        "src::aof::backgroundRewriteDoneHandler": {
+          "file": "src/aof.c",
+          "signature_hash": "3a6014289a4e6ff13e8d1bf1cce5481c77da05cfbb4e7fd4b83a25210349938d"
+        },
+        "src::aof::markRewrittenIncrAofAsHistory": {
+          "file": "src/aof.c",
+          "signature_hash": "62b6dc45bc483ba2207d30f13ad19bda7cffab4ed7d14133322d64cd7e97d424"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof-multi-part.tcl": {
+          "content_hash": "441e6de426663ac22519532d2a55c2121259ff6cf7f9abcb58ecf542b48e34c5"
+        }
+      }
+    },
+    "operation.persistence::aof_toggle": {
+      "signatures": {
+        "src::aof::startAppendOnly": {
+          "file": "src/aof.c",
+          "signature_hash": "dbd208281c6198a78aceea5585ee36b3bfc090ca92b7f5f2bf6960e72d1aa7db"
+        },
+        "src::aof::stopAppendOnly": {
+          "file": "src/aof.c",
+          "signature_hash": "7d8f5375f8ecedebaab5f9b62d1b58def3bb8543296f182612647454491f82ce"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/aofrw.tcl": {
+          "content_hash": "cc30415973d1757f765df34f01db283023f3b6d50fd7b5ad413041a8d51a4644"
+        }
+      }
+    },
+    "operation.persistence::offline_check": {
+      "signatures": {
+        "src::redis-check-aof::redis_check_aof_main": {
+          "file": "src/redis-check-aof.c",
+          "signature_hash": "d06b01d9b6c6318dbc42d519b21c110f4bf69af1db163bc6b9614c90f538076b"
+        },
+        "src::redis-check-rdb::redis_check_rdb_main": {
+          "file": "src/redis-check-rdb.c",
+          "signature_hash": "61b75580cdcdb86768dab2a95c73fcafcc13b12e2b07214e0c0ffa862645519f"
+        }
+      }
+    },
+    "operation.persistence::rdb_bgsave": {
+      "signatures": {
+        "src::rdb::backgroundSaveDoneHandler": {
+          "file": "src/rdb.c",
+          "signature_hash": "085cb3f8b4bf544ddeb18a4724b90e203adb24ca31e6c41552a03fb9372d297d"
+        },
+        "src::rdb::rdbSaveBackground": {
+          "file": "src/rdb.c",
+          "signature_hash": "5e02bd3d17e7c567e2b311650aaa7f363c4e07fe443339b0f88bac49800def6e"
+        },
+        "src::rdb::rdbSaveToSlavesSockets": {
+          "file": "src/rdb.c",
+          "signature_hash": "890c7d67c847ef311a7d5cc6f3887e41a47a9eeee8b7ec37c226c9d450526d23"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/rdb.tcl": {
+          "content_hash": "b6c158bdc988f0999105f6152c887d3263d2dd873983acbc27fbeb3466bc20bb"
+        },
+        "tests/unit/other.tcl": {
+          "content_hash": "a82343e4fd282de9be3b5d9c774cf6258b633a8f9b57c18bebcd6b4d7c4e6365"
+        }
+      }
+    },
+    "operation.persistence::rdb_load": {
+      "signatures": {
+        "src::rdb::rdbLoad": {
+          "file": "src/rdb.c",
+          "signature_hash": "527dc733308798b42a75c515abadeb7b5659d2e2f6ca0c70d3d4f8a33739052f"
+        },
+        "src::rdb::rdbLoadObject": {
+          "file": "src/rdb.c",
+          "signature_hash": "3207007c71a2cd8c1e6307c7e4266f9cde5b5496e438548ec6ac43cac5e9a985"
+        },
+        "src::rdb::rdbLoadRioWithLoadingCtx": {
+          "file": "src/rdb.c",
+          "signature_hash": "1692b22654998d17b408c5b7bc4b647a29d36d0388476032269faf971d89e81e"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/convert-zipmap-hash-on-load.tcl": {
+          "content_hash": "a9bdcfd9d730c4fd94058c737b9c298e526ec76cda9090ee3b4e281c362ad02b"
+        },
+        "tests/integration/corrupt-dump.tcl": {
+          "content_hash": "b5709216c306371a4b2672ba615598582e17f75a3c1a2a337b47f0ec0df3b74b"
+        },
+        "tests/integration/rdb.tcl": {
+          "content_hash": "b6c158bdc988f0999105f6152c887d3263d2dd873983acbc27fbeb3466bc20bb"
+        }
+      }
+    },
+    "operation.persistence::rdb_save": {
+      "signatures": {
+        "src::rdb::rdbSave": {
+          "file": "src/rdb.c",
+          "signature_hash": "383ee1d8b7ea9375a4d677996014714cc22b09202bac6bd6185e99e403aabb63"
+        },
+        "src::rdb::rdbSaveRio": {
+          "file": "src/rdb.c",
+          "signature_hash": "45a39048324de09e23c5544a92f8b45a7caaf75c585e8a2ee65a94ee98d0fe4e"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/rdb.tcl": {
+          "content_hash": "b6c158bdc988f0999105f6152c887d3263d2dd873983acbc27fbeb3466bc20bb"
+        }
+      }
+    },
+    "operation.pubsub::invalidate_tracking": {
+      "signatures": {
+        "src::tracking::trackingBroadcastInvalidationMessages": {
+          "file": "src/tracking.c",
+          "signature_hash": "dc0ab72105d12fd975f051f13232feab4f139b33a1e1c7191c8f9936473111b9"
+        },
+        "src::tracking::trackingInvalidateKey": {
+          "file": "src/tracking.c",
+          "signature_hash": "76d81a9c55a132cd1537477563bd5c5501c5c9b4258d64fca0121c3e3faca5c7"
+        },
+        "src::tracking::trackingLimitUsedSlots": {
+          "file": "src/tracking.c",
+          "signature_hash": "5c124fa44bbb1941e2226b61d9d515efd7d4071b32066277f2355a1553d4ac4f"
+        },
+        "src::tracking::trackingRememberKeys": {
+          "file": "src/tracking.c",
+          "signature_hash": "002095d7fc2a494369e5cd23e3c959917ec12ce4d7b97b5296459a6ad33881e2"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/tracking.tcl": {
+          "content_hash": "8508cafc2bbac2723dd4d2f08d74c1c92fae69ac9ffbaec6237bde50d5bd2a4b"
+        }
+      }
+    },
+    "operation.pubsub::notify_keyspace_event": {
+      "signatures": {
+        "src::notify::notifyKeyspaceEvent": {
+          "file": "src/notify.c",
+          "signature_hash": "4772af1c9c3689948e9cd0872e8fa0c1e8453648dafd3f847dae296728994d91"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/keyspace_events.tcl": {
+          "content_hash": "db65314b1b87ee5344ad0197692319e21f63e48377163d0f098774b6e636ec77"
+        },
+        "tests/unit/pubsub.tcl": {
+          "content_hash": "5dcf58466d639d275df78e0808cbcb019492f4833ccfd1578a44e9198ebd12d4"
+        }
+      }
+    },
+    "operation.pubsub::publish": {
+      "signatures": {
+        "src::pubsub::pubsubPublishMessage": {
+          "file": "src/pubsub.c",
+          "signature_hash": "91098eb9343691d2773ae984476fb41e057e50b541cfb7f8bae6ca3cecffbf53"
+        },
+        "src::pubsub::pubsubPublishMessageShard": {
+          "file": "src/pubsub.c",
+          "signature_hash": "19fd36882a108a3dfdaa08ea55054186274f71f4cf979b6ec8f2c37b31484a05"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/pubsub.tcl": {
+          "content_hash": "5dcf58466d639d275df78e0808cbcb019492f4833ccfd1578a44e9198ebd12d4"
+        },
+        "tests/unit/pubsubshard.tcl": {
+          "content_hash": "31e9fcbf63d74b1d1e2bbd1de1805cfc2850c8abd47dc570d517feaf05137ce4"
+        }
+      }
+    },
+    "operation.replication::cache_master": {
+      "signatures": {
+        "src::replication::replicationCacheMaster": {
+          "file": "src/replication.c",
+          "signature_hash": "ee3fc3be0ad9decd0606768699a3ff4414dfa15215a69fad10cbf394c75cf3c6"
+        },
+        "src::replication::replicationResurrectCachedMaster": {
+          "file": "src/replication.c",
+          "signature_hash": "b3e22f59f66a552e38f311ed1c936b5aa9ed85b06aefaabd286eb9bb642a4f07"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/psync2-pingoff.tcl": {
+          "content_hash": "7d22a521415dfd3ef8e8e3743babe48e8a1fc6d63a9973901cbffeedbf2f4cab"
+        }
+      }
+    },
+    "operation.replication::failover": {
+      "signatures": {
+        "src::replication::abortFailover": {
+          "file": "src/replication.c",
+          "signature_hash": "12992211c7788b3df403878fed61bf1667076745ba45d959870e1457d5b3bc4d"
+        },
+        "src::replication::failoverCommand": {
+          "file": "src/replication.c",
+          "signature_hash": "cf105df2a30a9cd67be3623f1f8e2e811dc1bf7a7d61c83d91461b42940101ec"
+        },
+        "src::replication::updateFailoverStatus": {
+          "file": "src/replication.c",
+          "signature_hash": "6cc30f8ca2e852ef2f4e40731507ad05a01a92a15e8ba43f17ca84e04326c1e3"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/failover.tcl": {
+          "content_hash": "7a4aea83cc2585d342ddb3fcf9de3e632547401db279a4feb7b8f403af9e1224"
+        }
+      }
+    },
+    "operation.replication::feed_replicas": {
+      "signatures": {
+        "src::replication::feedReplicationBuffer": {
+          "file": "src/replication.c",
+          "signature_hash": "38fa142526de5641b24e24b6677cda806c25ec458e91324d7ff94e564acb8fa0"
+        },
+        "src::replication::replicationFeedSlaves": {
+          "file": "src/replication.c",
+          "signature_hash": "16a1ce641633ebd90702b1c1cfd8a0381bf96b4a0a2b1b640f9fb893ebf1bfb9"
+        },
+        "src::replication::replicationFeedStreamFromMasterStream": {
+          "file": "src/replication.c",
+          "signature_hash": "13b2f532a0b3cf293fd600bca599191565376728b0aed0a00eb029ce8d0ec80a"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/replication-buffer.tcl": {
+          "content_hash": "57290c84d96c382ea11887e18f74864faf7d06443ec53f787c39337b1d0a8076"
+        },
+        "tests/integration/replication.tcl": {
+          "content_hash": "3f68b1ad8ee890f31020939cb0a96045b7526cb47202abc652eb8d948acee8af"
+        }
+      }
+    },
+    "operation.replication::handoff_full_resync": {
+      "signatures": {
+        "src::replication::replicationSetupSlaveForFullResync": {
+          "file": "src/replication.c",
+          "signature_hash": "b4bd04eb4c4062f049a98af03e2c7e3e27706dc28be916e8858e4d68abd4ac57"
+        },
+        "src::replication::sendBulkToSlave": {
+          "file": "src/replication.c",
+          "signature_hash": "ac90ee65a6e62cfeac35e8ed28e00612415bacbe03046cf846e118586a2967e1"
+        },
+        "src::replication::updateSlavesWaitingBgsave": {
+          "file": "src/replication.c",
+          "signature_hash": "5fde427f9156c9a5175a27843feca12fca38ad5287129fd455b0c3f5ce121b3b"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/replication-4.tcl": {
+          "content_hash": "e5617c77e1711fb060464df3ca11d1e39cda1b0e324ab1681c6136b92b5dd8a9"
+        },
+        "tests/integration/replication.tcl": {
+          "content_hash": "3f68b1ad8ee890f31020939cb0a96045b7526cb47202abc652eb8d948acee8af"
+        }
+      }
+    },
+    "operation.replication::psync_master": {
+      "signatures": {
+        "src::replication::masterTryPartialResynchronization": {
+          "file": "src/replication.c",
+          "signature_hash": "395588b87568e61b5e6facb531b86ebf27b2685162490909fc2195e5111ab975"
+        },
+        "src::replication::startBgsaveForReplication": {
+          "file": "src/replication.c",
+          "signature_hash": "5e820f9c8dcc0ea154ee1dbbf6cbdbf848f94bb926361cf72145ead15022ea1f"
+        },
+        "src::replication::syncCommand": {
+          "file": "src/replication.c",
+          "signature_hash": "1f6dd6121d29c2f7dae8231504f202a5075970f5be05b28875b9467f7527eead"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/psync2-reg.tcl": {
+          "content_hash": "13c353f576ff321158f0b700d251b415045f0794a1545dfe36d2cfa22eb4df05"
+        },
+        "tests/integration/psync2.tcl": {
+          "content_hash": "90de950cc0e097f84ff1583c6cc334653b34c7cd44f466fc36e73fb4a8232e0b"
+        },
+        "tests/integration/replication-psync.tcl": {
+          "content_hash": "89974993a8f19a0b191229f5fc21a9cd9fe4ce366a41c0097a46743cb9e2a4aa"
+        }
+      }
+    },
+    "operation.replication::replica_sync": {
+      "signatures": {
+        "src::replication::readSyncBulkPayload": {
+          "file": "src/replication.c",
+          "signature_hash": "03c9f902c89d63339874edcbc8c8fee582b47b4d6e53dc071997fcb552262daa"
+        },
+        "src::replication::slaveTryPartialResynchronization": {
+          "file": "src/replication.c",
+          "signature_hash": "62ac1fcaf728eb4e250e9950abe4fd285f31b4e7cc80563c5456233a68d33faa"
+        },
+        "src::replication::syncWithMaster": {
+          "file": "src/replication.c",
+          "signature_hash": "aadda3b57548cc33388585db3d824f434cd19af3fefc0a350476ff7568825b25"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/replication-4.tcl": {
+          "content_hash": "e5617c77e1711fb060464df3ca11d1e39cda1b0e324ab1681c6136b92b5dd8a9"
+        },
+        "tests/integration/replication.tcl": {
+          "content_hash": "3f68b1ad8ee890f31020939cb0a96045b7526cb47202abc652eb8d948acee8af"
+        }
+      }
+    },
+    "operation.replication::replication_cron": {
+      "signatures": {
+        "src::replication::replicationCron": {
+          "file": "src/replication.c",
+          "signature_hash": "daa60b13b6463eb8bbb09462190fb285d32cc7e136371c0ba9f205b2864ac181"
+        },
+        "src::replication::replicationStartPendingFork": {
+          "file": "src/replication.c",
+          "signature_hash": "4fe8cc54ec0e4cb9f35572697f8cdce5f4ee0fddb5a391b3e470656e53b88020"
+        }
+      }
+    },
+    "operation.replication::set_master": {
+      "signatures": {
+        "src::replication::replicaofCommand": {
+          "file": "src/replication.c",
+          "signature_hash": "1c38dcb262e81adf29995b6f14f62811dbb273745b5a23deb1bb4a2d408aa65f"
+        },
+        "src::replication::replicationSetMaster": {
+          "file": "src/replication.c",
+          "signature_hash": "a2de45039585b4ce7e0936f17a82a78de1cf10d8d88745d4ce4c64f8ca3e6917"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/replication.tcl": {
+          "content_hash": "3f68b1ad8ee890f31020939cb0a96045b7526cb47202abc652eb8d948acee8af"
+        }
+      }
+    },
+    "operation.replication::unset_master": {
+      "signatures": {
+        "src::replication::replicationUnsetMaster": {
+          "file": "src/replication.c",
+          "signature_hash": "12fb6aa99e0ac85af75b0105ff2546025e1ee175d64f12f81415f11609a9a66b"
+        },
+        "src::replication::shiftReplicationId": {
+          "file": "src/replication.c",
+          "signature_hash": "2956f0337bc854c6e4ec113e9d52fbf85a128e7b7f423174a519f60bb6ebaeee"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/psync2.tcl": {
+          "content_hash": "90de950cc0e097f84ff1583c6cc334653b34c7cd44f466fc36e73fb4a8232e0b"
+        }
+      }
+    },
+    "operation.replication::wait_replicas": {
+      "signatures": {
+        "src::replication::processClientsWaitingReplicas": {
+          "file": "src/replication.c",
+          "signature_hash": "5ec1475f31805b04cbc55c1ca62ef0ff0e7b70fea1db83a58760b35db64539ee"
+        },
+        "src::replication::waitCommand": {
+          "file": "src/replication.c",
+          "signature_hash": "22216e635cec6e0cde72d5d1cea8b237064bf1eede9aed48396de857870f2872"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/wait.tcl": {
+          "content_hash": "181325cb2b47213176389ade1bcbd0a4fec24d8c637357c4b2a76ae270833c24"
+        }
+      }
+    },
+    "operation.scripting::interrupt_check": {
+      "signatures": {
+        "src::networking::processEventsWhileBlocked": {
+          "file": "src/networking.c",
+          "signature_hash": "2e651a5dbca321d18b15ec87b8bf367b03decd39fb49cb57db1b30ce6d27d594"
+        },
+        "src::script::scriptInterrupt": {
+          "file": "src/script.c",
+          "signature_hash": "56332ef5cabb9b51f6042228c04276369f9aece5e939e4ad45fe7b743661c495"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/scripting.tcl": {
+          "content_hash": "2fcd1e84258306a07dd82c06ac4a83ea3b04723338909eff762cbf9c5c6c6abf"
+        }
+      }
+    },
+    "operation.scripting::kill_script": {
+      "signatures": {
+        "src::script::scriptKill": {
+          "file": "src/script.c",
+          "signature_hash": "bb86baafc49df795e4187efbaaa57be916d1b1e8b627f316272b58e9a70664f2"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/functions.tcl": {
+          "content_hash": "f8775072d0719023190489a74939952ce0aea32ea83c97595a58e1d9d02f2410"
+        },
+        "tests/unit/scripting.tcl": {
+          "content_hash": "2fcd1e84258306a07dd82c06ac4a83ea3b04723338909eff762cbf9c5c6c6abf"
+        }
+      }
+    },
+    "operation.scripting::load_library": {
+      "signatures": {
+        "src::functions::functionLoadCommand": {
+          "file": "src/functions.c",
+          "signature_hash": "a96125f4c8cd92ac121d6db4e34e888209a9611996b8ed6b35cc1322d17a6080"
+        },
+        "src::functions::functionRestoreCommand": {
+          "file": "src/functions.c",
+          "signature_hash": "eb8bd01327f3ec0d033b336ab5c29743ba4cd232e2a03755f79b89d120413e3b"
+        },
+        "src::functions::functionsCreateWithLibraryCtx": {
+          "file": "src/functions.c",
+          "signature_hash": "2dd8b263dd077619999ebca567316ed8ec0678c7851fab26a4e560648ec3c5d2"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/functions.tcl": {
+          "content_hash": "f8775072d0719023190489a74939952ce0aea32ea83c97595a58e1d9d02f2410"
+        }
+      }
+    },
+    "operation.scripting::run_script": {
+      "signatures": {
+        "src::eval::evalGenericCommand": {
+          "file": "src/eval.c",
+          "signature_hash": "df3fa3a56459e5f6243d929c114ced16a0c7da45c01fbbd97b32229076115a61"
+        },
+        "src::functions::fcallCommandGeneric": {
+          "file": "src/functions.c",
+          "signature_hash": "04561af88e53f2bfab0f905c6418d45aac4db03bedd88a37ed71fc3ba46cc8dc"
+        },
+        "src::script::scriptPrepareForRun": {
+          "file": "src/script.c",
+          "signature_hash": "7b7c171890aa97da18d3788bbbc6c52cc9ce9baad4a06c695c96771dadaa6a3c"
+        },
+        "src::script_lua::luaCallFunction": {
+          "file": "src/script_lua.c",
+          "signature_hash": "77fe068d9b43b7720541db146146da225b5a890e40095f2db03a222cb7fe1490"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/functions.tcl": {
+          "content_hash": "f8775072d0719023190489a74939952ce0aea32ea83c97595a58e1d9d02f2410"
+        },
+        "tests/unit/scripting.tcl": {
+          "content_hash": "2fcd1e84258306a07dd82c06ac4a83ea3b04723338909eff762cbf9c5c6c6abf"
+        }
+      }
+    },
+    "operation.scripting::script_call": {
+      "signatures": {
+        "src::script::scriptCall": {
+          "file": "src/script.c",
+          "signature_hash": "ea250c5b7e696223abda283b34f6e9176584785f16473947f69ba9691a208d96"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/acl.tcl": {
+          "content_hash": "bb34e6ea756297bb9ecfa5a919ba0f60795a301c1b7c862e97040d7a31e597c3"
+        },
+        "tests/unit/scripting.tcl": {
+          "content_hash": "2fcd1e84258306a07dd82c06ac4a83ea3b04723338909eff762cbf9c5c6c6abf"
+        }
+      }
+    },
+    "operation.sentinel::check_down": {
+      "signatures": {
+        "src::sentinel::sentinelCheckObjectivelyDown": {
+          "file": "src/sentinel.c",
+          "signature_hash": "7c22a2b06ebd133cc20c49a3e7535663299da40657610ce0178475ada43b32f8"
+        },
+        "src::sentinel::sentinelCheckSubjectivelyDown": {
+          "file": "src/sentinel.c",
+          "signature_hash": "f5e13b3d65bca59454bb2f2750d232f5bbe446650e23cf8812c6d9e952a01182"
+        }
+      },
+      "verifier_files": {
+        "tests/sentinel/tests/07-down-conditions.tcl": {
+          "content_hash": "2b0d06c38c0c493f2f05e68c77ad57922b34cf9eebfe6f215eaf48d9d8d616ef"
+        }
+      }
+    },
+    "operation.sentinel::failover_state_machine": {
+      "signatures": {
+        "src::sentinel::sentinelAbortFailover": {
+          "file": "src/sentinel.c",
+          "signature_hash": "75295067aa20a311f3beee6c3bdd4f3f26e7c1e611487d4eaff7b7ca68980323"
+        },
+        "src::sentinel::sentinelFailoverStateMachine": {
+          "file": "src/sentinel.c",
+          "signature_hash": "d7fb130724ea9f8e83f3e4d1162f040f5be7d6174c5b2a66f1f676c8e259b1fa"
+        },
+        "src::sentinel::sentinelSelectSlave": {
+          "file": "src/sentinel.c",
+          "signature_hash": "557b5c061b16857b0b0121b84f7c6af70aa3d04469d96362cf1c528960011fc6"
+        }
+      },
+      "verifier_files": {
+        "tests/sentinel/tests/04-slave-selection.tcl": {
+          "content_hash": "6f9035c2f15c08bbe9ba4f6bc504446b27c4d2bc37dd33f9e0074f45274c9009"
+        },
+        "tests/sentinel/tests/05-manual.tcl": {
+          "content_hash": "00b572677f777f4e31335fdbf598d0859c7ae57dbf98adbf07a1468b678c4809"
+        },
+        "tests/sentinel/tests/10-replica-priority.tcl": {
+          "content_hash": "0c354548b10e65cee5e12bf73eb235e3bbc833d9000a4751b3b181ef17a41190"
+        }
+      }
+    },
+    "operation.sentinel::flush_config": {
+      "signatures": {
+        "src::sentinel::sentinelFlushConfig": {
+          "file": "src/sentinel.c",
+          "signature_hash": "21c2f2e7f14a76d253bceebf14832650dd0206904a9037e0991f367949f47bef"
+        }
+      },
+      "verifier_files": {
+        "tests/sentinel/tests/01-conf-update.tcl": {
+          "content_hash": "69700b7ed602266a0b47a773ed0e0a8ba519aed1de83ee379275a31ccba94c5a"
+        }
+      }
+    },
+    "operation.sentinel::start_failover": {
+      "signatures": {
+        "src::sentinel::sentinelStartFailover": {
+          "file": "src/sentinel.c",
+          "signature_hash": "b3df91bbfd7189b2b1ecf33c599974e16917612ff954aa65fe66de0f66d5fb26"
+        },
+        "src::sentinel::sentinelStartFailoverIfNeeded": {
+          "file": "src/sentinel.c",
+          "signature_hash": "9d141232f3d50cb5306bceec3895171bf8cc3c21cdf1cb72620aab028259c16e"
+        }
+      },
+      "verifier_files": {
+        "tests/sentinel/tests/00-base.tcl": {
+          "content_hash": "806ac8f7798fb8a8317f677d7c63da18d44e595b828aad2ee588dc9c08ce2ae7"
+        }
+      }
+    },
+    "operation.sentinel::timer": {
+      "signatures": {
+        "src::sentinel::sentinelHandleRedisInstance": {
+          "file": "src/sentinel.c",
+          "signature_hash": "8cb335e1dd2eddd83ad70311105b0a22d8b90a83b33513e6f6b9c3e2759d3611"
+        },
+        "src::sentinel::sentinelTimer": {
+          "file": "src/sentinel.c",
+          "signature_hash": "bf027abd898faec7f09abcec19f94726379883597427b414c3afec98a659581e"
+        }
+      },
+      "verifier_files": {
+        "tests/sentinel/tests/00-base.tcl": {
+          "content_hash": "806ac8f7798fb8a8317f677d7c63da18d44e595b828aad2ee588dc9c08ce2ae7"
+        }
+      }
+    },
+    "operation.sentinel::vote_leader": {
+      "signatures": {
+        "src::sentinel::sentinelGetLeader": {
+          "file": "src/sentinel.c",
+          "signature_hash": "c30508fbe87e207d78a2874444791a72e186668956b763d76183c40a8d8914ba"
+        },
+        "src::sentinel::sentinelVoteLeader": {
+          "file": "src/sentinel.c",
+          "signature_hash": "5bf13fa6d75a2cfd84d8fce9a3a0bd1c59aeea4421ad86266ab9827400ab7e0f"
+        }
+      },
+      "verifier_files": {
+        "tests/sentinel/tests/00-base.tcl": {
+          "content_hash": "806ac8f7798fb8a8317f677d7c63da18d44e595b828aad2ee588dc9c08ce2ae7"
+        }
+      }
+    },
+    "operation.server::before_sleep": {
+      "signatures": {
+        "src::server::beforeSleep": {
+          "file": "src/server.c",
+          "signature_hash": "3c90c2dc41d3f1234bfdfe968c35260fd2a486c059c4af72dbbc7ac20c782ad5"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/aof.tcl": {
+          "content_hash": "41595bbd1a60af421d31cf6dafc4175c1931c48b502ef2f9801482f832ab9728"
+        }
+      }
+    },
+    "operation.server::call": {
+      "signatures": {
+        "src::server::afterCommand": {
+          "file": "src/server.c",
+          "signature_hash": "743aac90ca5f275b162ca85830e07b8ef5461206a414d243946892708ca80196"
+        },
+        "src::server::call": {
+          "file": "src/server.c",
+          "signature_hash": "ab20c8270e2d1e0c452c6fc7237e7ba6114f4eef50efd5ec123582c8efb3995f"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/moduleapi/propagate.tcl": {
+          "content_hash": "96e721d53e9cf9b4e3ab8205dad2dae1b4357db4208633dd99a7563d4b3f74c3"
+        },
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "operation.server::check_children_done": {
+      "signatures": {
+        "src::server::checkChildrenDone": {
+          "file": "src/server.c",
+          "signature_hash": "14d707ec384f053cc7e13ce34d5dc0bbbd8905d8727fde2bf02e19ced0539e6b"
+        }
+      }
+    },
+    "operation.server::config_set": {
+      "signatures": {
+        "src::config::configSetCommand": {
+          "file": "src/config.c",
+          "signature_hash": "5a05f18c9cc439fb0d8579f1b0c9d9bee5c663611de604ad3905c5f83b270dc9"
+        },
+        "src::config::loadServerConfig": {
+          "file": "src/config.c",
+          "signature_hash": "23c7c9c144c040f97c7ccfc8d2b6665bc9c7c5cae548733f8cc3b6bfadfdb0ae"
+        },
+        "src::config::rewriteConfig": {
+          "file": "src/config.c",
+          "signature_hash": "e30a5953b43977a9f24d6527791e632770740d0918e31bdab7cb492a412bc015"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/introspection.tcl": {
+          "content_hash": "4c163a6b825dfa62a044771d2e00fc09294c782aa8c136fae8aa39ada36c57e1"
+        }
+      }
+    },
+    "operation.server::discard_transaction": {
+      "signatures": {
+        "src::multi::discardCommand": {
+          "file": "src/multi.c",
+          "signature_hash": "5d02acdab7a8d5b91290d76f1032a303ac82af4c11f48cb7ae275ca2d3b9a82e"
+        },
+        "src::multi::discardTransaction": {
+          "file": "src/multi.c",
+          "signature_hash": "9080fc3b5f37b325076b81a8833329d877e5c350b2475e8d591c084686168d36"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "operation.server::exec_transaction": {
+      "signatures": {
+        "src::multi::execCommand": {
+          "file": "src/multi.c",
+          "signature_hash": "7c2e388daaa3ad646d5534949855c5a6b6e053022163dd4a558bacb4e31fff1c"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "operation.server::fork_child": {
+      "signatures": {
+        "src::server::hasActiveChildProcess": {
+          "file": "src/server.c",
+          "signature_hash": "408e810ff05d1712db5e26d53848be680723ac75d9f7cae526a129369f8a3c7e"
+        },
+        "src::server::redisFork": {
+          "file": "src/server.c",
+          "signature_hash": "bde7afa50c432a3d35ad2ef640f9b056c99e879d8043564dc810f0cba6b1151f"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/aofrw.tcl": {
+          "content_hash": "cc30415973d1757f765df34f01db283023f3b6d50fd7b5ad413041a8d51a4644"
+        },
+        "tests/unit/other.tcl": {
+          "content_hash": "a82343e4fd282de9be3b5d9c774cf6258b633a8f9b57c18bebcd6b4d7c4e6365"
+        }
+      }
+    },
+    "operation.server::main": {
+      "signatures": {
+        "src::server::initServer": {
+          "file": "src/server.c",
+          "signature_hash": "b479fa6583a4f9bce7799633a7cbf103481e2b6443caaf78af75e91f86e51f19"
+        },
+        "src::server::loadDataFromDisk": {
+          "file": "src/server.c",
+          "signature_hash": "57ffeb9ab2464e79e32f20711950875b7e64992088074d15e5b8481a29533d60"
+        },
+        "src::server::main": {
+          "file": "src/server.c",
+          "signature_hash": "4af846744ea8289cc8b01df89ba3619c6924c216001920febf732d0ebcde8853"
+        }
+      }
+    },
+    "operation.server::multi_watch": {
+      "signatures": {
+        "src::multi::isWatchedKeyExpired": {
+          "file": "src/multi.c",
+          "signature_hash": "532b64dba2f4869fedfe166a60b8270cc7f2bb8f34e0d23986b99491a783f0d3"
+        },
+        "src::multi::multiCommand": {
+          "file": "src/multi.c",
+          "signature_hash": "b2776963c48bb10846071f402a604af69f1db6a6391c5bc8f2986ea6763ad926"
+        },
+        "src::multi::touchWatchedKey": {
+          "file": "src/multi.c",
+          "signature_hash": "dcbd682a81aca05a22c81d6f445f22be612fcca0e0ee8eb67e2145756525e991"
+        },
+        "src::multi::unwatchCommand": {
+          "file": "src/multi.c",
+          "signature_hash": "2bfc5bf34af1fc42c63b38fc84ab22a9741c00a1df52d5b3815870e0f663ae75"
+        },
+        "src::multi::watchCommand": {
+          "file": "src/multi.c",
+          "signature_hash": "af4a7ab10f24e252572a701e3fb41344d2e7f40286e71030c021464a70665197"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "operation.server::process_command": {
+      "signatures": {
+        "src::server::processCommand": {
+          "file": "src/server.c",
+          "signature_hash": "a4cae3c85acaf962fbbbaafa4c9865cc8a40af8b0ccc4ca830f3c7f6ee93bbd7"
+        },
+        "src::server::rejectCommand": {
+          "file": "src/server.c",
+          "signature_hash": "5b288a4b1d461912ea91e30618c3fa91b883ad1c58d195e03f8da744a95e8d57"
+        },
+        "src::server::writeCommandsDeniedByDiskError": {
+          "file": "src/server.c",
+          "signature_hash": "6d5687a98b1107d88e8634412c99b37989b2d46a646c97d0e534a633a724c06a"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/acl.tcl": {
+          "content_hash": "bb34e6ea756297bb9ecfa5a919ba0f60795a301c1b7c862e97040d7a31e597c3"
+        },
+        "tests/unit/maxmemory.tcl": {
+          "content_hash": "2fb100b6251a109e512b3146eb8c7a6c0811d8942e459963279e4164d18e29ac"
+        },
+        "tests/unit/pause.tcl": {
+          "content_hash": "75b94feb7ea341a3d2528c1242fd8702e3a404ac91633e9a5e2236ed6c978a33"
+        }
+      }
+    },
+    "operation.server::propagate_pending": {
+      "signatures": {
+        "src::server::alsoPropagate": {
+          "file": "src/server.c",
+          "signature_hash": "8ecec61cc06ede5cfc98a9352a540412caf77d723ae829fe899646d8c5271d22"
+        },
+        "src::server::propagateNow": {
+          "file": "src/server.c",
+          "signature_hash": "66617e29f283f9cc1ca583a3f70a241cf021cb82ea8f34d11abdecdca5412dc0"
+        },
+        "src::server::propagatePendingCommands": {
+          "file": "src/server.c",
+          "signature_hash": "c81780dedac40b31b23cdb30603ba27ce67810914e5996289cffc161ed6dfa98"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "operation.server::queue_transaction_cmd": {
+      "signatures": {
+        "src::multi::execCommandAbort": {
+          "file": "src/multi.c",
+          "signature_hash": "0d64870ba284961acf072132de9ae035694c982697d776525e55e13d6621c85b"
+        },
+        "src::multi::flagTransaction": {
+          "file": "src/multi.c",
+          "signature_hash": "2b3d018e4bc2ffd2c1e5de2bed17df957b22491511bb2434179c0499e3cbde49"
+        },
+        "src::multi::queueMultiCommand": {
+          "file": "src/multi.c",
+          "signature_hash": "744ec420699cd8605b6fe55a80af9ece0d4144e1687d36e83755a007b7c9b30c"
+        }
+      },
+      "verifier_files": {
+        "tests/unit/multi.tcl": {
+          "content_hash": "2b3184096cd9b8b9df7b74e0268f7aa1d4e90e1c9a147954db7c7c4e58bb2f7f"
+        }
+      }
+    },
+    "operation.server::server_cron": {
+      "signatures": {
+        "src::server::serverCron": {
+          "file": "src/server.c",
+          "signature_hash": "4fd441a9b05b28e2044e076e73a34feea7324c4f1bd0f97741aa1fcc29f16e8f"
+        }
+      }
+    },
+    "operation.server::shutdown": {
+      "signatures": {
+        "src::server::finishShutdown": {
+          "file": "src/server.c",
+          "signature_hash": "7e07591ee80b79595e87ba5e5d02d42a6c21bca105dfb803cc465605742ae675"
+        },
+        "src::server::prepareForShutdown": {
+          "file": "src/server.c",
+          "signature_hash": "c9cbf0bdf04fc013553a0ca6ea416337b8ac408cb1518bdfe5186658d80babc1"
+        }
+      },
+      "verifier_files": {
+        "tests/integration/shutdown.tcl": {
+          "content_hash": "bdc219319737dbac0c8fe3d7c92ebbf55ae9c0f609c7ef7048159209424d152e"
+        },
+        "tests/unit/shutdown.tcl": {
+          "content_hash": "1158d1c7414e81dc96395607b43fd8f1c49bd8342b155e4058e0cbaaec0388b6"
+        }
+      }
+    },
+    "flow.aof_rewrite": {
+      "signatures": {
+        "src::aof::openNewIncrAofForAppend": {
+          "file": "src/aof.c",
+          "signature_hash": "b6f87f1e37f496be4573b51968e995d5cf85e808e07ca9726565b2406b81af35"
+        }
+      }
+    },
+    "flow.startup_recovery": {
+      "signatures": {
+        "src::server::loadDataFromDisk": {
+          "file": "src/server.c",
+          "signature_hash": "57ffeb9ab2464e79e32f20711950875b7e64992088074d15e5b8481a29533d60"
+        }
+      }
+    },
+    "config.libs::dict_resize_allowed": {
+      "signatures": {
+        "src::dict::dictDisableResize": {
+          "file": "src/dict.c",
+          "signature_hash": "e88a1618b3eade67facd08943642e90fde0cfcc08c21b5dfa8d8476cd6fab0c0"
+        },
+        "src::dict::dictEnableResize": {
+          "file": "src/dict.c",
+          "signature_hash": "ca8b3da59450647b3f1dcb422cbb2b2cba61603261a2bfea993ea85526844d44"
+        },
+        "src::server::updateDictResizePolicy": {
+          "file": "src/server.c",
+          "signature_hash": "ba113f76ffa1c1a053ee099f060d13412850f75c9c8af41c17a22399a344131c"
+        }
+      }
+    },
+    "config.networking::io_threads": {
+      "signatures": {
+        "src::networking::startThreadedIO": {
+          "file": "src/networking.c",
+          "signature_hash": "41e5aae6827911198049fe4d4555ffaa66cdc365ecd80a521dbd9a96640f3d23"
+        },
+        "src::networking::stopThreadedIOIfNeeded": {
+          "file": "src/networking.c",
+          "signature_hash": "6a696d864c22d1aa8ba859efdb7786ab1b9fc04de1926eb12a023797d922f823"
+        }
+      }
+    }
+  }
+}
