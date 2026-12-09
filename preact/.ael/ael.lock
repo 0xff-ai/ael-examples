@@ -1,0 +1,1053 @@
+{
+  "entities": {
+    "invariant.act_restores_schedulers": {
+      "verifier_symbols": {
+        "test-utils::test::shared::act.test::should_only_flush_updates_when_outer_act_call_returns": {
+          "file": "test-utils/test/shared/act.test.js",
+          "body_hash": "5c670603e565919912b4915c922fe0ea5131b60ff09285ef1f2f849c373058ac"
+        },
+        "test-utils::test::shared::act.test::should_reset_options_after_act_finishes": {
+          "file": "test-utils/test/shared/act.test.js",
+          "body_hash": "2ef30e6ddaee105c9896352b3b708bdd662333f97f8f4144a518919681a1990c"
+        },
+        "test-utils::test::shared::rerender.test::setuprerender_teardown::should_restore_previous_debounce": {
+          "file": "test-utils/test/shared/rerender.test.js",
+          "body_hash": "efa99cb86e235cbc6275ba18b28c40775fd2ed407e979d389aa8a78cac39b7e7"
+        }
+      }
+    },
+    "invariant.commit_after_diff": {
+      "verifier_symbols": {
+        "hooks::test::browser::useLayoutEffect.test::should_execute_multiple_layout_effects_in_same_component_in_the_right_order": {
+          "file": "hooks/test/browser/useLayoutEffect.test.js",
+          "body_hash": "9643b90fc7569b1863b4d71804c8c4322fe85b4478066430a84d0ed4735018bd"
+        },
+        "test::browser::lifecycles::componentDidMount.test::lifecycle_methods::componentdidmount::is_invoked_after_refs_are_set": {
+          "file": "test/browser/lifecycles/componentDidMount.test.js",
+          "body_hash": "6f2ce68412c394c46018cb2bf0cb296c78e17ac4f4c158f88b6d17f56a972565"
+        },
+        "test::browser::lifecycles::componentDidUpdate.test::lifecycle_methods::is_invoked_after_refs_are_set": {
+          "file": "test/browser/lifecycles/componentDidUpdate.test.js",
+          "body_hash": "296a4dc7dfb04974097f7f7720a225ab1a94a5e942161e6f81b830617de72c67"
+        },
+        "test::browser::lifecycles::componentWillUnmount.test::should_only_remove_dom_after_componentwillunmount_was_called": {
+          "file": "test/browser/lifecycles/componentWillUnmount.test.js",
+          "body_hash": "9909c2c170b66b27737a32fc8079296ad99e1abad4b9b4f6a77d4f7f9e099493"
+        },
+        "test::browser::refs.test::should_have_a_consistent_order": {
+          "file": "test/browser/refs.test.js",
+          "body_hash": "e05cee447455773fc1c6234647b2e2f35d56df5c69cf60031a170044c2c8ee55"
+        }
+      }
+    },
+    "invariant.core_addon_independence": {
+      "verifier_symbols": {
+        "test::shared::exports.test::preact::should_be_available_as_named_exports": {
+          "file": "test/shared/exports.test.js",
+          "body_hash": "48bf562da59f31a8b4438782684031ceafcb32e51fa3ca98c246603851abb6db"
+        }
+      }
+    },
+    "invariant.effects_after_paint": {
+      "verifier_symbols": {
+        "hooks::test::browser::combinations.test::can_rerender_asynchronously_from_within_an_effect": {
+          "file": "hooks/test/browser/combinations.test.js",
+          "body_hash": "c66bbbf3c532601c2b5c89bdd5d63991a03f362b4bad581819ac9d0a03404095"
+        },
+        "hooks::test::browser::combinations.test::ensures_useeffect_always_schedule_after_the_next_paint_following_a_redraw_effect_when_using_the_default_debounce_strategy": {
+          "file": "hooks/test/browser/combinations.test.js",
+          "body_hash": "d89f30fbb55f215689d7c709d3135f37bf241ae931d74170e5f4ff13c8248750"
+        },
+        "hooks::test::browser::useEffect.test::cancels_the_effect_when_the_component_get_unmounted_before_it_had_the_chance_to_run_it": {
+          "file": "hooks/test/browser/useEffect.test.js",
+          "body_hash": "3745ea78ad0ee015504f663730fcb5b7cd3e9fd562ee2830198d7d8519803096"
+        }
+      }
+    },
+    "invariant.error_boundary_propagation": {
+      "verifier_symbols": {
+        "hooks::test::browser::errorBoundary.test::calls_the_errorboundary_callback": {
+          "file": "hooks/test/browser/errorBoundary.test.js",
+          "body_hash": "d49c3d613d5446913780a35b53b9f98bdc04a7197630b924e5c5aef9d272895f"
+        },
+        "hooks::test::browser::useLayoutEffect.test::should_throw_an_error_upwards_from_return": {
+          "file": "hooks/test/browser/useLayoutEffect.test.js",
+          "body_hash": "2a9afb286a20470220835dd0e8b86c13cfd007b8ab2c2d360879ca48fa55f3eb"
+        },
+        "test::browser::lifecycles::componentDidCatch.test::should_be_called_when_child_fails_in_constructor": {
+          "file": "test/browser/lifecycles/componentDidCatch.test.js",
+          "body_hash": "85951c149b2a283860caa77e0f589736e69958da029ade7eefdc65d5e4f1e14d"
+        },
+        "test::browser::lifecycles::getDerivedStateFromError.test::should_be_called_when_child_fails_in_constructor": {
+          "file": "test/browser/lifecycles/getDerivedStateFromError.test.js",
+          "body_hash": "92c4c7a97881f127814ac963417396b9a1816e57f69d6029e32dee17a2d1807e"
+        }
+      }
+    },
+    "invariant.hydration_reuses_dom": {
+      "verifier_symbols": {
+        "test::browser::hydrate.test::should_add_missing_nodes_to_existing_dom_when_hydrating": {
+          "file": "test/browser/hydrate.test.js",
+          "body_hash": "f0cb5e92a140859df20f10ace3561d6da0df177d8434c4fb8812778dc7897851"
+        },
+        "test::browser::hydrate.test::should_attach_event_handlers": {
+          "file": "test/browser/hydrate.test.js",
+          "body_hash": "8482272963ec0ed00ee85ef8f2e7075cc3241d14adcb3386381f5d07239ec64a"
+        },
+        "test::browser::hydrate.test::should_deopt_for_trees_introduced_in_hydrate_append": {
+          "file": "test/browser/hydrate.test.js",
+          "body_hash": "ee3bf15517f17e9c1882d9853feb00af96d19264d41e26e4a76155bc233500f7"
+        },
+        "test::browser::hydrate.test::should_not_remove_values": {
+          "file": "test/browser/hydrate.test.js",
+          "body_hash": "c9da575cb8fec57b373446753e859d63db50fa0f8228b1bd19df811c64329f13"
+        },
+        "test::browser::hydrate.test::should_remove_extra_nodes_from_existing_dom_when_hydrating": {
+          "file": "test/browser/hydrate.test.js",
+          "body_hash": "f94a3bf9c1270b3a50165f1dc40db5abdde3a8600a5e541ddb0e1f840255f8c8"
+        },
+        "test::browser::hydrate.test::should_reuse_existing_dom": {
+          "file": "test/browser/hydrate.test.js",
+          "body_hash": "5ee00840fe7517057dc13a39915ba6324563de1dc4e2524d06e3edfb2ab656b5"
+        }
+      }
+    },
+    "invariant.json_injection_guard": {
+      "verifier_symbols": {
+        "test::browser::render.test::should_not_render_when_detecting_json_injection": {
+          "file": "test/browser/render.test.js",
+          "body_hash": "3ed6e0c44ece6932dcc72ba1c03ad485c464c19de393d8c3f4d50fbb3e9fb8af"
+        },
+        "test::shared::createElement.test::should_set_vnode_constructor_property_to_prevent_json_injection": {
+          "file": "test/shared/createElement.test.js",
+          "body_hash": "dec75c6c1f46c0e701fee08b7fda86976d6e6c376860c38b88c1796346919b72"
+        }
+      }
+    },
+    "invariant.keyed_child_identity": {
+      "verifier_symbols": {
+        "test::browser::fragments.test::should_preserve_state_when_it_does_not_change_positions": {
+          "file": "test/browser/fragments.test.js",
+          "body_hash": "6df7cb1a914b9c0e3219685b86353274ee735a0aa779a89b28d76800d4356199"
+        },
+        "test::browser::keys.test::should_append_new_keyed_elements": {
+          "file": "test/browser/keys.test.js",
+          "body_hash": "b29bab89af5d5a7af1f82c06e59864bf31bd0dd020fd16b65fca5c81ba03fdfb"
+        }
+      }
+    },
+    "invariant.options_hooks_chain": {
+      "verifier_symbols": {
+        "compat::test::browser::compat.options.test::should_call_old_options_on_mount": {
+          "file": "compat/test/browser/compat.options.test.js",
+          "body_hash": "9cad38e6a35b00555a38d4240bb4ebc5cb5be99ec020d113e5bba60eaf143391"
+        },
+        "debug::test::browser::debug.options.test::should_call_old_hook_options_for_hook_components": {
+          "file": "debug/test/browser/debug.options.test.js",
+          "body_hash": "82549c42bdcce86bf9768fa9d689d16290bcd88abf211d5436b3fad5e9da5ea9"
+        },
+        "hooks::test::browser::hooks.options.test::should_call_old_options_on_mount": {
+          "file": "hooks/test/browser/hooks.options.test.js",
+          "body_hash": "0dcf27618515fc89361e2bc1d6033276ae9d5e722a054e70ba8f75dd82676eb3"
+        }
+      }
+    },
+    "invariant.render_queue_depth_order": {
+      "verifier_symbols": {
+        "test::browser::components.test::should_render_components_by_depth": {
+          "file": "test/browser/components.test.js",
+          "body_hash": "5097c91eeff085d59fde44e00c6c765c08b7462034829ca9cfd0db199b75e95b"
+        },
+        "test::browser::createContext.test::should_order_updates_correctly": {
+          "file": "test/browser/createContext.test.js",
+          "body_hash": "77f8bae535cb37f56182682ca6ab81b3274d7cf73ed41d5d27c1d5f60655ec7f"
+        },
+        "test::browser::render.test::should_not_call_options_debouncerendering_unnecessarily": {
+          "file": "test/browser/render.test.js",
+          "body_hash": "d53f03ec3590c4e88673a6defb8f49656ed96931cedacadcd5f5962c43298512"
+        }
+      }
+    },
+    "invariant.suspense_settles_all_suspenders": {
+      "verifier_symbols": {
+        "compat::test::browser::suspense-list.test::should_make_components_appear_together_if_revealorder_together_and_second_one_resolves_before_others": {
+          "file": "compat/test/browser/suspense-list.test.js",
+          "body_hash": "e2dd77fe3bd60a793c74e3ace16661cf448e16bc9726e71213faad77bca4a763"
+        },
+        "compat::test::browser::suspense.test::should_keep_state_of_siblings_when_suspending": {
+          "file": "compat/test/browser/suspense.test.js",
+          "body_hash": "87395f59f8032d5170bc7b70c2845aefb32111ed54dd50f2203b94e6cad27965"
+        },
+        "compat::test::browser::suspense.test::should_suspend_when_a_promise_is_thrown": {
+          "file": "compat/test/browser/suspense.test.js",
+          "body_hash": "389794ed025fc34bc7b2792ec2c17def8c4f19b2569d4f24ee0227a1f009cba1"
+        },
+        "compat::test::browser::suspense.test::should_un_suspend_when_suspender_unmounts": {
+          "file": "compat/test/browser/suspense.test.js",
+          "body_hash": "0d422803cd3e64c5d8af65cdcc60a0c90c953b5390f04844996b4877f6d83804"
+        }
+      }
+    },
+    "invariant.unchanged_vnode_bailout": {
+      "verifier_symbols": {
+        "test::browser::render.test::should_not_lead_to_stale_dom_nodes": {
+          "file": "test/browser/render.test.js",
+          "body_hash": "f2899b63b715e26a552081d0de869ddd76537b4b7bdb651fd0ca7c2872d02e26"
+        }
+      }
+    },
+    "invariant.warnings_log_once": {
+      "verifier_symbols": {
+        "debug::test::browser::debug.test::should_only_log_a_given_prop_type_error_once": {
+          "file": "debug/test/browser/debug.test.js",
+          "body_hash": "d91246f5b4e59a250d50b64b194b238d37aa7d5849acf40d4defcd823f22f7fe"
+        }
+      }
+    },
+    "component.compat_src": {
+      "signatures": {
+        "compat::src::util::assign": {
+          "file": "compat/src/util.js",
+          "signature_hash": "ea600618b7f58c2d64cf0281df488cfde8c10ddad0bbf26fe1d7a1d6da6ca49f"
+        }
+      }
+    },
+    "component.core": {
+      "signatures": {
+        "src::component::Component": {
+          "file": "src/component.js",
+          "signature_hash": "dd4d45f693fdca02fbca04b2c789d0c14ec716409d367231a0b8021bd3c63db2"
+        },
+        "src::component::getDomSibling": {
+          "file": "src/component.js",
+          "signature_hash": "2bc6f0b15f479084dabd93343da656cc751750930819d59391909e8bd186b167"
+        },
+        "src::constants::EMPTY_OBJ": {
+          "file": "src/constants.js",
+          "signature_hash": "460a10ceea7568f412068b53215d3f0e1ae235118fb2de2edac3da9dbf2903b3"
+        },
+        "src::create-element::Fragment": {
+          "file": "src/create-element.js",
+          "signature_hash": "00ced11bfc5077dd4a9c367740d26a4e6e308b7ae7d98d426cab4d2a17accfbd"
+        },
+        "src::create-element::createRef": {
+          "file": "src/create-element.js",
+          "signature_hash": "a77c6874caeb0a01728c626c695430da1d00ed6d13a4e674fed12e2039c754d4"
+        },
+        "src::create-element::isValidElement": {
+          "file": "src/create-element.js",
+          "signature_hash": "8b9a6360e9c51d7099ec04a6af7a2b022d994b8e1f6845246107a84bb448706c"
+        },
+        "src::util::assign": {
+          "file": "src/util.js",
+          "signature_hash": "ea600618b7f58c2d64cf0281df488cfde8c10ddad0bbf26fe1d7a1d6da6ca49f"
+        },
+        "src::util::removeNode": {
+          "file": "src/util.js",
+          "signature_hash": "5419dcde84f2128b7f2c5c6369da21a7082f3f323b00458fd0b1d13ac5f7cabe"
+        }
+      }
+    },
+    "component.debug": {
+      "signatures": {
+        "debug::src::component-stack::getCurrentVNode": {
+          "file": "debug/src/component-stack.js",
+          "signature_hash": "fe6ce90b03e8666cc9e4f86b930084575885de50ae9a9c39edc86ef1d2121d2b"
+        },
+        "debug::src::component-stack::getDisplayName": {
+          "file": "debug/src/component-stack.js",
+          "signature_hash": "1e4f19854d30eebc321126a1287fa5c618379856646399123aa9f714804a5ff8"
+        },
+        "debug::src::debug::isWeakMapSupported": {
+          "file": "debug/src/debug.js",
+          "signature_hash": "123e65c5a8ea3c4f0f23baef1c9060f9f34bb61df978558f55be433fe37fa18e"
+        },
+        "debug::src::debug::serializeVNode": {
+          "file": "debug/src/debug.js",
+          "signature_hash": "7b686d183ee1b9112d7d5076a6e4df2b0ad7a4b3e676f75bd439a7d4a74b7247"
+        },
+        "debug::src::util::assign": {
+          "file": "debug/src/util.js",
+          "signature_hash": "ea600618b7f58c2d64cf0281df488cfde8c10ddad0bbf26fe1d7a1d6da6ca49f"
+        }
+      }
+    },
+    "component.diff": {
+      "signatures": {
+        "src::diff::children::toChildArray": {
+          "file": "src/diff/children.js",
+          "signature_hash": "cacfcd1934c4142003c97aea188eb67e2ded207d4fa2a556979d4f73ba6ad5e1"
+        }
+      }
+    },
+    "component.hooks": {
+      "signatures": {
+        "hooks::src::useDebugValue": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "5860aa4d2450baa3735297c420310a407a82f9be7fccabfc9de62cd9ca4d5dc1"
+        }
+      }
+    },
+    "interface.preact_public_api": {
+      "verifier_symbols": {
+        "test::node::index.test::build_artifact::should_have_exported_properties": {
+          "file": "test/node/index.test.js",
+          "body_hash": "b88b4a7af33931fed2e1e8be4eb269d06d8e82cee1265d8ac01952f3c8303a14"
+        },
+        "test::shared::exports.test::preact::should_be_available_as_named_exports": {
+          "file": "test/shared/exports.test.js",
+          "body_hash": "48bf562da59f31a8b4438782684031ceafcb32e51fa3ca98c246603851abb6db"
+        }
+      }
+    },
+    "interface.react_compat_api": {
+      "verifier_symbols": {
+        "compat::test::browser::exports.test::compat_exports::should_have_a_default_export": {
+          "file": "compat/test/browser/exports.test.js",
+          "body_hash": "3233f8c5ece3a977426966a26c3d841dc12e98d2f2c91ea7c4f3f9b63287e4a4"
+        },
+        "compat::test::browser::exports.test::compat_exports::should_have_named_exports": {
+          "file": "compat/test/browser/exports.test.js",
+          "body_hash": "241f63c3e33832f743b4aee88fe35f62401dd88de06222baebabcae95d091a13"
+        }
+      }
+    },
+    "state.compat_src::suspense_boundary": {
+      "signatures": {
+        "compat::src::suspense::Suspense": {
+          "file": "compat/src/suspense.js",
+          "signature_hash": "4294de8fae49080d86c6665c9efecfa9d53a88f4f34c32b07b0ceff8daeda338"
+        }
+      }
+    },
+    "state.compat_src::suspense_list_state": {
+      "signatures": {
+        "compat::src::suspense-list::SuspenseList": {
+          "file": "compat/src/suspense-list.js",
+          "signature_hash": "237dd99bc4aff9ee66b08f9cad97d050b3db4a65a311b9fd87cd34b944080bf4"
+        }
+      }
+    },
+    "state.core::component_lifecycle": {
+      "signatures": {
+        "src::component::Component": {
+          "file": "src/component.js",
+          "signature_hash": "dd4d45f693fdca02fbca04b2c789d0c14ec716409d367231a0b8021bd3c63db2"
+        }
+      }
+    },
+    "state.core::rerender_queue": {
+      "signatures": {
+        "src::component::enqueueRender": {
+          "file": "src/component.js",
+          "signature_hash": "e069681566f25c59ced4656e2904a5f5a6cf54cd740265720a89ebebb8b1fef2"
+        },
+        "src::component::process": {
+          "file": "src/component.js",
+          "signature_hash": "67c9584f77b059b461885be6169aee1628569b046da56fae33c28d6df7f2cff5"
+        }
+      }
+    },
+    "state.core::root_vnode_tree": {
+      "signatures": {
+        "src::render::render": {
+          "file": "src/render.js",
+          "signature_hash": "e1bed2e69d16a290d018c0789c88e00df83f922798257642436d7181df9c6303"
+        }
+      }
+    },
+    "state.debug::component_stacks": {
+      "signatures": {
+        "debug::src::component-stack::getOwnerStack": {
+          "file": "debug/src/component-stack.js",
+          "signature_hash": "19a2b4e29dbac30f543ff5e75b9e2476eac6e909472b731f2ad1408e36a7480f"
+        },
+        "debug::src::component-stack::setupComponentStack": {
+          "file": "debug/src/component-stack.js",
+          "signature_hash": "382608870e03888f2ac49207454fb6e085b42cd5b6eccf50e0df13e557e7118c"
+        }
+      }
+    },
+    "state.debug::prop_warning_registry": {
+      "signatures": {
+        "debug::src::check-props::checkPropTypes": {
+          "file": "debug/src/check-props.js",
+          "signature_hash": "dd7ce48096adb83f8f420e20c9a1bfe73cba2d5f8b825501b5fae10bf4f9466e"
+        }
+      }
+    },
+    "state.diff::mounted_vnode_tree": {
+      "signatures": {
+        "src::diff::children::diffChildren": {
+          "file": "src/diff/children.js",
+          "signature_hash": "8670838e278b02065392754aa096f4a4556f393a3b3314238f68baba6b293465"
+        },
+        "src::diff::children::placeChild": {
+          "file": "src/diff/children.js",
+          "signature_hash": "ed854e3fc901ad56da9856e88a90d9a8ab46e5bce26930c513ca20c1279484b4"
+        },
+        "src::diff::diff": {
+          "file": "src/diff/index.js",
+          "signature_hash": "24d7b1bbec11b897349a94380c4ee414a58c48e9bc9dcf6c188b70ace93c52bc"
+        }
+      }
+    },
+    "state.hooks::after_paint_queue": {
+      "signatures": {
+        "hooks::src::afterNextFrame": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "5b8eba37176f52bd32932a617df2550946002ac7b4bebdbb91c0123f7a763527"
+        },
+        "hooks::src::afterPaint": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "ef5d8ef476b554660617a13e25f438c592418137aaec76c1e6d936cdef48eb9b"
+        }
+      }
+    },
+    "state.hooks::hook_list": {
+      "signatures": {
+        "hooks::src::getHookState": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "f10f2b94ea85dd3ae8a5dfd88f7b9846adfce83b3d4c4e11b570a5cdbe72a16d"
+        }
+      }
+    },
+    "state.test_utils::act_scope": {
+      "signatures": {
+        "test-utils::src::act": {
+          "file": "test-utils/src/index.js",
+          "signature_hash": "09d31f8967df546573c1cf3cef40d48acbee2df9479f92c7c1c478bc5bfdf970"
+        }
+      }
+    },
+    "operation.compat_src::create_portal": {
+      "signatures": {
+        "compat::src::portals::Portal": {
+          "file": "compat/src/portals.js",
+          "signature_hash": "840c9e1fe4f6d66b054f4963a810aecb5aabf5162f624454bbf6a3ab64bbb1a0"
+        },
+        "compat::src::portals::createPortal": {
+          "file": "compat/src/portals.js",
+          "signature_hash": "5d7e3b469519e8a4bef594da1bce66297b1655bc14e80c5a7e31aa69682b9947"
+        }
+      },
+      "verifier_symbols": {
+        "compat::test::browser::portals.test::should_leave_a_working_root_after_the_portal": {
+          "file": "compat/test/browser/portals.test.js",
+          "body_hash": "d3c2c70f46259597bdcd149d25ee8c269b5cb6cc8040655e455530c9baabd50c"
+        },
+        "compat::test::browser::portals.test::should_render_into_a_different_root_node": {
+          "file": "compat/test/browser/portals.test.js",
+          "body_hash": "3fbfc11775a34c532ec95ef8eca73157a8acff42fe3f000af4bd5ebf499441d9"
+        }
+      }
+    },
+    "operation.compat_src::forward_ref": {
+      "signatures": {
+        "compat::src::forwardRef::REACT_FORWARD_SYMBOL": {
+          "file": "compat/src/forwardRef.js",
+          "signature_hash": "0832268117d3f3c65c9d4ea2cf5ac2c2f71a546b452c320a770cdb7b5e90ac11"
+        },
+        "compat::src::forwardRef::forwardRef": {
+          "file": "compat/src/forwardRef.js",
+          "signature_hash": "d71c8d5c99f71c85034e467bdb0b02982ade795ae4cf1fe67656ad22b71a5f4a"
+        }
+      },
+      "verifier_symbols": {
+        "compat::test::browser::forwardRef.test::should_forward_null_on_unmount": {
+          "file": "compat/test/browser/forwardRef.test.js",
+          "body_hash": "2f139f41f142082ce2b7981e4da29e32bfb5527b4e324110731b486c2806401b"
+        }
+      }
+    },
+    "operation.compat_src::install_react_shims": {
+      "signatures": {
+        "compat::src::render::REACT_ELEMENT_TYPE": {
+          "file": "compat/src/render.js",
+          "signature_hash": "a66eb1d7971c97f20ca6a7e7293a35ba1cca81a5ab148449a87e5dadd83880f2"
+        },
+        "compat::src::render::isDefaultPrevented": {
+          "file": "compat/src/render.js",
+          "signature_hash": "9c1ee8b8a821747d9e1cc1d8d5b0d7441013780360bf8584a092e7f040319f8d"
+        }
+      },
+      "verifier_symbols": {
+        "compat::test::browser::createElement.test::compat_createelement::should_normalize_vnodes": {
+          "file": "compat/test/browser/createElement.test.js",
+          "body_hash": "517a811d18897854583d7f8521d0aa3dc7c246ee1fcd8661f70fc20033fc260e"
+        },
+        "compat::test::browser::events.test::preact_compat_events::should_normalize_onchange": {
+          "file": "compat/test/browser/events.test.js",
+          "body_hash": "428d19c8174285492c9780a44e4008b17c679031bd8c1d62f92d199521b34b7f"
+        },
+        "compat::test::browser::events.test::preact_compat_events::should_patch_events": {
+          "file": "compat/test/browser/events.test.js",
+          "body_hash": "385d6634a720416eba0fe16d49c5113f0e4ca4d5d1f0083a13fddecc2b56e4ef"
+        },
+        "compat::test::browser::isValidElement.test::isvalidelement::should_detect_a_compat_vnode": {
+          "file": "compat/test/browser/isValidElement.test.js",
+          "body_hash": "c6d16d5e24beccc8ea61aae6e124d2471834e9ecf06254def341fb6a17b825af"
+        }
+      }
+    },
+    "operation.compat_src::pure_compare": {
+      "signatures": {
+        "compat::src::PureComponent::PureComponent": {
+          "file": "compat/src/PureComponent.js",
+          "signature_hash": "b3f2cf5ff7f593831d7b14a76d16882c4012791cc2839c7e6628047ce203bd70"
+        },
+        "compat::src::memo::memo": {
+          "file": "compat/src/memo.js",
+          "signature_hash": "2568059cf9038c9857b385733fbee159c8dd4b8b6028c74cdf5407f06603ccfa"
+        },
+        "compat::src::util::shallowDiffers": {
+          "file": "compat/src/util.js",
+          "signature_hash": "5f8fb772b48533423e8a2c15652b40a2a6e6d3b5e3e3576ecaa3fc5db4256c84"
+        }
+      }
+    },
+    "operation.compat_src::react_render": {
+      "signatures": {
+        "compat::src::render::hydrate": {
+          "file": "compat/src/render.js",
+          "signature_hash": "41b7e04e818d05fd909c0a597360e24688cf9c405e121f0b4a582442e9bd3bdf"
+        },
+        "compat::src::render::render": {
+          "file": "compat/src/render.js",
+          "signature_hash": "17936ae21011e3f7003714f0bab9d454159cc8395178c1f4583a715688af2851"
+        },
+        "compat::src::unmountComponentAtNode": {
+          "file": "compat/src/index.js",
+          "signature_hash": "6282c48f258af0669f9bf582f9af42474d9150191192b9091e7144035dce8741"
+        }
+      },
+      "verifier_symbols": {
+        "compat::test::browser::hydrate.test::compat_hydrate::should_render_react_style_jsx": {
+          "file": "compat/test/browser/hydrate.test.js",
+          "body_hash": "f8361ced343f13de39316c042076f2ee747225bc73ac751a1be020e0be3441c7"
+        },
+        "compat::test::browser::render.test::should_call_the_callback": {
+          "file": "compat/test/browser/render.test.js",
+          "body_hash": "2352a4c16531d54531a6e6d4502dbde477c6e7b90b1708a94bfc2ebe92861271"
+        },
+        "compat::test::browser::render.test::should_only_destroy_existing_dom_nodes_on_first_render": {
+          "file": "compat/test/browser/render.test.js",
+          "body_hash": "7d40ddac9de2c6451f03bc702c3f50a801133e76d8badcedf56a2c5d9a6270b9"
+        }
+      }
+    },
+    "operation.compat_src::resolve_suspension": {
+      "signatures": {
+        "compat::src::suspense::Suspense": {
+          "file": "compat/src/suspense.js",
+          "signature_hash": "4294de8fae49080d86c6665c9efecfa9d53a88f4f34c32b07b0ceff8daeda338"
+        },
+        "compat::src::suspense::lazy": {
+          "file": "compat/src/suspense.js",
+          "signature_hash": "45282293f9572ab6b76e88cc89e3a532282f7f1f6cff29fe2b4fc31eb42b75a6"
+        }
+      },
+      "verifier_symbols": {
+        "compat::test::browser::suspense.test::should_support_lazy": {
+          "file": "compat/test/browser/suspense.test.js",
+          "body_hash": "b8f9d9851ecb3af78190c70bad116c8b6c50d3d02071568f2932251b0fd40126"
+        }
+      }
+    },
+    "operation.compat_src::suspend": {
+      "signatures": {
+        "compat::src::suspense::Suspense": {
+          "file": "compat/src/suspense.js",
+          "signature_hash": "4294de8fae49080d86c6665c9efecfa9d53a88f4f34c32b07b0ceff8daeda338"
+        },
+        "compat::src::suspense::suspended": {
+          "file": "compat/src/suspense.js",
+          "signature_hash": "9b6316b0067d821ac2c58f1ae8f11e3f20ca34896fe8dc34495986e705f25dc2"
+        }
+      },
+      "verifier_symbols": {
+        "compat::test::browser::suspense.test::should_properly_call_lifecycle_methods_and_maintain_state_of_a_delayed_suspending_component": {
+          "file": "compat/test/browser/suspense.test.js",
+          "body_hash": "de7f437afc7566cda48ada4127b5fab150868ba8a41a928c9270be7ba6e99d47"
+        },
+        "compat::test::browser::suspense.test::should_suspend_when_a_promise_is_thrown": {
+          "file": "compat/test/browser/suspense.test.js",
+          "body_hash": "389794ed025fc34bc7b2792ec2c17def8c4f19b2569d4f24ee0227a1f009cba1"
+        }
+      }
+    },
+    "operation.compat_src::suspense_list_reveal": {
+      "signatures": {
+        "compat::src::suspense-list::SuspenseList": {
+          "file": "compat/src/suspense-list.js",
+          "signature_hash": "237dd99bc4aff9ee66b08f9cad97d050b3db4a65a311b9fd87cd34b944080bf4"
+        },
+        "compat::src::suspense-list::resolve": {
+          "file": "compat/src/suspense-list.js",
+          "signature_hash": "8c57ac1fee7a9e9b46779ba74e45f2e9087b877b07e803604e8f3f6d344c99b3"
+        }
+      },
+      "verifier_symbols": {
+        "compat::test::browser::suspense-list.test::should_make_components_appear_together_if_revealorder_forwards_and_others_resolves_before_first": {
+          "file": "compat/test/browser/suspense-list.test.js",
+          "body_hash": "7c952eb4d6fb93c21d1ba528ea731ed55942443b934214a02f5916606d69ad69"
+        },
+        "compat::test::browser::suspense-list.test::should_make_sure_nested_suspenselist_works_with_backwards": {
+          "file": "compat/test/browser/suspense-list.test.js",
+          "body_hash": "318a025132a3c341a952f9aebbcdf41cafc014fe87981cc562365f94bf76f47f"
+        }
+      }
+    },
+    "operation.core::clone_element": {
+      "signatures": {
+        "src::clone-element::cloneElement": {
+          "file": "src/clone-element.js",
+          "signature_hash": "5b7044da966eee026c8200095ff31bb7a2c011e795bbd5fb4242a5b57b628b7c"
+        }
+      }
+    },
+    "operation.core::create_context": {
+      "signatures": {
+        "src::create-context::createContext": {
+          "file": "src/create-context.js",
+          "signature_hash": "9331ec05d12c2d2d63526ece50bb9122027f17d7c406255cc6cd14c8b384c048"
+        }
+      },
+      "verifier_symbols": {
+        "hooks::test::browser::useContext.test::should_not_rerender_consumers_that_have_been_unmounted": {
+          "file": "hooks/test/browser/useContext.test.js",
+          "body_hash": "9599fd0cfa5964ef23bce69c21c9eb4dc577e93784e144db442493550f0d5a01"
+        },
+        "test::browser::createContext.test::class_contexttype::should_use_the_value_of_the_nearest_provider": {
+          "file": "test/browser/createContext.test.js",
+          "body_hash": "9ca4a5af81914c006e43f0eff9f058f84f4c639e8feaeb10d4696daeb1b13f14"
+        }
+      }
+    },
+    "operation.core::create_element": {
+      "signatures": {
+        "src::create-element::createElement": {
+          "file": "src/create-element.js",
+          "signature_hash": "068fd12cbd169cfec91281b2ee8cc8fe9e55c648b7baa9e8ce93c00c6005d798"
+        },
+        "src::create-element::createVNode": {
+          "file": "src/create-element.js",
+          "signature_hash": "7e62282b1dadc6b773e00698e11f726e3a2a8a6cc95afa299acea9b0f2dec9ce"
+        }
+      },
+      "verifier_symbols": {
+        "test::shared::createElement.test::should_preserve_raw_props": {
+          "file": "test/shared/createElement.test.js",
+          "body_hash": "2873967e81b950de4aa28f8192f9e92334b0c574417e3fcff9321f0c6f48d7ea"
+        }
+      }
+    },
+    "operation.core::enqueue_render": {
+      "signatures": {
+        "src::component::enqueueRender": {
+          "file": "src/component.js",
+          "signature_hash": "e069681566f25c59ced4656e2904a5f5a6cf54cd740265720a89ebebb8b1fef2"
+        }
+      }
+    },
+    "operation.core::flush_render_queue": {
+      "signatures": {
+        "src::component::process": {
+          "file": "src/component.js",
+          "signature_hash": "67c9584f77b059b461885be6169aee1628569b046da56fae33c28d6df7f2cff5"
+        },
+        "src::component::renderComponent": {
+          "file": "src/component.js",
+          "signature_hash": "113548678e42f5f62e3b8d359f8961d304954767a053f64b0f790aa040b83c86"
+        },
+        "src::component::updateParentDomPointers": {
+          "file": "src/component.js",
+          "signature_hash": "3dd61b9998a7de816d330ae6245ffa0e4ebf39cfc8c4233899aec7c4954997dd"
+        }
+      },
+      "verifier_symbols": {
+        "test::browser::components.test::should_update_parent_c_base_to_null_if_last_child_becomes_null": {
+          "file": "test/browser/components.test.js",
+          "body_hash": "e08d94e0795a8ed8b97392da5d27c9c720d7fb6c1073b3d5942d3dae4b93549a"
+        }
+      }
+    },
+    "operation.core::hydrate_root": {
+      "signatures": {
+        "src::render::hydrate": {
+          "file": "src/render.js",
+          "signature_hash": "09943ee23c58e80ada7033c1907e6121ef8519f8c4e8ebf192732dfb738e245e"
+        }
+      },
+      "verifier_symbols": {
+        "test::browser::hydrate.test::should_reuse_existing_dom": {
+          "file": "test/browser/hydrate.test.js",
+          "body_hash": "5ee00840fe7517057dc13a39915ba6324563de1dc4e2524d06e3edfb2ab656b5"
+        }
+      }
+    },
+    "operation.core::render_root": {
+      "signatures": {
+        "src::render::render": {
+          "file": "src/render.js",
+          "signature_hash": "e1bed2e69d16a290d018c0789c88e00df83f922798257642436d7181df9c6303"
+        }
+      },
+      "verifier_symbols": {
+        "test::browser::replaceNode.test::should_not_remove_siblings_of_replacenode": {
+          "file": "test/browser/replaceNode.test.js",
+          "body_hash": "bb47ab752c6fdf2942d8f8295037c61362966cec0dfe9db268445059db19c3e7"
+        },
+        "test::browser::replaceNode.test::should_unmount_existing_components": {
+          "file": "test/browser/replaceNode.test.js",
+          "body_hash": "fa998d10725b1222ace651bb0f352c09d608b982b2c20324b134c55f4838c84c"
+        }
+      }
+    },
+    "operation.core::set_state": {
+      "signatures": {
+        "src::component::Component": {
+          "file": "src/component.js",
+          "signature_hash": "dd4d45f693fdca02fbca04b2c789d0c14ec716409d367231a0b8021bd3c63db2"
+        }
+      },
+      "verifier_symbols": {
+        "test::browser::components.test::forceupdate::should_not_error_if_called_on_an_unmounted_component": {
+          "file": "test/browser/components.test.js",
+          "body_hash": "442e2647e18a66e4460b3c3f271c627a9d6760725bab17b25bd5a9c6c9bdf27f"
+        },
+        "test::browser::components.test::setstate_callbacks_should_have_latest_state_even_when_called_in_render": {
+          "file": "test/browser/components.test.js",
+          "body_hash": "1eac886c2cbd2ea87892112d042b303998db052e75db28b2d5b0a57932eedeae"
+        },
+        "test::browser::components.test::should_accurately_call_nested_setstate_callbacks": {
+          "file": "test/browser/components.test.js",
+          "body_hash": "1985afbb09cb3f5af662f807bdc4cf6a91767deef63751ed59a6a068e071a320"
+        },
+        "test::browser::lifecycles::lifecycle.test::should_abort_if_updater_function_returns_null": {
+          "file": "test/browser/lifecycles/lifecycle.test.js",
+          "body_hash": "dbfd0ad6665505de9eb75dbee1c14233563ad938de63ec2b49063b40ba561689"
+        }
+      }
+    },
+    "operation.debug::check_prop_types": {
+      "signatures": {
+        "debug::src::check-props::checkPropTypes": {
+          "file": "debug/src/check-props.js",
+          "signature_hash": "dd7ce48096adb83f8f420e20c9a1bfe73cba2d5f8b825501b5fae10bf4f9466e"
+        },
+        "debug::src::check-props::resetPropWarnings": {
+          "file": "debug/src/check-props.js",
+          "signature_hash": "9be33803b644c5b54360e95292b954fc0c7aa4426df868a4d29f72b0a678e542"
+        }
+      }
+    },
+    "operation.debug::init_debug": {
+      "signatures": {
+        "debug::src::debug::forceUpdate": {
+          "file": "debug/src/debug.js",
+          "signature_hash": "6cb7a6af10c2d0d17e63c8cbff607672660b3f8bf5a41209a76a2aa673b2c0ee"
+        },
+        "debug::src::debug::initDebug": {
+          "file": "debug/src/debug.js",
+          "signature_hash": "5d8402bc2c7136c85af9a6e6e8cbd269bb535ccafca23b3a3ef077fda2e944b3"
+        },
+        "debug::src::debug::setState": {
+          "file": "debug/src/debug.js",
+          "signature_hash": "7b0609808101941688dfd886dae094a4dc6f2a59662369d532d816994d5c9d90"
+        }
+      },
+      "verifier_symbols": {
+        "debug::test::browser::debug-hooks.test::should_throw_an_error_when_invoked_inside_an_effect_callback": {
+          "file": "debug/test/browser/debug-hooks.test.js",
+          "body_hash": "72735ef0ebd8ab4b3bc606af101f97567eecc4fb7a6d303416e14b8b2135744a"
+        },
+        "debug::test::browser::debug.test::should_print_an_error_on_rendering_on_invalid_parent": {
+          "file": "debug/test/browser/debug.test.js",
+          "body_hash": "c2ee01ed75d43ec58ec650c3c2111ca94df723fd135404b082e37a3e1b82b56f"
+        }
+      }
+    },
+    "operation.debug::setup_component_stack": {
+      "signatures": {
+        "debug::src::component-stack::getOwnerStack": {
+          "file": "debug/src/component-stack.js",
+          "signature_hash": "19a2b4e29dbac30f543ff5e75b9e2476eac6e909472b731f2ad1408e36a7480f"
+        },
+        "debug::src::component-stack::setupComponentStack": {
+          "file": "debug/src/component-stack.js",
+          "signature_hash": "382608870e03888f2ac49207454fb6e085b42cd5b6eccf50e0df13e557e7118c"
+        }
+      }
+    },
+    "operation.devtools::attach_devtools": {
+      "signatures": {
+        "devtools::src::devtools::initDevTools": {
+          "file": "devtools/src/devtools.js",
+          "signature_hash": "ff6b638ed516ad5175a7b64c45b7342fb2fd803b64f030003a620985b662fb4f"
+        }
+      },
+      "verifier_symbols": {
+        "debug::test::browser::debug.test::should_initialize_devtools": {
+          "file": "debug/test/browser/debug.test.js",
+          "body_hash": "f404d363bec13db5b64fcf2507ed2ce2406619963214846043fafa53c798e991"
+        }
+      }
+    },
+    "operation.diff::apply_ref": {
+      "signatures": {
+        "src::diff::applyRef": {
+          "file": "src/diff/index.js",
+          "signature_hash": "448a2f6386eb457506a2109030b1be96fbd51bc3b1fff91a3462b41fa231f598"
+        }
+      }
+    },
+    "operation.diff::catch_error": {
+      "signatures": {
+        "src::diff::catch-error::_catchError": {
+          "file": "src/diff/catch-error.js",
+          "signature_hash": "f69b4c805a002d91fccefb5cfdde797a0ee8711436fe4e855d6df85b212ab3fd"
+        }
+      },
+      "verifier_files": {
+        "test/browser/lifecycles/getDerivedStateFromError.test.js": {
+          "content_hash": "5dd4b54ab8df004077398404bdc3a823e4ceb0c0ce821b6eedb9fb88edfe6dea"
+        }
+      }
+    },
+    "operation.diff::commit_root": {
+      "signatures": {
+        "src::diff::commitRoot": {
+          "file": "src/diff/index.js",
+          "signature_hash": "49334cf494ed782c0cacb1cbdeed992aeb5a16ae6de3c54ebf67fb121257e2d3"
+        }
+      }
+    },
+    "operation.diff::diff_children": {
+      "signatures": {
+        "src::diff::children::diffChildren": {
+          "file": "src/diff/children.js",
+          "signature_hash": "8670838e278b02065392754aa096f4a4556f393a3b3314238f68baba6b293465"
+        },
+        "src::diff::children::placeChild": {
+          "file": "src/diff/children.js",
+          "signature_hash": "ed854e3fc901ad56da9856e88a90d9a8ab46e5bce26930c513ca20c1279484b4"
+        }
+      },
+      "verifier_symbols": {
+        "test::browser::fragments.test::should_insert_in_between_fragments": {
+          "file": "test/browser/fragments.test.js",
+          "body_hash": "38e0cea61f5297465c535f994cb2bf03c2fd95cb2d11607a823dca7e6207754d"
+        }
+      }
+    },
+    "operation.diff::diff_tree": {
+      "signatures": {
+        "src::diff::diff": {
+          "file": "src/diff/index.js",
+          "signature_hash": "24d7b1bbec11b897349a94380c4ee414a58c48e9bc9dcf6c188b70ace93c52bc"
+        },
+        "src::diff::diffElementNodes": {
+          "file": "src/diff/index.js",
+          "signature_hash": "69d6173af4da3304fa7ec9ee73deae14f05fc408f9dddf4eb9f4bc4761f58f44"
+        },
+        "src::diff::doRender": {
+          "file": "src/diff/index.js",
+          "signature_hash": "9310f1c1a7efc168a7b56d913063b2a7fc56afa23deaa942707773428587482b"
+        },
+        "src::diff::reorderChildren": {
+          "file": "src/diff/index.js",
+          "signature_hash": "bcbcc39ea1ba57706ef19abf1a23da35846804bed173c25eaa25d76f7737167e"
+        }
+      },
+      "verifier_symbols": {
+        "test::browser::components.test::should_render_functional_components": {
+          "file": "test/browser/components.test.js",
+          "body_hash": "2bb83a1e6824964c129c9bd2411a91468e0e10d4abdae157ed6265431095e376"
+        }
+      }
+    },
+    "operation.diff::set_dom_property": {
+      "signatures": {
+        "src::diff::props::diffProps": {
+          "file": "src/diff/props.js",
+          "signature_hash": "38c62382d318b511de98e795dfa57cc0b7396fb00bc04b42e80db1f09a9ff479"
+        },
+        "src::diff::props::eventProxy": {
+          "file": "src/diff/props.js",
+          "signature_hash": "e6b65b3ab5e378063df21a150ab1d9a5e9ceb0e5eaeb656542fecfc9c3e36f30"
+        },
+        "src::diff::props::eventProxyCapture": {
+          "file": "src/diff/props.js",
+          "signature_hash": "92bd8799c3018e07b3aa4f0e50c06819e1275ecbaa9712038e01ad561aa66b8b"
+        },
+        "src::diff::props::setProperty": {
+          "file": "src/diff/props.js",
+          "signature_hash": "e25e3a1168ff821b914222fb8135ba66a3f52da80fb6184f2ad2bd971081c2aa"
+        }
+      }
+    },
+    "operation.diff::unmount": {
+      "signatures": {
+        "src::diff::unmount": {
+          "file": "src/diff/index.js",
+          "signature_hash": "ae2322533b91dce82ae91a71b26ae958cd28f569691e22e965d47cbf8a137763"
+        }
+      }
+    },
+    "operation.hooks::flush_after_paint_effects": {
+      "signatures": {
+        "hooks::src::flushAfterPaintEffects": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "10d04928f217e1772c9f1bcfa1ed7f2cc3dab591d60f590624172a9e22d6bfc1"
+        }
+      }
+    },
+    "operation.hooks::use_context": {
+      "signatures": {
+        "hooks::src::useContext": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "54f20022de13bc0434af7c3317b54bf6739c44142a53d9d8c9ff524b20fc1700"
+        }
+      }
+    },
+    "operation.hooks::use_effect": {
+      "signatures": {
+        "hooks::src::useEffect": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "402e23e671b8a1b9a22ed39520188c3bbfdfcf67d6a8649289082476554992ec"
+        }
+      },
+      "verifier_symbols": {
+        "hooks::test::browser::hooks.options.test::should_skip_effect_hooks": {
+          "file": "hooks/test/browser/hooks.options.test.js",
+          "body_hash": "1c0510a63f0ba1032b3417e0a68d796941c1bc23af7b21e9fd8d1f6124a2e3f2"
+        }
+      }
+    },
+    "operation.hooks::use_error_boundary": {
+      "signatures": {
+        "hooks::src::useErrorBoundary": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "3dd03cec6bfc3bb62ba873440abf86b35534cbf98469d5f3350c8fd3fb1c2d03"
+        }
+      }
+    },
+    "operation.hooks::use_layout_effect": {
+      "signatures": {
+        "hooks::src::useImperativeHandle": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "148dc3b56b45d213d6b1a99f06167d09fd51018845794bab3b5a63457f59ade5"
+        },
+        "hooks::src::useLayoutEffect": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "194c740387dcaa49b4e92bb12dab306a615b5a067168d035bf90fc012e3086d0"
+        }
+      },
+      "verifier_symbols": {
+        "hooks::test::browser::combinations.test::can_access_refs_from_within_a_layout_effect_callback": {
+          "file": "hooks/test/browser/combinations.test.js",
+          "body_hash": "c336d725749e9129c7383136cbaa33b0ab36d65093b668999ea8b5ec724f6abb"
+        }
+      }
+    },
+    "operation.hooks::use_memo": {
+      "signatures": {
+        "hooks::src::useCallback": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "78322232200e4d0a119caa9a35b03d0da314b9c6505e93a7e13f085d36ecfdb3"
+        },
+        "hooks::src::useMemo": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "85f4c751089bd58420ad3565ad459c6a07fcdd02229c30940c1589126a3fd94c"
+        },
+        "hooks::src::useRef": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "224242dbab8fa086a0f386eec9eab39299dee39544c85ed6bc69a675010e68a0"
+        }
+      }
+    },
+    "operation.hooks::use_reducer": {
+      "signatures": {
+        "hooks::src::useReducer": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "9b26624a5d30c09621da89f41a5cf1ff73abd1c0fce23e7a30366e192c3cbc57"
+        },
+        "hooks::src::useState": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "9109fee89fa72a54ebcdf0af398973af7eae259efc7ac2af53d80d6f9ec3b769"
+        }
+      },
+      "verifier_symbols": {
+        "hooks::test::browser::useReducer.test::usereducer::provides_a_stable_reference_for_dispatch": {
+          "file": "hooks/test/browser/useReducer.test.js",
+          "body_hash": "2f8be0265699b155409342fea39b184a2e84b434f977641d71cdd44cd85ed993"
+        },
+        "hooks::test::browser::useReducer.test::usereducer::uses_latest_reducer": {
+          "file": "hooks/test/browser/useReducer.test.js",
+          "body_hash": "3cdf1a86a970b6cc31ef61adcacc15f442b23936f01c76c7e69f620af2105fac"
+        }
+      }
+    },
+    "operation.test_utils::act": {
+      "signatures": {
+        "test-utils::src::act": {
+          "file": "test-utils/src/index.js",
+          "signature_hash": "09d31f8967df546573c1cf3cef40d48acbee2df9479f92c7c1c478bc5bfdf970"
+        }
+      },
+      "verifier_symbols": {
+        "test-utils::test::shared::act.test::should_await_thenable_result_of_callback_before_flushing": {
+          "file": "test-utils/test/shared/act.test.js",
+          "body_hash": "2ee4621082760714580c176fc495cb8e4535dd3541930a7130ecb259a8e96bec"
+        }
+      }
+    },
+    "operation.test_utils::setup_rerender": {
+      "signatures": {
+        "test-utils::src::setupRerender": {
+          "file": "test-utils/src/index.js",
+          "signature_hash": "31db0ea39a4a84db001113542424760a73a398b96458b2188dea593f19a4bad7"
+        }
+      }
+    },
+    "operation.test_utils::teardown": {
+      "signatures": {
+        "test-utils::src::teardown": {
+          "file": "test-utils/src/index.js",
+          "signature_hash": "bf41b32eb7db91da942c0d7ea63b9c366333a3abd86b6f0ae3b3a0fe14f57a5b"
+        }
+      },
+      "verifier_symbols": {
+        "test-utils::test::shared::rerender.test::setuprerender_teardown::teardown_should_flush_the_queue": {
+          "file": "test-utils/test/shared/rerender.test.js",
+          "body_hash": "d0d92d685a51b4bc46410e66ab4e1745980a9874885f72e96ccab260785903dd"
+        }
+      }
+    },
+    "config.core::debounce_rendering": {
+      "signatures": {
+        "src::component::defer": {
+          "file": "src/component.js",
+          "signature_hash": "0191bacae598da268db750123274bbb066104ffd5dbd6b3888bc52f62ebcf629"
+        },
+        "src::component::prevDebounce": {
+          "file": "src/component.js",
+          "signature_hash": "da8af98e4ac452bedeecace95094a2a929e83d78946da033646271801f5f0932"
+        }
+      }
+    },
+    "config.hooks::request_animation_frame": {
+      "signatures": {
+        "hooks::src::afterNextFrame": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "5b8eba37176f52bd32932a617df2550946002ac7b4bebdbb91c0123f7a763527"
+        },
+        "hooks::src::prevRaf": {
+          "file": "hooks/src/index.js",
+          "signature_hash": "d764b49c5b0a5955a33cdd9efcde400cc74427e21654de19a0e4c3a927cc9d30"
+        }
+      }
+    }
+  }
+}
