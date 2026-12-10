@@ -4,224 +4,538 @@ import ael.ref
 import ext
 
 ael.Component("keyspace") {
-    title = "Keyspace & expires"
-    runtime = "main_loop"
-    statement = "Owns the per-database key and expire dictionaries, object lifecycle, expiry, maxmemory eviction, lazy-free handoff, and jemalloc active defrag."
+    runtime = "in_process_c_module"
+    title = "Keyspace, robj lifecycle, expiration, eviction, lazyfree, and defrag (keyspace)"
+    statement = "Manages Redis databases, generic key commands, reference-counted robj encoding and LRU/LFU tracking, lazy and active TTL expiration, maxmemory eviction pools, BIO-backed lazy deallocation, active jemalloc defragmentation, and keyspace notifications."
+    implements = [ref.interface("keyspace_db_api")]
+    consumes = [ref.interface("bio_job_queue_api"), ref.interface("zmalloc_allocator_api"), ref.interface("dict_and_sds_api")]
+    satisfies = [ref.requirement("bounded_memory_keyspace_management")]
+    preserves = [
+        ref.invariant("command_execution_serialized_on_main_thread")
+        ref.invariant("maxmemory_and_client_buffer_bounds_enforced")
+        ref.invariant("robj_refcount_and_cow_lru_safety")
+        ref.invariant("replica_expiry_master_driven_unless_writable")
+        ref.invariant("eviction_bounded_and_replica_safe")
+        ref.invariant("active_defrag_paused_during_fork")
+    ]
     uses = [
-        ael.Use(ref.component("libs")) { purpose = "dict for keys/expires, compact encodings for small objects." }
-        ael.Use(ref.component("server")) { purpose = "Propagates synthesized DEL/UNLINK through alsoPropagate." }
-        ael.Use(ref.component("pubsub")) { purpose = "Keyspace notifications and client-side-caching invalidation on every modification." }
-        ael.Use(ref.component("background_jobs")) { purpose = "Hands large unlinked values to the BIO_LAZY_FREE thread." }
+        ael.Use(ref.component("server")) {
+            purpose = "Accesses server.db arrays, maxmemory config, and propagation hooks via server.h."
+        }
+        ael.Use(ref.component("platform")) {
+            via = [ref.interface("zmalloc_allocator_api")]
+            purpose = "Uses atomicvar.h for lazyfree pending object counters and zmalloc/zmalloc_no_tcache for memory accounting and active defrag."
+        }
+        ael.Use(ref.component("containers")) {
+            via = [ref.interface("dict_and_sds_api")]
+            purpose = "Stores keyspace entries, TTLs, and writable-replica shadow sets in dict/sds/rax/quicklist containers."
+        }
+        ael.Use(ref.component("bio")) {
+            via = [ref.interface("bio_job_queue_api")]
+            purpose = "Offloads large object, database, and cluster slot frees to BIO_LAZY_FREE and awaits completion during eviction."
+        }
+        ael.Use(ref.component("cluster")) {
+            purpose = "Maintains slot-to-key radix trees during key mutations, defragmentation, and slot flushing via cluster.h."
+        }
+        ael.Use(ref.component("scripting")) {
+            purpose = "Clears and inspects Redis Functions state during FLUSHALL/MEMORY USAGE and respects script eviction state via functions.h and script.h."
+        }
+        ael.Use(ref.component("observability")) {
+            purpose = "Samples latency events for key expiration, eviction, and active defrag cycles via latency.h."
+        }
+    ]
+    forbids = [
+        ael.Forbid(ref.component("cli_tools")) {
+            reason = "Keyspace management never depends on standalone client CLI tools."
+        }
+        ael.Forbid(ref.component("dev_utils")) {
+            reason = "Keyspace management never depends on offline simulation utilities."
+        }
+        ael.Forbid(ref.component("example_modules")) {
+            reason = "Keyspace management never depends on external sample modules."
+        }
+        ael.Forbid(ref.component("sentinel")) {
+            reason = "Keyspace storage and eviction stay independent of Sentinel monitoring."
+        }
+        ael.Forbid(ref.component("check_rdb")) {
+            reason = "Runtime keyspace operations never invoke offline RDB verification."
+        }
+        ael.Forbid(ref.component("check_aof")) {
+            reason = "Runtime keyspace operations never invoke offline AOF repair."
+        }
+    ]
+}
+
+ael.Interface("keyspace_db_api") {
+    mechanism = "api"
+    compatibility = "internal server C API declared in server.h and implemented across db.c, object.c, expire.c, evict.c, lazyfree.c, defrag.c, notify.c"
+    title = "Database keyspace, object lifecycle, expiration, eviction, and defrag API"
+    statement = "Exposes lookupKey/setKey/dbDelete, robj refcount/encoding management, active/lazy TTL expiration, performEvictions, BIO lazyfree offload, incremental jemalloc defrag, and keyspace event dispatch."
+    preserves = [
+        ref.invariant("robj_refcount_and_cow_lru_safety")
+        ref.invariant("replica_expiry_master_driven_unless_writable")
+        ref.invariant("eviction_bounded_and_replica_safe")
+    ]
+}
+
+ext.RedisConfig(ref.component("keyspace"), "maxmemory") {
+    config_name = "maxmemory"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    default = "0"
+    title = "Keyspace memory cap in bytes (maxmemory)"
+    statement = "Sets the maximum logical memory (excluding replica output buffers and AOF buffers) before performEvictions reclaims keys or rejects CMD_DENYOOM writes with OOM; 0 disables the cap."
+}
+
+ext.RedisConfig(ref.component("keyspace"), "maxmemory_policy") {
+    config_name = "maxmemory-policy"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    values = [
+        "noeviction"
+        "volatile-lru"
+        "volatile-lfu"
+        "volatile-random"
+        "volatile-ttl"
+        "allkeys-lru"
+        "allkeys-lfu"
+        "allkeys-random"
+    ]
+    default = "noeviction"
+    title = "Key eviction policy under maxmemory (maxmemory-policy)"
+    statement = "Selects whether breaching maxmemory rejects writes (noeviction) or evicts keys from db->dict (allkeys-*) or db->expires (volatile-*) by sampled LRU, LFU, shortest TTL, or random selection."
+}
+
+ext.RedisConfig(ref.component("keyspace"), "replica_ignore_maxmemory") {
+    config_name = "replica-ignore-maxmemory"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    values = ["yes", "no"]
+    default = "yes"
+    title = "Disable local eviction on replicas (replica-ignore-maxmemory)"
+    statement = "When yes, replicas skip performEvictions so primary-replicated DELs remain the sole eviction authority and replica datasets never diverge from their primary."
+}
+
+ext.RedisConfig(ref.component("keyspace"), "lazyfree_lazy_eviction") {
+    config_name = "lazyfree-lazy-eviction"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    values = ["yes", "no"]
+    default = "no"
+    title = "Asynchronous BIO reclamation on maxmemory eviction (lazyfree-lazy-eviction)"
+    statement = "When yes, performEvictions calls dbAsyncDelete to offload large evicted values to BIO_LAZY_FREE instead of synchronously freeing them on the main thread."
+}
+
+ext.RedisConfig(ref.component("keyspace"), "active_expire_effort") {
+    config_name = "active-expire-effort"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    default = "1"
+    title = "Active TTL expiration aggressiveness (active-expire-effort)"
+    statement = "Integer 1..10 scaling activeExpireCycle keys-per-loop, fast/slow CPU time budgets, and acceptable stale-key percentage (10% down to 1%)."
+}
+
+ext.RedisConfig(ref.component("keyspace"), "activedefrag") {
+    config_name = "activedefrag"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    values = ["yes", "no"]
+    default = "no"
+    title = "Enable incremental jemalloc active defragmentation (activedefrag)"
+    statement = "Enables serverCron incremental activeDefragCycle scanning and je_get_defrag_hint() + zmalloc_no_tcache() pointer relocation when built with vendored jemalloc."
+}
+
+ext.RedisConfig(ref.component("keyspace"), "notify_keyspace_events") {
+    config_name = "notify-keyspace-events"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    default = ""
+    title = "Pub/Sub keyspace and keyevent notification flags (notify-keyspace-events)"
+    statement = "Bitmask string selecting which mutation, expiry, eviction, and keymiss events publish to __keyspace@<db>__:* and __keyevent@<db>__:* Pub/Sub channels (module subscribers always receive callbacks)."
+}
+
+ael.Invariant("robj_refcount_and_cow_lru_safety") {
+    category = "safety"
+    title = "robj refcounts protect shared/static lifetimes and active forks suppress LRU/LFU writes"
+    statement = "incrRefCount and decrRefCount leave OBJ_SHARED_REFCOUNT untouched and panic on OBJ_STATIC_REFCOUNT retention or refcount <= 0; lookupKey skips robj->lru/LFU updates whenever hasActiveChildProcess() is true so read traffic does not trigger copy-on-write page faults."
+    scope = [ref.component("keyspace")]
+    assumes = [ref.assumption("fork_copy_on_write_semantics")]
+}
+
+ael.Invariant("replica_expiry_master_driven_unless_writable") {
+    category = "consistency"
+    title = "Replicas defer TTL deletions to primary DELs except on writable-replica local mutations"
+    statement = "On replicas, expireIfNeeded never deletes expired keys during read commands or master-replicated commands (hiding logically expired keys from client reads) and deletes locally only for LOOKUP_WRITE or keys created locally and tracked in slaveKeysWithExpire; activeExpireCycle and expireIfNeeded also suspend expiration while clients are paused."
+    scope = [ref.component("keyspace")]
+}
+
+ael.Invariant("eviction_bounded_and_replica_safe") {
+    category = "safety"
+    title = "Eviction honors safety guards, tenacity time budgets, and BIO lazyfree drain before OOM"
+    statement = "performEvictions skips eviction during loading, timed-out scripts, client pause, pending propagation, or replicas with replica-ignore-maxmemory=yes; otherwise it bounds each call by maxmemory-eviction-tenacity (continuing via evictionTimeProc), briefly awaits pending BIO_LAZY_FREE jobs before failing, and returns EVICT_FAIL when policy is noeviction or no evictable keys remain."
+    scope = [ref.component("keyspace")]
+}
+
+ael.Invariant("active_defrag_paused_during_fork") {
+    category = "safety"
+    title = "Active jemalloc defragmentation suspends immediately while any fork child runs"
+    statement = "When activedefrag=yes, activeDefragCycle checks hasActiveChildProcess() before scanning or relocating allocations via je_get_defrag_hint() + zmalloc_no_tcache() so defragmentation never dirties copy-on-write pages during BGSAVE or BGREWRITEAOF."
+    scope = [ref.component("keyspace")]
+    when = [ael.ConfigGate { config = ref.component("keyspace").config("activedefrag"), any_of = ["yes"] }]
+    assumes = [ref.assumption("jemalloc_frag_hint_for_defrag"), ref.assumption("fork_copy_on_write_semantics")]
+}
+
+ext.RedisState(ref.component("keyspace"), "db_keyspace_tables") {
+    form = "store"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "single_owner"
+    memory_accounting = "evictable_keyspace"
+    cow_impact = "high_write_amplification"
+    fork_isolation_note = "lookupKey suppresses robj LRU/LFU field writes whenever hasActiveChildProcess() is true, dictDisableResize() raises the dict expansion threshold to 5x, and activeDefragCycle pauses completely while a BGSAVE/BGREWRITEAOF child runs so server.db[i].dict and server.db[i].expires avoid COW amplification."
+    consistency = "linearizable on single-threaded main loop"
+    title = "Per-database keyspace and expiration dictionaries (server.db[i].dict, expires)"
+    statement = "Authoritative array of per-DB hash tables mapping SDS keys to reference-counted robj values and millisecond Unix expiration timestamps, plus defrag_later queues."
+    preserves = [
+        ref.invariant("command_execution_serialized_on_main_thread")
+        ref.invariant("robj_refcount_and_cow_lru_safety")
+        ref.invariant("replica_expiry_master_driven_unless_writable")
+    ]
+}
+
+ext.RedisState(ref.component("keyspace"), "slave_expire_shadow") {
+    form = "cache"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "single_owner"
+    memory_accounting = "zmalloc_tracked"
+    cow_impact = "low"
+    derived_from = ref.component("keyspace").state("db_keyspace_tables")
+    invalidation = "Entries are pruned incrementally by expireSlaveKeys() as DB bitmap bits expire or disappear, and flushed entirely by flushSlaveKeysWithExpireList() on DB flush or full resync."
+    title = "Writable-replica local expiration shadow table (slaveKeysWithExpire)"
+    statement = "Lazily allocated dict mapping SDS key names to a 64-bit DB-ID bitmap for keys given TTLs directly on a writable replica so expireSlaveKeys() can reclaim them independently of the primary."
+    preserves = [ref.invariant("replica_expiry_master_driven_unless_writable")]
+}
+
+ext.RedisState(ref.component("keyspace"), "eviction_cycle_state") {
+    form = "pool"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "single_owner"
+    memory_accounting = "zmalloc_tracked"
+    cow_impact = "low"
+    phases = ["within_limit", "evicting_async", "oom_exhausted"]
+    transitions = [
+        ael.Transition {
+            from = "within_limit"
+            to = "evicting_async"
+            via = [ref.component("keyspace").operation("perform_evictions")]
+            condition = "used memory exceeded maxmemory and eviction_time_limit_us expired; evictionTimeProc scheduled"
+        }
+        ael.Transition {
+            from = "evicting_async"
+            to = "within_limit"
+            via = [ref.component("keyspace").operation("perform_evictions")]
+            condition = "getMaxmemoryState returned C_OK after freeing sufficient memory (EVICT_OK)"
+        }
+        ael.Transition {
+            from = "within_limit"
+            to = "oom_exhausted"
+            via = [ref.component("keyspace").operation("perform_evictions")]
+            condition = "over maxmemory under noeviction or no evictable keys left even after brief BIO_LAZY_FREE wait (EVICT_FAIL)"
+        }
+        ael.Transition {
+            from = "evicting_async"
+            to = "oom_exhausted"
+            via = [ref.component("keyspace").operation("perform_evictions")]
+            condition = "background evictionTimeProc exhausted evictable keys while still over maxmemory (EVICT_FAIL)"
+        }
+        ael.Transition {
+            from = "oom_exhausted"
+            to = "within_limit"
+            via = [ref.component("keyspace").operation("perform_evictions")]
+            condition = "memory dropped below maxmemory via DEL, expiration, BIO lazyfree completion, or CONFIG SET maxmemory"
+        }
+    ]
+    title = "Eviction candidate pool and timer state (EvictionPoolLRU, isEvictionProcRunning)"
+    statement = "Holds the 16-slot sorted eviction candidate pool populated across DBs and tracks whether an incremental evictionTimeProc timer is active."
+    preserves = [ref.invariant("eviction_bounded_and_replica_safe")]
+}
+
+ext.RedisState(ref.component("keyspace"), "lazyfree_pending_counters") {
+    form = "model"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "atomic"
+    memory_accounting = "zmalloc_tracked"
+    cow_impact = "low"
+    title = "Atomic BIO lazyfree pending and reclaimed counters (lazyfree_objects, lazyfreed_objects)"
+    statement = "Lock-free atomic counters incremented by the main thread on BIO_LAZY_FREE submission and updated by the BIO worker as deferred object/DB/index frees complete."
+}
+
+ext.RedisOp(ref.component("keyspace"), "lookup_and_lazy_expire") {
+    interface = ref.interface("keyspace_db_api")
+    exec_context = "main_thread"
+    title = "Look up key, enforce lazy TTL expiration, and update LRU/LFU safely"
+    statement = "Finds a key in db->dict, invokes expireIfNeeded (deleting and propagating expired keys on primaries or writable-replica LOOKUP_WRITE while only hiding expired keys on replica reads), updates robj LRU/LFU only when no fork child is active and LOOKUP_NOTOUCH is unset, and fires keymiss notifications."
+    reads = [ref.component("keyspace").state("db_keyspace_tables")]
+    writes = [ref.component("keyspace").state("db_keyspace_tables")]
+    effects = { forbids = ["io", "blocking"] }
+    pre = ["LOOKUP_WRITE is passed only for CMD_WRITE or CMD_MODULE commands (asserted in lookupKey)."]
+    preserves = [
+        ref.invariant("robj_refcount_and_cow_lru_safety")
+        ref.invariant("replica_expiry_master_driven_unless_writable")
+    ]
+}
+
+ext.RedisOp(ref.component("keyspace"), "manage_robj_lifecycle") {
+    interface = ref.interface("keyspace_db_api")
+    exec_context = "main_or_fork_child"
+    cow_safe = True
+    title = "Create, refcount, dismiss, and destroy typed robj values"
+    statement = "Allocates robj values (packing <= 44-byte strings into single-chunk 64-byte EMBSTR allocations and reusing immutable shared small integers), updates reference counts safely, frees type-specific encodings when refcount hits 1, and dismisses cold pages via MADV_DONTNEED in fork children."
+    calls = [
+        ref.component("platform").operation("alloc_tracked")
+        ref.component("platform").operation("free_tracked")
+    ]
+    effects = { has = ["allocates"], forbids = ["io", "blocking"] }
+    preserves = [ref.invariant("robj_refcount_and_cow_lru_safety")]
+}
+
+ext.RedisOp(ref.component("keyspace"), "active_expire_cycle") {
+    interface = ref.interface("keyspace_db_api")
+    exec_context = "main_thread"
+    title = "Sweep expired keys incrementally on primary and writable-replica shadow tables"
+    statement = "Runs time-bounded slow (serverCron) and fast (beforeSleep) probabilistic bucket sweeps over db->expires scaled by active-expire-effort, propagating synthesized DELs outside MULTI, and runs expireSlaveKeys() over slaveKeysWithExpire for writable replicas."
+    reads = [
+        ref.component("keyspace").state("db_keyspace_tables")
+        ref.component("keyspace").state("slave_expire_shadow")
+    ]
+    writes = [
+        ref.component("keyspace").state("db_keyspace_tables")
+        ref.component("keyspace").state("slave_expire_shadow")
+    ]
+    effects = { has = ["allocates"], forbids = ["io", "blocking"] }
+    pre = ["server.also_propagate.numops == 0 before entering cron sweep; returns immediately while clients are paused."]
+    preserves = [ref.invariant("replica_expiry_master_driven_unless_writable")]
+}
+
+ext.RedisOp(ref.component("keyspace"), "perform_evictions") {
+    interface = ref.interface("keyspace_db_api")
+    exec_context = "main_thread"
+    title = "Enforce maxmemory via sampled eviction pools and tenacity-bounded loops"
+    statement = "Evaluates getMaxmemoryState (excluding replica output and AOF buffers), populates the 16-entry EvictionPoolLRU or random samples across DBs, deletes keys synchronously or via dbAsyncDelete, emits evicted notifications and propagates DELs, schedules evictionTimeProc if tenacity expires, and briefly awaits BIO_LAZY_FREE before returning EVICT_FAIL."
+    calls = [ref.component("keyspace").operation("free_obj_async")]
+    reads = [
+        ref.component("keyspace").state("db_keyspace_tables")
+        ref.component("keyspace").state("eviction_cycle_state")
+    ]
+    writes = [
+        ref.component("keyspace").state("db_keyspace_tables")
+        ref.component("keyspace").state("eviction_cycle_state")
+    ]
+    effects = ["allocates", "blocking"]
+    errors = {
+        EVICT_FAIL = "Over maxmemory under noeviction or no evictable keys remain; caller rejects CMD_DENYOOM write commands with OOM."
+        EVICT_RUNNING = "Still over maxmemory when eviction_time_limit_us expired; incremental evictionTimeProc continues freeing."
+    }
+    preserves = [
+        ref.invariant("maxmemory_and_client_buffer_bounds_enforced")
+        ref.invariant("eviction_bounded_and_replica_safe")
+    ]
+}
+
+ext.RedisOp(ref.component("keyspace"), "free_obj_async") {
+    interface = ref.interface("keyspace_db_api")
+    exec_context = "main_thread"
+    handoff_to = "bio_worker"
+    handoff_channel = "bioCreateLazyFreeJob(lazyfreeFreeObject / lazyfreeFreeDatabase) -> BIO_LAZY_FREE queue + atomic lazyfree_objects"
+    title = "Offload large object and DB deallocations to BIO_LAZY_FREE"
+    statement = "Estimates free effort via lazyfreeGetFreeEffort; when effort exceeds LAZYFREE_THRESHOLD (64) and refcount == 1 (or on whole-DB swap in emptyDbAsync), increments atomic lazyfree_objects and submits the destructor to BIO_LAZY_FREE; smaller or shared objects free synchronously via decrRefCount."
+    calls = [ref.component("bio").operation("submit_job")]
+    writes = [ref.component("keyspace").state("lazyfree_pending_counters")]
+    effects = { has = ["allocates"], forbids = ["io", "blocking"] }
+    post = ["Unlinked objects are unreachable from db->dict before the BIO worker runs decrRefCount/dictRelease."]
+}
+
+ext.RedisOp(ref.component("keyspace"), "active_defrag_step") {
+    interface = ref.interface("keyspace_db_api")
+    exec_context = "main_thread"
+    title = "Incrementally relocate fragmented jemalloc allocations when no fork child runs"
+    statement = "Measures jemalloc active/allocated fragmentation, computes an adaptive CPU budget (active-defrag-cycle-min..max), incrementally scans db->dict and defrag_later big keys via dictScan, and reallocates hinted pointers via je_get_defrag_hint() + zmalloc_no_tcache() while immediately yielding if any fork child is active."
+    calls = [
+        ref.component("platform").operation("alloc_tracked")
+        ref.component("platform").operation("free_tracked")
+    ]
+    reads = [ref.component("keyspace").state("db_keyspace_tables")]
+    writes = [ref.component("keyspace").state("db_keyspace_tables")]
+    effects = { has = ["allocates"], forbids = ["io", "blocking"] }
+    when = [ael.ConfigGate { config = ref.component("keyspace").config("activedefrag"), any_of = ["yes"] }]
+    preserves = [ref.invariant("active_defrag_paused_during_fork")]
+}
+
+ael.Flow("maxmemory_eviction_and_lazyfree_pipeline") {
+    mode = "pipeline"
+    trigger = ref.component("keyspace").operation("perform_evictions")
+    title = "Maxmemory eviction and BIO lazy-reclamation pipeline"
+    statement = "Before executing CMD_DENYOOM writes over maxmemory, performEvictions selects victims from the sampled eviction pool, unlinks them from server.db, and when lazyfree-lazy-eviction=yes hands large values to BIO_LAZY_FREE so main-thread latency stays bounded."
+    steps = [
+        ael.Step(ref.component("keyspace").operation("perform_evictions")) {
+            action = "Sample candidate keys across DBs into EvictionPoolLRU, unlink selected victims, notify/propagate DELs, and cap latency by maxmemory-eviction-tenacity."
+        }
+        ael.Step(ref.component("keyspace").operation("free_obj_async")) {
+            action = "When lazyfree-lazy-eviction=yes and free effort > 64 with refcount == 1, increment lazyfree_objects and enqueue BIO_LAZY_FREE job."
+        }
+        ael.Step(ref.component("bio").operation("submit_job")) {
+            action = "Append lazyfreeFreeObject onto the dedicated BIO_LAZY_FREE FIFO worker queue."
+        }
     ]
     preserves = [
-        ref.invariant("replica_dataset_follows_master")
-        ref.invariant("paused_dataset_is_static")
-        ref.invariant("propagation_matches_execution")
-        ref.invariant("main_thread_owns_dataset")
+        ref.invariant("maxmemory_and_client_buffer_bounds_enforced")
+        ref.invariant("eviction_bounded_and_replica_safe")
     ]
+}
+
+ael.Decision("sampled_eviction_pool_over_global_lru_list") {
+    title = "Use 24-bit per-robj LRU/LFU metadata and a 16-slot sampled eviction pool"
+    statement = "Approximate LRU, LFU, and volatile-TTL eviction populate a 16-entry EvictionPoolLRU via maxmemory-samples random dict probes rather than maintaining an exact global doubly-linked eviction list."
+    rationale = "Avoids 16 bytes of prev/next pointers per key and avoids mutating global linked-list pointers on every read (which would destroy cache locality and amplify copy-on-write faults during forks) while matching near-exact LRU/LFU hit rates."
+    motivated_by = [ref.requirement("bounded_memory_keyspace_management"), ref.invariant("robj_refcount_and_cow_lru_safety")]
+    governs = [
+        ref.component("keyspace")
+        ref.component("keyspace").state("eviction_cycle_state")
+        ref.component("keyspace").operation("perform_evictions")
+    ]
+    rejected_alternatives = {
+        exact_global_lru_linked_list = "Adds two pointers per key, mutates shared list links on every read, and triggers severe COW page faults during background snapshots."
+    }
+}
+
+ael.Decision("thresholded_bio_lazyfree_reclamation") {
+    title = "Offload deletions to BIO_LAZY_FREE only above LAZYFREE_THRESHOLD (64) or on DB swap"
+    statement = "freeObjAsync checks lazyfreeGetFreeEffort > 64 and refcount == 1 before submitting to BIO_LAZY_FREE; smaller or shared objects free synchronously, while emptyDbAsync swaps whole dict pointers and hands the old tables to BIO."
+    rationale = "Small single-allocation objects cost more to lock, enqueue, and hand off across threads than to zfree immediately, whereas large collections or FLUSHDB ASYNC would otherwise block the single-threaded event loop for tens of milliseconds."
+    motivated_by = [ref.requirement("non_blocking_background_io"), ref.requirement("bounded_memory_keyspace_management")]
+    governs = [ref.component("keyspace").operation("free_obj_async")]
+    rejected_alternatives = {
+        offload_all_deletions_to_bio = "Mutex contention and per-key job allocation on every string deletion degrade throughput on small-key workloads."
+    }
 }
 
 impl.Bind(ref.component("keyspace")) {
     owns = [
-        impl.glob("src/db.c", purpose = "Sanctioned keyspace lookup and mutation path (dbAdd/setKey/dbDelete) coordinating WATCH invalidation, client tracking, and keyspace notifications.")
-        impl.glob("src/object.c", purpose = "robj allocation, encoding tags, LRU/LFU metadata, and refcounting.")
-        impl.glob("src/expire.c", purpose = "Master active TTL sampling (activeExpireCycle) and writable-replica local expiry (expireSlaveKeys).")
-        impl.glob("src/evict.c", purpose = "Sampled LRU/LFU/TTL maxmemory eviction pool and performEvictions loop.")
-        impl.glob("src/lazyfree.c", purpose = "Effort estimation and BIO_LAZY_FREE handoff for detached objects and dicts.")
-        impl.glob("src/defrag.c", purpose = "Incremental jemalloc active defragmentation (compiled only under HAVE_DEFRAG).")
+        impl.glob("src/db.c")
+        impl.glob("src/object.c")
+        impl.glob("src/expire.c")
+        impl.glob("src/evict.c")
+        impl.glob("src/lazyfree.c")
+        impl.glob("src/defrag.c")
+        impl.glob("src/notify.c")
     ]
 }
 
-# --- Config ----------------------------------------------------------------
-
-ext.RedisConfig(ref.component("keyspace"), "maxmemory_policy") {
-    title = "maxmemory-policy"
-    set_at = "dynamic"
-    runtime_mutable = True
-    values = ["volatile-lru", "volatile-lfu", "volatile-random", "volatile-ttl", "allkeys-lru", "allkeys-lfu", "allkeys-random", "noeviction"]
-    default = "noeviction"
-    statement = "Selects which keys performEvictions may remove once used memory exceeds maxmemory."
-}
-
-ext.RedisConfig(ref.component("keyspace"), "replica_ignore_maxmemory") {
-    title = "replica-ignore-maxmemory"
-    set_at = "dynamic"
-    runtime_mutable = True
-    values = ["yes", "no"]
-    default = "yes"
-    statement = "When yes, replicas never evict on their own and rely solely on the master's propagated DELs."
-}
-
-ext.RedisConfig(ref.component("keyspace"), "lazyfree_lazy_expire") {
-    title = "lazyfree-lazy-expire"
-    set_at = "dynamic"
-    runtime_mutable = True
-    values = ["no", "yes"]
-    default = "no"
-    statement = "Deletes expired keys via dbAsyncDelete (propagated as UNLINK) instead of freeing synchronously on main_loop."
-}
-
-# --- State -----------------------------------------------------------------
-
-ext.RedisState(ref.component("keyspace"), "keyspace") {
-    title = "In-memory database keyspace"
-    form = "store"
-    persistence = "memory"
-    access = "shared_write"
-    concurrency = "single_owner"
-    durability_stage = "volatile"
-    owner_executor = "main_loop"
-    statement = "server.db[]: per-database dict of keys to robj values plus parallel expires dict of absolute ms deadlines and replica-local slaveKeysWithExpire."
-    preserves = [ref.invariant("main_thread_owns_dataset"), ref.invariant("replica_dataset_follows_master")]
-}
-
-# --- Operations ------------------------------------------------------------
-
-ext.RedisOp(ref.component("keyspace"), "lookup_key") {
-    title = "Key lookup and lazy expire"
-    executor = "main_loop"
-    statement = "Looks up a key for read or write, lazily checking TTL expiration and updating LRU/LFU clocks and hit/miss counters."
-    reads = [ref.component("keyspace").state("keyspace")]
-    writes = [ref.component("keyspace").state("keyspace")]
-    calls = [ref.component("keyspace").operation("delete_expired")]
-    pre = ["Called on main_loop (or under module GIL) with valid redisDb and key robj."]
-    post = ["Returns live robj or NULL if absent/expired; on a master an expired key is deleted and propagated before returning NULL."]
-    preserves = [ref.invariant("replica_dataset_follows_master"), ref.invariant("paused_dataset_is_static")]
-}
-
-impl.Bind(ref.component("keyspace").operation("lookup_key")) {
+impl.Bind(ref.interface("keyspace_db_api")) {
     code = [
-        impl.symbol("lookupKey", file = "src/db.c", purpose = "Fetches key robj and updates LRU/LFU access metadata.")
-        impl.symbol("expireIfNeeded", file = "src/db.c", purpose = "Lazily checks TTL: deletes and propagates on masters, hides without deleting on replicas unless force_delete_expired, and skips expiry while applying the master stream or while clients are paused.")
-        impl.symbol("lookupKeyRead", file = "src/db.c", purpose = "Read-path lookup checking expireIfNeeded and updating keyspace hit/miss stats.")
-        impl.symbol("lookupKeyWrite", file = "src/db.c", purpose = "Write-path lookup checking expireIfNeeded with write-side expiry flags.")
+        impl.symbol("setKey", file = "src/db.c")
+        impl.symbol("notifyKeyspaceEvent", file = "src/notify.c")
     ]
-    verified_by = [impl.file("tests/unit/expire.tcl"), impl.file("tests/unit/pause.tcl")]
 }
 
-ext.RedisOp(ref.component("keyspace"), "mutate_key") {
-    title = "Keyspace mutation and signaling"
-    executor = "main_loop"
-    statement = "Adds, overwrites, or deletes a key and notifies WATCH clients, client-side caching tracking, and keyspace event subscribers."
-    writes = [ref.component("keyspace").state("keyspace")]
-    calls = [ref.component("keyspace").operation("lazy_free")]
-    pre = ["Called on main_loop (or under module GIL); dbAdd requires key not already present."]
-    post = ["Keyspace dict updated, server.dirty incremented by caller, and WATCH/tracking notified."]
-    preserves = [ref.invariant("main_thread_owns_dataset"), ref.invariant("watched_key_aborts_exec")]
+impl.Bind(ref.component("keyspace").state("db_keyspace_tables")) {
+    code = [impl.symbol("dbAdd", file = "src/db.c")]
 }
 
-impl.Bind(ref.component("keyspace").operation("mutate_key")) {
+impl.Bind(ref.component("keyspace").state("slave_expire_shadow")) {
+    code = [impl.symbol("slaveKeysWithExpire", file = "src/expire.c")]
+}
+
+impl.Bind(ref.component("keyspace").state("eviction_cycle_state")) {
+    code = [impl.symbol("evictionPoolPopulate", file = "src/evict.c")]
+}
+
+impl.Bind(ref.component("keyspace").state("lazyfree_pending_counters")) {
+    code = [impl.symbol("lazyfree_objects", file = "src/lazyfree.c")]
+}
+
+impl.Bind(ref.component("keyspace").operation("lookup_and_lazy_expire")) {
     code = [
-        impl.symbol("dbAdd", file = "src/db.c", purpose = "Inserts a new key into db->dict and cluster slot map.")
-        impl.symbol("setKey", file = "src/db.c", purpose = "Adds or overwrites a key and invokes signalModifiedKey for WATCH and tracking.")
-        impl.symbol("dbDelete", file = "src/db.c", purpose = "Unlinks a key from db->dict/expires, selecting sync or async lazy-free per config.")
-        impl.symbol("signalModifiedKey", file = "src/db.c", purpose = "Triggers touchWatchedKey (WATCH CAS) and trackingInvalidateKey on every keyspace mutation.")
+        impl.symbol("lookupKey", file = "src/db.c")
+        impl.symbol("notifyKeyspaceEvent", file = "src/notify.c")
     ]
-    verified_by = [impl.file("tests/unit/keyspace.tcl")]
-}
-
-ext.RedisOp(ref.component("keyspace"), "delete_expired") {
-    title = "Delete and propagate expired key"
-    executor = "main_loop"
-    statement = "Removes an expired key on the master, fires the expired keyspace event, and queues DEL (or UNLINK) for AOF and replica propagation."
-    writes = [ref.component("keyspace").state("keyspace")]
-    calls = [ref.component("server").operation("propagate_pending"), ref.component("keyspace").operation("lazy_free")]
-    pre = ["Node is master (or writable replica deleting its own key), clients are not paused, and key deadline <= now."]
-    post = ["Key is unlinked from keyspace, expired keyspace event fires, and DEL/UNLINK is queued in also_propagate in the same iteration."]
-    preserves = [ref.invariant("propagation_matches_execution"), ref.invariant("replica_dataset_follows_master")]
-}
-
-impl.Bind(ref.component("keyspace").operation("delete_expired")) {
-    code = [impl.symbol("deleteExpiredKeyAndPropagate", file = "src/db.c"), impl.symbol("propagateDeletion", file = "src/db.c")]
-    verified_by = [impl.file("tests/unit/expire.tcl")]
-}
-
-ext.RedisOp(ref.component("keyspace"), "active_expire") {
-    title = "Active TTL sampling cycle"
-    executor = "main_loop"
-    statement = "Samples keys with TTLs per database and deletes expired ones within a bounded CPU budget (slow in serverCron, fast in beforeSleep)."
-    writes = [ref.component("keyspace").state("keyspace")]
-    calls = [ref.component("keyspace").operation("delete_expired")]
-    pre = ["server.masterhost == NULL (for activeExpireCycle) and clients are not paused for writes."]
-    post = ["Deletes sampled expired keys within CPU time limit and propagates every deletion."]
-    preserves = [ref.invariant("replica_dataset_follows_master"), ref.invariant("paused_dataset_is_static")]
-}
-
-impl.Bind(ref.component("keyspace").operation("active_expire")) {
-    code = [
-        impl.symbol("activeExpireCycle", file = "src/expire.c", purpose = "Master-only (masterhost == NULL) time-bounded TTL sampling cycle propagating every deletion.")
-        impl.symbol("expireSlaveKeys", file = "src/expire.c", purpose = "Writable-replica cleanup strictly over locally created slaveKeysWithExpire without touching master-owned keys.")
+    verified_by = [
+        impl.file("tests/unit/keyspace.tcl", purpose = "Exercises DB lookup, RENAME, COPY, SWAPDB, DEL, and generic keyspace operations.")
+        impl.file("tests/unit/expire.tcl", purpose = "Verifies lazy TTL expiration on access and extended EXPIRE NX/XX/GT/LT flags.")
+        impl.file("tests/integration/replication-3.tcl", purpose = "Verifies replicas hide expired keys on reads without premature local deletion.")
+        impl.file("tests/unit/pubsub.tcl", purpose = "Verifies __keyspace__ and __keyevent__ Pub/Sub notification delivery.")
+        impl.file("tests/unit/moduleapi/keyspace_events.tcl", purpose = "Verifies module keyspace notification callbacks.")
     ]
-    verified_by = [impl.file("tests/unit/expire.tcl")]
 }
 
-ext.RedisOp(ref.component("keyspace"), "perform_evictions") {
-    title = "Maxmemory eviction loop"
-    executor = "main_loop"
-    statement = "Evicts keys selected by maxmemory-policy until effective memory (used minus replica and AOF buffers) drops below maxmemory."
-    writes = [ref.component("keyspace").state("keyspace")]
-    calls = [ref.component("keyspace").operation("delete_expired")]
-    when = [ael.ConfigGate { config = ref.component("keyspace").config("maxmemory_policy"), any_of = ["volatile-lru", "volatile-lfu", "volatile-random", "volatile-ttl", "allkeys-lru", "allkeys-lfu", "allkeys-random"] }]
-    pre = ["maxmemory > 0, isSafeToPerformEvictions() is true, and also_propagate is empty."]
-    post = ["Returns EVICT_OK once memory is below maxmemory, EVICT_RUNNING if deferred to timer, or EVICT_FAIL if no victim exists."]
-    errors = {
-        EVICT_FAIL = "Nothing evictable (noeviction or no volatile keys): processCommand rejects DENYOOM commands with -OOM."
-    }
-    preserves = [ref.invariant("replica_dataset_follows_master"), ref.invariant("paused_dataset_is_static"), ref.invariant("propagation_matches_execution")]
+impl.Bind(ref.component("keyspace").operation("manage_robj_lifecycle")) {
+    code = [impl.symbol("decrRefCount", file = "src/object.c")]
+    verified_by = [
+        impl.file("tests/unit/keyspace.tcl", purpose = "Exercises object encodings, refcount-safe operations, and OBJECT/MEMORY introspection.")
+        impl.file("tests/unit/introspection-2.tcl", purpose = "Verifies TOUCH vs TTL/TYPE/EXISTS LRU/LFU access-time semantics.")
+        impl.file("tests/integration/dismiss-mem.tcl", purpose = "Exercises dismissObject page release on large objects in fork children.")
+    ]
+}
+
+impl.Bind(ref.component("keyspace").operation("active_expire_cycle")) {
+    code = [impl.symbol("activeExpireCycle", file = "src/expire.c")]
+    verified_by = [
+        impl.file("tests/unit/expire.tcl", purpose = "Tests active expiration convergence, active-expire-effort, and TTL precision.")
+        impl.file("tests/integration/replication-3.tcl", purpose = "Verifies writable replicas reclaim local keys tracked in slaveKeysWithExpire.")
+    ]
 }
 
 impl.Bind(ref.component("keyspace").operation("perform_evictions")) {
-    code = [
-        impl.symbol("performEvictions", file = "src/evict.c", purpose = "Evicts sampled victims within a time budget, deferring remaining work to an eviction timer (EVICT_RUNNING) if the budget expires.")
-        impl.symbol("isSafeToPerformEvictions", file = "src/evict.c", purpose = "Skips evictions during script timeout, loading, replica-ignore-maxmemory=yes, client pause, or non-empty also_propagate.")
+    code = [impl.symbol("performEvictions", file = "src/evict.c")]
+    verified_by = [
+        impl.file("tests/unit/maxmemory.tcl", purpose = "Tests all maxmemory-policy modes, sampled LRU/LFU accuracy, tenacity bounds, and OOM rejection.")
+        impl.file("tests/unit/lazyfree.tcl", purpose = "Tests lazyfree-lazy-eviction BIO reclamation under maxmemory.")
     ]
-    verified_by = [impl.file("tests/unit/maxmemory.tcl")]
 }
 
-ext.RedisOp(ref.component("keyspace"), "lazy_free") {
-    title = "Async unlinked object free"
-    executor = "bio"
-    handoff_from = "main_loop"
-    statement = "Frees large unreferenced values on the BIO_LAZY_FREE thread and small or shared objects synchronously on main_loop."
-    calls = [ref.component("background_jobs").operation("submit_job")]
-    pre = ["Object or emptied dict has already been unlinked from server.db[] on main_loop."]
-    post = ["Small/shared values freed inline; large detached values handed off to BIO_LAZY_FREE."]
-    preserves = [ref.invariant("main_thread_owns_dataset")]
-}
-
-impl.Bind(ref.component("keyspace").operation("lazy_free")) {
-    code = [
-        impl.symbol("freeObjAsync", file = "src/lazyfree.c", purpose = "Enqueues detached objects with refcount == 1 and effort > LAZYFREE_THRESHOLD (64) to BIO_LAZY_FREE; frees smaller or shared objects inline.")
-        impl.symbol("emptyDbAsync", file = "src/lazyfree.c", purpose = "Detaches database dicts on main_loop and hands disposal to BIO_LAZY_FREE.")
-        impl.symbol("lazyfreeGetFreeEffort", file = "src/lazyfree.c", purpose = "Estimates allocation free work to decide whether an unlinked object exceeds LAZYFREE_THRESHOLD (64).")
+impl.Bind(ref.component("keyspace").operation("free_obj_async")) {
+    code = [impl.symbol("freeObjAsync", file = "src/lazyfree.c")]
+    verified_by = [
+        impl.file("tests/unit/lazyfree.tcl", purpose = "Verifies UNLINK, FLUSHDB ASYNC, and lazyfree threshold offloading to BIO_LAZY_FREE.")
+        impl.file("tests/unit/moduleapi/test_lazyfree.tcl", purpose = "Verifies module free_effort estimation and BIO_LAZY_FREE reclamation.")
     ]
-    verified_by = [impl.file("tests/unit/lazyfree.tcl")]
 }
 
-ext.RedisOp(ref.component("keyspace"), "active_defrag") {
-    title = "Incremental active defrag"
-    executor = "main_loop"
-    statement = "Incrementally reallocates fragmented values and dict entries using jemalloc allocator hints within a CPU budget."
-    writes = [ref.component("keyspace").state("keyspace")]
-    pre = ["activedefrag=yes, HAVE_DEFRAG enabled, and !hasActiveChildProcess()."]
-    post = ["Reallocates fragmented allocations in place without altering logical keyspace contents."]
-    effects = { has = ["allocates"] }
+impl.Bind(ref.component("keyspace").operation("active_defrag_step")) {
+    code = [impl.symbol("computeDefragCycles", file = "src/defrag.c")]
+    verified_by = [
+        impl.file("tests/unit/memefficiency.tcl", purpose = "Exercises activedefrag fragmentation reduction and fork-pause behavior.")
+        impl.file("tests/unit/moduleapi/defrag.tcl", purpose = "Verifies active defragmentation callbacks for module data types.")
+    ]
 }
 
-impl.Bind(ref.component("keyspace").operation("active_defrag")) {
-    code = [impl.file("src/defrag.c", purpose = "Compiled only under HAVE_DEFRAG (jemalloc), otherwise an empty stub; suppressed while any fork child is active to avoid COW spikes.")]
-    verified_by = [impl.file("tests/unit/memefficiency.tcl")]
+impl.Bind(ref.invariant("robj_refcount_and_cow_lru_safety")) {
+    verified_by = [
+        impl.file("tests/unit/keyspace.tcl", purpose = "Exercises robj creation, sharing, and deletion across Redis data types.")
+        impl.file("tests/unit/introspection-2.tcl", purpose = "Verifies LOOKUP_NOTOUCH preserves LRU/LFU metadata.")
+    ]
 }
 
-# --- Decisions -------------------------------------------------------------
+impl.Bind(ref.invariant("replica_expiry_master_driven_unless_writable")) {
+    verified_by = [
+        impl.file("tests/unit/expire.tcl", purpose = "Verifies primary active and lazy expiration semantics.")
+        impl.file("tests/integration/replication-3.tcl", purpose = "Verifies master-driven replica expiry and writable-replica slaveKeysWithExpire eviction.")
+    ]
+}
 
-ael.Decision("approximated_lru_eviction") {
-    title = "Sampled LRU/LFU eviction pool"
-    statement = "Pick eviction victims by sampling maxmemory-samples keys into a small pool using a 24-bit LRU clock or LFU counter in each robj."
-    rationale = "Avoids 16-byte per-key doubly-linked-list pointers and access-path list mutations at the cost of approximate rather than exact global LRU order."
-    governs = [ref.component("keyspace"), ref.component("keyspace").operation("perform_evictions")]
-    rejected_alternatives = {
-        exact_lru_list = "A global doubly-linked list across all keys costs 16 bytes per key and mutates shared pointers on every read."
-        random_only = "Pure random eviction ignores recency and frequency; kept only as the *-random policies."
-    }
+impl.Bind(ref.invariant("eviction_bounded_and_replica_safe")) {
+    verified_by = [
+        impl.file("tests/unit/maxmemory.tcl", purpose = "Exercises maxmemory eviction policies, replica-ignore-maxmemory, and OOM rejection.")
+        impl.file("tests/unit/lazyfree.tcl", purpose = "Verifies BIO_LAZY_FREE coordination under lazy eviction.")
+    ]
+}
+
+impl.Bind(ref.invariant("active_defrag_paused_during_fork")) {
+    verified_by = [
+        impl.file("tests/unit/memefficiency.tcl", purpose = "Exercises active defragmentation cycles with persistence enabled.")
+        impl.file("tests/unit/moduleapi/defrag.tcl", purpose = "Verifies incremental defragmentation callbacks.")
+    ]
 }

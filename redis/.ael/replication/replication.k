@@ -4,355 +4,463 @@ import ael.ref
 import ext
 
 ael.Component("replication") {
-    title = "PSYNC2 replication"
-    runtime = "main_loop (master and replica), with RDB transfer via forked_child or diskless socket pipe"
-    statement = "Owns master/replica roles, PSYNC2 dual-replid negotiation, the shared replication buffer and backlog, full and partial resync, WAIT, and FAILOVER."
-    implements = [ref.interface("replication_stream")]
-    consumes = [ref.interface("rdb_format")]
-    uses = [
-        ael.Use(ref.component("persistence")) { purpose = "BGSAVE for full sync (disk or diskless) and RDB load on the replica." }
-        ael.Use(ref.component("networking")) { purpose = "Replica and master links are ordinary clients with CLIENT_SLAVE / CLIENT_MASTER flags." }
-        ael.Use(ref.component("keyspace")) { purpose = "Empties or swaps databases before loading a full sync payload." }
-        ael.Use(ref.component("server")) { purpose = "processCommand for the master stream and propagation feed." }
-        ael.Use(ref.component("event_loop")) { purpose = "Non-blocking connect/handshake handlers and RDB pipe readers." }
-        ael.Use(ref.component("libs")) { purpose = "rax index over buffer blocks, sds, adlist." }
-    ]
-    satisfies = [ref.requirement("async_replication")]
+    runtime = "in_process_c_module"
+    title = "Primary-replica streaming replication and PSYNC2 (replication)"
+    statement = "Implements Redis primary and replica state machines, shared refcounted replication backlog buffering, PSYNC2 dual-replid partial resynchronization, disk and diskless full sync handshakes, replica offset ACKs, WAIT barriers, and coordinated FAILOVER."
+    implements = [ref.interface("psync2_replication_protocol")]
+    consumes = [ref.interface("bio_job_queue_api"), ref.interface("rdb_binary_format")]
+    satisfies = [ref.requirement("primary_replica_streaming_replication")]
     preserves = [
-        ref.invariant("propagation_matches_execution")
-        ref.invariant("replica_dataset_follows_master")
-        ref.invariant("single_snapshot_child")
-        ref.invariant("paused_dataset_is_static")
+        ref.invariant("replica_and_aof_receive_deterministic_effects")
+        ref.invariant("psync2_dual_replid_offset_bound")
+        ref.invariant("repl_buffer_shared_refcount_safety")
+        ref.invariant("diskless_swapdb_atomic_rollback")
+        ref.invariant("wait_and_min_replicas_write_gate")
+    ]
+    uses = [
+        ael.Use(ref.component("server")) {
+            purpose = "Reads server replication config/state, streams commands to replica clients, and coordinates fork children via server.h."
+        }
+        ael.Use(ref.component("bio")) {
+            via = [ref.interface("bio_job_queue_api")]
+            purpose = "Offloads closing superseded replication temp files to BIO_CLOSE_FILE."
+        }
+        ael.Use(ref.component("rdb")) {
+            via = [ref.interface("rdb_binary_format")]
+            purpose = "Generates disk or diskless RDB snapshots for full resync and decodes incoming snapshots on replicas."
+        }
+        ael.Use(ref.component("cluster")) {
+            purpose = "Coordinates replica failover state and cluster epoch updates via cluster.h."
+        }
+        ael.Use(ref.component("scripting")) {
+            purpose = "Resets and swaps Redis Functions state cleanly when loading a primary snapshot during full resync via functions.h."
+        }
+    ]
+    forbids = [
+        ael.Forbid(ref.component("cli_tools")) {
+            reason = "Replication engine never depends on standalone CLI binaries."
+        }
+        ael.Forbid(ref.component("dev_utils")) {
+            reason = "Replication engine never depends on offline utilities."
+        }
+        ael.Forbid(ref.component("example_modules")) {
+            reason = "Replication engine never depends on external sample modules."
+        }
+        ael.Forbid(ref.component("sentinel")) {
+            reason = "Core primary-replica protocol stays decoupled from Sentinel external monitoring."
+        }
+        ael.Forbid(ref.component("check_rdb")) {
+            reason = "Replication never invokes offline RDB checker CLI."
+        }
+        ael.Forbid(ref.component("check_aof")) {
+            reason = "Replication never invokes offline AOF repair CLI."
+        }
     ]
 }
 
-impl.Bind(ref.component("replication")) {
-    owns = [impl.glob("src/replication.c", purpose = "PSYNC2 master/replica state machine, shared refcounted replBufBlock backlog, full/partial resync, WAIT, and FAILOVER.")]
-}
-
-# --- Config ----------------------------------------------------------------
-
-ext.RedisConfig(ref.component("replication"), "replica_read_only") {
-    title = "replica-read-only"
-    set_at = "dynamic"
-    runtime_mutable = True
-    values = ["yes", "no"]
-    default = "yes"
-    statement = "Replicas reject write commands from normal clients with -READONLY."
+ext.WireFormat("psync2_replication_protocol") {
+    protocol_version = "PSYNC2 (RESP2 handshake + RDB bulk or $EOF:<40-hex> diskless frame + streaming RESP)"
+    framing = "resp"
+    auth_boundary = "Replicas authenticate with masteruser/masterauth via AUTH before REPLCONF and PSYNC; once online, the primary streams deterministic write commands without per-command client replies."
+    compatibility = "Backward-compatible with PSYNC1 full-resync fallback; replicas advertise capa eof and capa psync2 via REPLCONF."
+    title = "PSYNC2 primary-replica wire protocol"
+    statement = "Stateful replication handshake and streaming protocol supporting dual-replid partial resync (+CONTINUE), disk or EOF-delimited diskless RDB full sync (+FULLRESYNC), and periodic REPLCONF ACK offset reports."
+    preserves = [ref.invariant("psync2_dual_replid_offset_bound"), ref.invariant("replica_and_aof_receive_deterministic_effects")]
 }
 
 ext.RedisConfig(ref.component("replication"), "repl_diskless_sync") {
-    title = "repl-diskless-sync"
+    config_name = "repl-diskless-sync"
+    mutable_flags = "dynamic"
     set_at = "dynamic"
-    runtime_mutable = True
-    values = ["no", "yes"]
+    values = ["yes", "no"]
     default = "no"
-    statement = "Full sync streams the RDB from the fork child directly to replica sockets instead of writing to disk first."
+    title = "Diskless primary RDB streaming (repl-diskless-sync)"
+    statement = "Streams full-resync RDB snapshots directly from a fork child through a parent pipe with $EOF:<40-hex> framing instead of writing dump.rdb to disk."
+}
+
+ext.RedisConfig(ref.component("replication"), "repl_diskless_load") {
+    config_name = "repl-diskless-load"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    values = ["disabled", "on-empty-db", "swapdb"]
+    default = "disabled"
+    title = "Replica diskless RDB load mode (repl-diskless-load)"
+    statement = "Controls whether replicas stage incoming RDB snapshots to a temp disk file (disabled), load directly from socket when empty (on-empty-db), or load into an isolated tempDb before swapping (swapdb)."
+}
+
+ext.RedisConfig(ref.component("replication"), "repl_backlog_size") {
+    config_name = "repl-backlog-size"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    default = "1mb"
+    title = "Replication backlog retention size (repl-backlog-size)"
+    statement = "Minimum byte history retained in shared repl_buffer_blocks so briefly disconnected replicas can resume via PSYNC2 partial resync."
 }
 
 ext.RedisConfig(ref.component("replication"), "min_replicas_to_write") {
-    title = "min-replicas-to-write"
+    config_name = "min-replicas-to-write"
+    mutable_flags = "dynamic"
     set_at = "dynamic"
-    runtime_mutable = True
-    values = ["0", "1+"]
     default = "0"
-    statement = "Masters reject writes with -NOREPLICAS when fewer replicas than this acked within min-replicas-max-lag seconds."
+    title = "Minimum healthy replicas required for primary writes (min-replicas-to-write)"
+    statement = "When > 0, rejects primary write commands if fewer than N online replicas have sent REPLCONF ACK within min-replicas-max-lag seconds."
 }
 
-# --- State -----------------------------------------------------------------
-
-ext.RedisState(ref.component("replication"), "replication_identity") {
-    title = "Dual replication identity"
-    form = "model"
-    persistence = "disk"
-    access = "shared_read"
-    concurrency = "single_owner"
-    durability_stage = "media"
-    owner_executor = "main_loop"
-    statement = "server.replid, server.replid2, server.second_replid_offset, and server.master_repl_offset naming this node's replication history."
-    description = "Persisted as RDB aux fields (repl-id, repl-offset) so restarts preserve PSYNC2 eligibility."
-    preserves = [ref.invariant("propagation_matches_execution")]
+ext.RedisConfig(ref.component("replication"), "masterauth") {
+    config_name = "masterauth"
+    mutable_flags = "sensitive"
+    set_at = "dynamic"
+    security_note = "Marked SENSITIVE_CONFIG in config.c so CONFIG GET redacts the primary credential; transmitted during replica AUTH handshake alongside optional masteruser and should be protected by TLS on untrusted networks."
+    title = "Primary authentication password (masterauth)"
+    statement = "Password presented by a replica during the replication handshake before issuing REPLCONF and PSYNC."
 }
 
-ext.RedisState(ref.component("replication"), "backlog") {
-    title = "Shared replication backlog"
+ael.Invariant("psync2_dual_replid_offset_bound") {
+    category = "safety"
+    title = "PSYNC2 partial resync enforces replid/replid2 and second_replid_offset bounds"
+    statement = "masterTryPartialResynchronization accepts +CONTINUE only when the requested replid matches server.replid, or matches server.replid2 with psync_offset <= server.second_replid_offset, and the offset lies inside [repl_backlog->offset, repl_backlog->offset + histlen]; otherwise it forces +FULLRESYNC."
+    scope = [ref.component("replication")]
+}
+
+ael.Invariant("repl_buffer_shared_refcount_safety") {
+    category = "safety"
+    title = "Shared replication buffer blocks stay live until every replica and backlog releases them"
+    statement = "Primary writes append once into global server.repl_buffer_blocks chunks reference-counted across repl_backlog and each replica cursor; incrementalTrimReplicationBacklog only frees head blocks once refcount reaches 0."
+    scope = [ref.component("replication")]
+}
+
+ael.Invariant("diskless_swapdb_atomic_rollback") {
+    category = "safety"
+    title = "Diskless swapdb full sync preserves live DB on stream error and swaps only on full load"
+    statement = "When repl-diskless-load=swapdb, readSyncBulkPayload decodes the socket RDB into an isolated tempDb and temp_functions_lib_ctx while serving reads from the live DB; any decode/EOF error discards tempDb without touching live data, and swapMainDbWithTempDb runs only after full load succeeds."
+    scope = [ref.component("replication")]
+    when = [ael.ConfigGate { config = ref.component("replication").config("repl_diskless_load"), any_of = ["swapdb"] }]
+}
+
+ael.Invariant("wait_and_min_replicas_write_gate") {
+    category = "consistency"
+    title = "WAIT blocks until offset ACKs arrive and min-replicas-to-write gates primary writes"
+    statement = "WAIT blocks clients until replicationCountAcksByOffset(c->woff) >= numreplicas or timeout expires (triggering REPLCONF GETACK *), and refreshGoodSlavesCount updates repl_good_slaves_count to reject writes when fewer than min-replicas-to-write replicas ACK within min-replicas-max-lag."
+    scope = [ref.component("replication")]
+}
+
+ext.RedisState(ref.component("replication"), "repl_buffer_backlog") {
     form = "log"
     persistence = "memory"
     access = "owner_only"
-    concurrency = "append_only"
-    durability_stage = "replicated"
-    owner_executor = "main_loop"
-    derived_from = ref.component("keyspace").state("keyspace")
-    consistency = "eventual: ordered byte stream of propagated master mutations retained over [repl_backlog->offset, repl_backlog->offset + histlen]"
-    statement = "Circular replication history (repl-backlog-size) built from shared refcounted replBufBlock nodes indexed by offset in a rax."
-    description = "Trimmed incrementally in beforeSleep; blocks pinned by a lagging replica stay live until that replica advances or is disconnected by client-output-buffer-limit."
+    concurrency = "single_owner"
+    memory_accounting = "client_buffer"
+    cow_impact = "high_write_amplification"
+    fork_isolation_note = "Active write streams continuously append new replBufBlock chunks during BGSAVE/BGREWRITEAOF; sharing one refcounted block list across repl_backlog and all replicas avoids N-way copy amplification while bounding retention by repl-backlog-size and replica client-output-buffer-limit."
+    phases = ["absent", "active", "trimming"]
+    transitions = [
+        ael.Transition {
+            from = "absent"
+            to = "active"
+            via = [ref.component("replication").operation("feed_replication_buffer"), ref.component("replication").operation("try_partial_resync")]
+            condition = "first replica attached or backlog allocated via createReplicationBacklog"
+        }
+        ael.Transition {
+            from = "active"
+            to = "trimming"
+            via = [ref.component("replication").operation("feed_replication_buffer")]
+            condition = "histlen exceeded repl_backlog_size and unreferenced head blocks queued for incremental trim"
+        }
+        ael.Transition {
+            from = "trimming"
+            to = "active"
+            via = [ref.component("replication").operation("feed_replication_buffer")]
+            condition = "incrementalTrimReplicationBacklog reclaimed zero-refcount head blocks"
+        }
+        ael.Transition {
+            from = "active"
+            to = "absent"
+            via = [ref.component("replication").operation("load_sync_bulk_payload")]
+            condition = "freeReplicationBacklog freed blocks after repl-backlog-ttl expiry or full resync from new primary"
+        }
+    ]
+    title = "Shared refcounted replication buffer and backlog (server.repl_buffer_blocks)"
+    statement = "Single linked list of reference-counted replBufBlock chunks feeding both the PSYNC2 backlog index and all online or BGSAVE-waiting replicas."
+    preserves = [ref.invariant("repl_buffer_shared_refcount_safety"), ref.invariant("psync2_dual_replid_offset_bound")]
 }
 
-ext.RedisState(ref.component("replication"), "replica_link") {
-    title = "Replica sync state machine"
+ext.RedisState(ref.component("replication"), "replica_sync_state") {
     form = "model"
     persistence = "memory"
     access = "owner_only"
     concurrency = "single_owner"
-    durability_stage = "volatile"
-    owner_executor = "main_loop"
-    phases = ["none", "connect", "connecting", "handshake", "transfer", "connected"]
+    memory_accounting = "zmalloc_tracked"
+    phases = ["none", "handshaking", "transferring_rdb", "connected", "failing_over"]
     transitions = [
-        ael.Transition { from = "none", to = "connect", via = [ref.component("replication").operation("set_master")], condition = "REPLICAOF host port" }
-        ael.Transition { from = "connect", to = "connecting", via = [ref.component("replication").operation("replication_cron")] }
-        ael.Transition { from = "connecting", to = "handshake", via = [ref.component("replication").operation("replica_sync")], condition = "socket connected" }
-        ael.Transition { from = "handshake", to = "transfer", via = [ref.component("replication").operation("replica_sync")], condition = "+FULLRESYNC" }
-        ael.Transition { from = "handshake", to = "connected", via = [ref.component("replication").operation("replica_sync")], condition = "+CONTINUE (partial resync)" }
-        ael.Transition { from = "transfer", to = "connected", via = [ref.component("replication").operation("replica_sync")], condition = "RDB fully loaded" }
-        ael.Transition { from = "transfer", to = "connect", via = [ref.component("replication").operation("replication_cron")], condition = "transfer timeout or load error" }
-        ael.Transition { from = "handshake", to = "connect", via = [ref.component("replication").operation("replication_cron")], condition = "handshake timeout or error" }
-        ael.Transition { from = "connected", to = "connect", via = [ref.component("replication").operation("cache_master")], condition = "master link lost; master cached for PSYNC" }
-        ael.Transition { from = "connected", to = "none", via = [ref.component("replication").operation("unset_master")], condition = "REPLICAOF NO ONE / failover promotion" }
+        ael.Transition {
+            from = "none"
+            to = "handshaking"
+            via = [ref.component("replication").operation("try_partial_resync")]
+            condition = "REPLICAOF configured primary; connectWithMaster initiated PING/AUTH/REPLCONF/PSYNC handshake"
+        }
+        ael.Transition {
+            from = "handshaking"
+            to = "connected"
+            via = [ref.component("replication").operation("try_partial_resync")]
+            condition = "primary accepted PSYNC2 +CONTINUE and resurrected cached master client"
+        }
+        ael.Transition {
+            from = "handshaking"
+            to = "transferring_rdb"
+            via = [ref.component("replication").operation("handoff_bgsave_to_replicas")]
+            condition = "primary replied +FULLRESYNC and started disk or diskless RDB transfer"
+        }
+        ael.Transition {
+            from = "transferring_rdb"
+            to = "connected"
+            via = [ref.component("replication").operation("load_sync_bulk_payload")]
+            condition = "replica finished loading disk or diskless RDB and attached live primary stream"
+        }
+        ael.Transition {
+            from = "transferring_rdb"
+            to = "handshaking"
+            via = [ref.component("replication").operation("load_sync_bulk_payload")]
+            condition = "RDB transfer or decode failed; replica aborted sync and retries handshake"
+        }
+        ael.Transition {
+            from = "connected"
+            to = "failing_over"
+            via = [ref.component("replication").operation("coordinated_failover")]
+            condition = "FAILOVER command paused primary writes and requested target replica to catch up"
+        }
+        ael.Transition {
+            from = "failing_over"
+            to = "none"
+            via = [ref.component("replication").operation("coordinated_failover")]
+            condition = "target replica promoted to primary or failover timed out/aborted"
+        }
     ]
-    statement = "server.repl_state on a replica tracking REPL_STATE_* from connect through PING/AUTH/REPLCONF/PSYNC handshake to transfer and connected."
+    title = "Replica synchronization and failover state (server.repl_state / server.failover_state)"
+    statement = "Tracks replica handshake/RDB-transfer/connected lifecycle and primary coordinated FAILOVER progression."
+    preserves = [ref.invariant("diskless_swapdb_atomic_rollback")]
 }
 
-# --- Operations ------------------------------------------------------------
-
-ext.RedisOp(ref.component("replication"), "feed_replicas") {
-    title = "Feed shared replication stream"
-    interface = ref.interface("replication_stream")
-    executor = "main_loop"
-    commits = [
-        ext.RedisCommit { kind = "append", durability = "replica" }
+ext.RedisOp(ref.component("replication"), "try_partial_resync") {
+    interface = ref.interface("psync2_replication_protocol")
+    exec_context = "main_thread"
+    title = "Evaluate PSYNC2 dual-replid partial resync or fall back to full sync"
+    statement = "Validates replica replid against server.replid and server.replid2 (bounded by second_replid_offset) plus backlog coverage; on hit replies +CONTINUE and streams the backlog slice, else triggers full resync via disk or diskless BGSAVE."
+    calls = [
+        ref.component("rdb").operation("save_background")
+        ref.component("rdb").operation("save_to_slaves_sockets")
     ]
-    statement = "Appends a propagated command (with SELECT on db change) to the shared replication buffer and backlog, advancing master_repl_offset."
-    writes = [ref.component("replication").state("backlog"), ref.component("replication").state("replication_identity")]
-    pre = ["Called on main_loop from propagatePendingCommands() with deterministic command argv."]
-    post = ["Bytes are appended once to the shared replBufBlock tail and master_repl_offset increments by the exact byte length."]
+    reads = [ref.component("replication").state("repl_buffer_backlog")]
+    writes = [ref.component("replication").state("repl_buffer_backlog"), ref.component("replication").state("replica_sync_state")]
+    effects = ["io", "allocates"]
+    post = ["On +CONTINUE, replica enters SLAVE_STATE_ONLINE without flushing its dataset; on miss, replica enters SLAVE_STATE_WAIT_BGSAVE_START or WAIT_BGSAVE_END."]
+    preserves = [ref.invariant("psync2_dual_replid_offset_bound")]
+}
+
+ext.RedisOp(ref.component("replication"), "feed_replication_buffer") {
+    interface = ref.interface("psync2_replication_protocol")
+    exec_context = "main_thread"
+    durability_stage = "memory_buffer"
+    title = "Append propagated writes once into shared refcounted replication buffer"
+    statement = "Advances server.master_repl_offset, appends serialized command bytes into the tail replBufBlock of server.repl_buffer_blocks, schedules replica write handlers, and incrementally trims zero-refcount backlog blocks."
+    reads = [ref.component("replication").state("repl_buffer_backlog")]
+    writes = [ref.component("replication").state("repl_buffer_backlog")]
     effects = { has = ["allocates"], forbids = ["io", "blocking"] }
-    preserves = [ref.invariant("propagation_matches_execution")]
+    preserves = [ref.invariant("repl_buffer_shared_refcount_safety"), ref.invariant("replica_and_aof_receive_deterministic_effects")]
 }
 
-impl.Bind(ref.component("replication").operation("feed_replicas")) {
-    code = [
-        impl.symbol("replicationFeedSlaves", file = "src/replication.c", purpose = "Appends propagated commands to the shared backlog on top-level masters; returns immediately on chained replicas.")
-        impl.symbol("replicationFeedStreamFromMasterStream", file = "src/replication.c", purpose = "Forwards the top master's exact byte stream on sub-replicas so downstream offsets and replids match verbatim.")
-        impl.symbol("feedReplicationBuffer", file = "src/replication.c", purpose = "Appends bytes once to the shared refcounted replBufBlock tail and advances master_repl_offset.")
-    ]
-    verified_by = [impl.file("tests/integration/replication-buffer.tcl"), impl.file("tests/integration/replication.tcl")]
-}
-
-ext.RedisCommand(ref.component("replication"), "psync_master") {
-    title = "PSYNC master negotiation"
-    interface = ref.interface("replication_stream")
-    arity = -3
-    flags = ["readonly", "admin", "noscript", "no_prop_ok"]
-    acl = ["@admin", "@slow", "@dangerous"]
-    statement = "Negotiates PSYNC2: serves +CONTINUE from backlog if dual replid and offset match, otherwise falls back to +FULLRESYNC with BGSAVE attachment."
-    reads = [ref.component("replication").state("replication_identity"), ref.component("replication").state("backlog")]
-    writes = [ref.component("replication").state("backlog"), ref.component("replication").state("replication_identity")]
-    calls = [ref.component("persistence").operation("rdb_bgsave"), ref.component("replication").operation("handoff_full_resync")]
-    pre = [
-        "Requesting client is not already CLIENT_SLAVE, has no pending replies, and server is not mid-failover or disconnected from its own master."
-        "Filtered RDB requests require SLAVE_CAPA_EOF (diskless socket target)."
-    ]
-    post = [
-        "Partial resync hit: marks client SLAVE_STATE_ONLINE, sends +CONTINUE <replid>, and queues backlog tail from psync_offset."
-        "Partial resync miss: transitions client to WAIT_BGSAVE_START/WAIT_BGSAVE_END and replies +FULLRESYNC <replid> <offset> aligned to the exact snapshot fork offset."
-    ]
+ext.RedisOp(ref.component("replication"), "handoff_bgsave_to_replicas") {
+    interface = ref.interface("psync2_replication_protocol")
+    exec_context = "main_thread"
+    handoff_from = "fork_child"
+    handoff_channel = "backgroundSaveDoneHandler -> updateSlavesWaitingBgsave (disk dump.rdb or RDB_CHILD_TYPE_SOCKET pipe)"
+    title = "Transition BGSAVE-waiting replicas from snapshot transfer to live streaming"
+    statement = "On BGSAVE completion, opens dump.rdb and starts sendBulkToSlave for disk sync, or for diskless socket sync marks replicas online pending their first REPLCONF ACK before installing sendReplyToClient; disconnects waiting replicas if BGSAVE failed."
+    writes = [ref.component("replication").state("replica_sync_state")]
+    effects = ["io"]
     errors = {
-        NOMASTERLINK = "Refused while failing over or while a chained replica is disconnected from its master."
-        PendingOutput = "Rejected when clientHasPendingReplies(c) is true because the reply buffer must capture clean post-snapshot diffs."
-        NeedFullResync = "Unknown replid, offset > second_replid_offset for replid2, offset outside backlog bounds, or '?' replid: falls back to full resync."
+        BgsaveFailed = "Disconnects every SLAVE_STATE_WAIT_BGSAVE_END replica so it retries synchronization cleanly."
     }
-    preserves = [ref.invariant("propagation_matches_execution")]
+    preserves = [ref.invariant("replica_and_aof_receive_deterministic_effects")]
 }
 
-impl.Bind(ref.component("replication").operation("psync_master")) {
-    code = [
-        impl.symbol("masterTryPartialResynchronization", file = "src/replication.c", purpose = "Accepts +CONTINUE only when (replid == server.replid OR (replid == server.replid2 AND offset <= second_replid_offset)) and repl_backlog covers [offset, offset+histlen].")
-        impl.symbol("syncCommand", file = "src/replication.c", purpose = "Handles SYNC/PSYNC; on miss creates backlog if absent, reuses a compatible disk BGSAVE by copying its replica buffer at psync_initial_offset, or queues SLAVE_STATE_WAIT_BGSAVE_START.")
-        impl.symbol("startBgsaveForReplication", file = "src/replication.c", purpose = "Launches disk or diskless socket BGSAVE for waiting replicas.")
+ext.RedisOp(ref.component("replication"), "load_sync_bulk_payload") {
+    interface = ref.interface("psync2_replication_protocol")
+    exec_context = "main_thread"
+    handoff_to = "bio_worker"
+    handoff_channel = "bg_unlink / BIO_CLOSE_FILE for superseded temp RDB file and async emptyData / disklessLoadDiscardTempDb"
+    durability_stage = "fsynced"
+    commits = "In disk mode, writes incoming RDB bytes to temp-<ts>.<pid>.rdb with 8 MB periodic fsync (REPL_MAX_WRITTEN_BEFORE_FSYNC), calls fsync and atomic rename(2) over rdb_filename, flushes old DB, and loads via rdbLoad. In diskless swapdb mode, loads RDB from socket into isolated tempDb and swaps atomically via swapMainDbWithTempDb + functionsLibCtxSwapWithCurrent only after complete decode."
+    rollback_on_error = "Aborts transfer via replicationAbortSyncTransfer; in disk mode unlinks temp RDB without replacing existing dbfilename; in diskless swapdb mode discards tempDb via disklessLoadDiscardTempDb leaving live DB and functions intact; in on-empty-db mode empties partial data and retries handshake."
+    title = "Receive and load primary RDB snapshot (disk or diskless swapdb)"
+    statement = "Reads the primary's full-resync RDB stream (length-prefixed or $EOF:<40-hex>-framed), verifies and loads it via rdbLoadRioWithLoadingCtx, atomically installs the dataset, restarts AOF if enabled, and attaches the live primary client."
+    calls = [
+        ref.component("rdb").operation("load_rio")
+        ref.component("bio").operation("submit_job")
     ]
-    verified_by = [
-        impl.file("tests/integration/psync2.tcl")
-        impl.file("tests/integration/psync2-reg.tcl")
-        impl.file("tests/integration/replication-psync.tcl")
-    ]
+    writes = [ref.component("replication").state("replica_sync_state"), ref.component("replication").state("repl_buffer_backlog")]
+    effects = ["io", "blocking", "allocates"]
+    preserves = [ref.invariant("diskless_swapdb_atomic_rollback")]
 }
 
-ext.RedisOp(ref.component("replication"), "handoff_full_resync") {
-    title = "Snapshot-to-buffer handoff"
-    interface = ref.interface("replication_stream")
-    executor = "main_loop"
-    handoff_from = "forked_child"
-    statement = "Transitions waiting replicas from BGSAVE snapshot transfer to live buffered replication without losing or duplicating writes."
-    reads = [ref.component("replication").state("backlog")]
-    writes = [ref.component("replication").state("replication_identity")]
-    pre = ["Invoked on main_loop from backgroundSaveDoneHandler() after RDB child exits for slaves in SLAVE_STATE_WAIT_BGSAVE_END."]
-    post = [
-        "Disk BGSAVE: slave enters SLAVE_STATE_SEND_BULK with $len preamble and sendBulkToSlave write handler."
-        "Diskless BGSAVE: slave enters SLAVE_STATE_ONLINE with repl_put_online_on_ack=1 until REPLCONF ACK enables buffered diff writes."
-    ]
+ext.RedisOp(ref.component("replication"), "wait_for_replicas") {
+    exec_context = "main_thread"
+    title = "Block client until N replicas acknowledge write offset (WAIT)"
+    statement = "Checks replicationCountAcksByOffset(c->woff), returns immediately if satisfied or inside MULTI, otherwise blocks client in server.clients_waiting_acks with timeout and issues REPLCONF GETACK * to connected replicas."
+    reads = [ref.component("replication").state("replica_sync_state")]
+    effects = ["io"]
     errors = {
-        BgsaveFailed = "Non-OK child exit or inability to open/stat dump.rdb disconnects the waiting replica via freeClient()."
+        ReplicaRejected = "Returns error if invoked on a replica instance because replica writes are not propagated."
     }
-    effects = { has = ["io"] }
-    preserves = [ref.invariant("propagation_matches_execution")]
+    preserves = [ref.invariant("wait_and_min_replicas_write_gate")]
 }
 
-impl.Bind(ref.component("replication").operation("handoff_full_resync")) {
-    code = [
-        impl.symbol("updateSlavesWaitingBgsave", file = "src/replication.c", purpose = "Transitions disk BGSAVE replicas to SLAVE_STATE_SEND_BULK (dump.rdb) and diskless replicas to SLAVE_STATE_ONLINE with repl_put_online_on_ack=1 until REPLCONF ACK after the 40-byte EOF marker.")
-        impl.symbol("replicationSetupSlaveForFullResync", file = "src/replication.c", purpose = "Sends +FULLRESYNC <replid> <offset> aligned to the exact snapshot fork offset.")
-        impl.symbol("sendBulkToSlave", file = "src/replication.c", purpose = "Streams disk dump.rdb bytes to a replica in SLAVE_STATE_SEND_BULK before enabling live buffered diff writes.")
-    ]
-    verified_by = [impl.file("tests/integration/replication.tcl"), impl.file("tests/integration/replication-4.tcl")]
-}
-
-ext.RedisOp(ref.component("replication"), "replica_sync") {
-    title = "Replica handshake and RDB load"
-    interface = ref.interface("replication_stream")
-    executor = "main_loop"
-    statement = "Runs the non-blocking replica handshake, attempts PSYNC with cached master identity, and loads full-sync RDB payloads from disk or socket."
-    writes = [
-        ref.component("replication").state("replica_link")
-        ref.component("replication").state("replication_identity")
-        ref.component("keyspace").state("keyspace")
-    ]
-    calls = [ref.component("persistence").operation("rdb_load")]
-    pre = ["Replica has masterhost configured and socket connected (REPL_STATE_CONNECTING or later)."]
-    post = ["On +CONTINUE or clean RDB load, replica enters REPL_STATE_CONNECTED and applies the live master stream."]
+ext.RedisOp(ref.component("replication"), "coordinated_failover") {
+    exec_context = "main_thread"
+    title = "Orchestrate graceful primary-to-replica handover (FAILOVER)"
+    statement = "Pauses client writes on the standalone primary, waits for the target replica (or best eligible replica) to acknowledge server.master_repl_offset via REPLCONF ACK, sends PSYNC failover promotion signal, and unpauses/aborts cleanly on timeout or FAILOVER ABORT."
+    reads = [ref.component("replication").state("replica_sync_state")]
+    writes = [ref.component("replication").state("replica_sync_state")]
+    effects = ["io"]
     errors = {
-        LoadFailed = "Corrupt or truncated RDB payload aborts transfer, preserves prior db when swapdb is used, and retries from replicationCron."
-    }
-    effects = { has = ["io"] }
-    preserves = [ref.invariant("replica_dataset_follows_master")]
-}
-
-impl.Bind(ref.component("replication").operation("replica_sync")) {
-    code = [
-        impl.symbol("syncWithMaster", file = "src/replication.c", purpose = "Drives the non-blocking PING/AUTH/REPLCONF/PSYNC replica handshake.")
-        impl.symbol("slaveTryPartialResynchronization", file = "src/replication.c", purpose = "Sends cached master replid and offset to attempt +CONTINUE before falling back to full resync.")
-        impl.symbol("readSyncBulkPayload", file = "src/replication.c", purpose = "Loads full-sync RDB from disk or socket; under repl-diskless-load swapdb/on-empty-db loads into a temp db and swaps atomically on success.")
-    ]
-    verified_by = [impl.file("tests/integration/replication.tcl"), impl.file("tests/integration/replication-4.tcl")]
-}
-
-ext.RedisCommand(ref.component("replication"), "set_master") {
-    title = "REPLICAOF master switch"
-    interface = ref.interface("resp_protocol")
-    arity = 3
-    flags = ["admin", "noscript", "stale", "no_prop_ok"]
-    acl = ["@admin", "@slow", "@dangerous"]
-    statement = "Configures this node as a replica of host:port, caching any prior master state for PSYNC2 and initiating connection."
-    writes = [ref.component("replication").state("replica_link")]
-    pre = ["Caller authorized for @admin REPLICAOF with valid host and port."]
-    post = ["replica_link transitions to connect; prior master link is cached if connected."]
-    errors = {
-        InvalidPort = "Non-numeric or out-of-range port rejects REPLICAOF without changing role."
+        ClusterModeRejected = "Rejected in cluster mode, which uses CLUSTER FAILOVER instead."
+        TimeoutOrAbort = "abortFailover unpauses clients and resets server.failover_state to NO_FAILOVER."
     }
 }
 
-impl.Bind(ref.component("replication").operation("set_master")) {
-    code = [impl.symbol("replicationSetMaster", file = "src/replication.c"), impl.symbol("replicaofCommand", file = "src/replication.c")]
-    verified_by = [impl.file("tests/integration/replication.tcl")]
-}
-
-ext.RedisOp(ref.component("replication"), "unset_master") {
-    title = "Promote replica to master"
-    executor = "main_loop"
-    statement = "Promotes a replica to master: disconnects master link, shifts replid into replid2 with cutoff offset+1, and lets sub-replicas PSYNC2."
-    writes = [ref.component("replication").state("replica_link"), ref.component("replication").state("replication_identity")]
-    pre = ["Node is currently a replica (server.masterhost != NULL) being promoted via REPLICAOF NO ONE or failover."]
-    post = ["replid2 holds prior replid up to second_replid_offset = master_repl_offset + 1, a fresh replid is generated, and sub-replicas can partially resync."]
-}
-
-impl.Bind(ref.component("replication").operation("unset_master")) {
-    code = [
-        impl.symbol("replicationUnsetMaster", file = "src/replication.c", purpose = "Disconnects master link and promotes replica to master.")
-        impl.symbol("shiftReplicationId", file = "src/replication.c", purpose = "Copies replid -> replid2 with second_replid_offset = master_repl_offset + 1 and mints a fresh replid so sub-replicas can PSYNC2.")
+ael.Flow("psync2_sync_pipeline") {
+    mode = "pipeline"
+    trigger = ref.component("replication").operation("try_partial_resync")
+    title = "PSYNC2 partial/full synchronization and live streaming pipeline"
+    statement = "Evaluates dual-replid PSYNC2 partial resync against the shared backlog; on miss runs disk or diskless BGSAVE, hands off the snapshot to waiting replicas, loads it on the replica, and streams subsequent writes through refcounted repl_buffer_blocks."
+    steps = [
+        ael.Step(ref.component("replication").operation("try_partial_resync")) {
+            action = "Check replid/replid2 + second_replid_offset + backlog coverage; stream backlog on hit or start BGSAVE on miss."
+        }
+        ael.Step(ref.component("replication").operation("handoff_bgsave_to_replicas")) {
+            action = "Upon BGSAVE completion, serve disk RDB or await REPLCONF ACK after diskless pipe transfer."
+        }
+        ael.Step(ref.component("replication").operation("load_sync_bulk_payload")) {
+            action = "Load snapshot on replica (disk rename or diskless swapdb) and attach live primary stream."
+        }
+        ael.Step(ref.component("replication").operation("feed_replication_buffer")) {
+            action = "Append ongoing primary writes once to shared refcounted repl_buffer_blocks."
+        }
     ]
-    verified_by = [impl.file("tests/integration/psync2.tcl")]
-}
-
-ext.RedisOp(ref.component("replication"), "cache_master") {
-    title = "Cache disconnected master"
-    executor = "main_loop"
-    statement = "Preserves the disconnected master client struct and its replication offset so the next reconnect can attempt PSYNC2 instead of full resync."
-    writes = [ref.component("replication").state("replica_link")]
-    pre = ["Master client is disconnecting while repl_state == REPL_STATE_CONNECTED."]
-    post = ["server.cached_master stores replid and reploff; replica_link returns to connect for retry."]
-}
-
-impl.Bind(ref.component("replication").operation("cache_master")) {
-    code = [impl.symbol("replicationCacheMaster", file = "src/replication.c"), impl.symbol("replicationResurrectCachedMaster", file = "src/replication.c")]
-    verified_by = [impl.file("tests/integration/psync2-pingoff.tcl")]
-}
-
-ext.RedisCommand(ref.component("replication"), "wait_replicas") {
-    title = "WAIT replication barrier"
-    interface = ref.interface("resp_protocol")
-    arity = 3
-    flags = ["noscript", "no_prop_ok"]
-    acl = ["@keyspace", "@slow"]
-    statement = "Blocks the calling client until numreplicas replicas acknowledge the client's last write offset or timeout expires."
-    calls = [ref.component("networking").operation("block_client")]
-    pre = ["Node is a master; numreplicas >= 0 and timeout >= 0."]
-    post = ["Replies with the integer count of replicas whose repl_ack_off >= c->woff."]
-    errors = {
-        ERR = "WAIT on a replica or with negative arguments returns an error."
-    }
-}
-
-impl.Bind(ref.component("replication").operation("wait_replicas")) {
-    code = [
-        impl.symbol("waitCommand", file = "src/replication.c", purpose = "Returns immediately inside MULTI or when already satisfied; observes replica receipt in memory rather than disk fsync or linearizable failover.")
-        impl.symbol("processClientsWaitingReplicas", file = "src/replication.c", purpose = "Unblocks WAIT clients once enough replicas report repl_ack_off >= c->woff.")
+    preserves = [
+        ref.invariant("psync2_dual_replid_offset_bound")
+        ref.invariant("repl_buffer_shared_refcount_safety")
+        ref.invariant("replica_and_aof_receive_deterministic_effects")
     ]
-    verified_by = [impl.file("tests/unit/wait.tcl")]
 }
 
-ext.RedisCommand(ref.component("replication"), "failover") {
-    title = "Coordinated FAILOVER command"
-    interface = ref.interface("resp_protocol")
-    arity = -1
-    flags = ["admin", "noscript", "stale", "no_prop_ok"]
-    acl = ["@admin", "@slow", "@dangerous"]
-    statement = "Pauses writes on the master, waits for a target replica to reach master_repl_offset, then hands off leadership via PSYNC FAILOVER."
-    calls = [ref.component("networking").operation("pause_clients"), ref.component("replication").operation("set_master")]
-    pre = ["Node is a master with at least one online replica (or specified TO host port)."]
-    post = ["Target replica promotes with matching replid/offset and old master demotes to replica, or failover aborts and unpauses writes."]
-    errors = {
-        Aborted = "Timeout without FORCE, target disconnect, or FAILOVER ABORT: unpauses writes and keeps current master role."
-    }
-    preserves = [ref.invariant("paused_dataset_is_static")]
-    satisfies = [ref.requirement("automatic_failover")]
+ael.Flow("diskless_swapdb_recovery") {
+    mode = "recovery"
+    trigger = ref.component("replication").operation("load_sync_bulk_payload")
+    recovers = [ref.component("replication").state("replica_sync_state")]
+    title = "Diskless swapdb full-sync rollback recovery"
+    statement = "Isolates incoming diskless RDB decoding in tempDb so mid-stream disconnects or corrupt payloads discard tempDb without disturbing the replica's live keyspace."
+    steps = [
+        ael.Step(ref.component("replication").operation("load_sync_bulk_payload")) {
+            action = "Decode RDB into tempDb while serving reads; discard tempDb on error or swapMainDbWithTempDb atomically on success."
+        }
+    ]
+    preserves = [ref.invariant("diskless_swapdb_atomic_rollback")]
 }
 
-impl.Bind(ref.component("replication").operation("failover")) {
-    code = [impl.symbol("failoverCommand", file = "src/replication.c"), impl.symbol("updateFailoverStatus", file = "src/replication.c"), impl.symbol("abortFailover", file = "src/replication.c")]
-    verified_by = [impl.file("tests/integration/failover.tcl")]
-}
-
-ext.RedisOp(ref.component("replication"), "replication_cron") {
-    title = "Replication cron maintenance"
-    executor = "main_loop"
-    statement = "Runs every second: reconnects or times out master links, pings replicas, sends REPLCONF ACK, frees idle backlog, and starts pending full-sync forks."
-    writes = [ref.component("replication").state("replica_link"), ref.component("replication").state("backlog")]
-    pre = ["Called once per second on main_loop from serverCron()."]
-    post = ["Timed-out links disconnected, idle backlog reclaimed after repl-backlog-ttl, and deferred diskless/disk sync forks launched."]
-    effects = { has = ["io"] }
-}
-
-impl.Bind(ref.component("replication").operation("replication_cron")) {
-    code = [impl.symbol("replicationCron", file = "src/replication.c"), impl.symbol("replicationStartPendingFork", file = "src/replication.c")]
-}
-
-# --- Decisions -------------------------------------------------------------
-
-ael.Decision("shared_replication_buffer") {
-    title = "Shared refcounted replication buffer"
-    statement = "Share one refcounted block list between the backlog and all replica output buffers instead of copying the stream per replica."
-    rationale = "Replication stream memory stays O(stream) rather than O(stream x replicas), at the cost of refcount bookkeeping and lagging replicas pinning old blocks."
-    governs = [ref.component("replication"), ref.component("replication").state("backlog")]
+ael.Decision("unified_refcounted_repl_buffer") {
+    title = "Share one refcounted replBufBlock list across backlog and all replicas"
+    statement = "Primary writes append once into global server.repl_buffer_blocks chunks reference-counted by the backlog and every replica cursor instead of maintaining a separate circular backlog plus per-replica output buffers."
+    rationale = "Eliminates N-way memory duplication and memcpy overhead during fan-out to many replicas or slow full-sync buffer accumulation while bounding memory via incremental zero-refcount trimming."
+    motivated_by = [ref.requirement("primary_replica_streaming_replication"), ref.invariant("repl_buffer_shared_refcount_safety")]
+    governs = [ref.component("replication").state("repl_buffer_backlog"), ref.component("replication").operation("feed_replication_buffer")]
     rejected_alternatives = {
-        per_replica_copy = "Pre-7.0 design duplicated every write into each replica's reply list and the backlog, multiplying memory linearly with replica count."
+        separate_backlog_and_per_replica_obuf = "Duplicating every write into a circular backlog and each replica's reply buffer multiplies RAM usage linearly with replica count."
     }
+}
+
+ael.Decision("psync2_dual_replid_history") {
+    title = "Retain previous primary replid2 and second_replid_offset across promotions"
+    statement = "When a replica is promoted via shiftReplicationId, it copies its prior replid into server.replid2, records second_replid_offset = master_repl_offset + 1, and generates a fresh server.replid."
+    rationale = "Allows sibling replicas that were replicating from the former primary up to the cutover offset to partially resync with the newly promoted primary without triggering a full-RDB resync storm."
+    motivated_by = [ref.requirement("primary_replica_streaming_replication"), ref.invariant("psync2_dual_replid_offset_bound")]
+    governs = [ref.interface("psync2_replication_protocol"), ref.component("replication").operation("try_partial_resync")]
+    rejected_alternatives = {
+        single_replid_only = "Changing a single replication ID on failover forces every sibling replica to run a costly full RDB resync."
+    }
+}
+
+impl.Bind(ref.component("replication")) {
+    owns = [impl.glob("src/replication.c")]
+}
+
+impl.Bind(ref.interface("psync2_replication_protocol")) {
+    code = [
+        impl.symbol("syncWithMaster", file = "src/replication.c")
+        impl.symbol("shiftReplicationId", file = "src/replication.c")
+    ]
+}
+
+impl.Bind(ref.component("replication").state("repl_buffer_backlog")) {
+    code = [impl.symbol("createReplicationBacklog", file = "src/replication.c")]
+}
+
+impl.Bind(ref.component("replication").operation("try_partial_resync")) {
+    code = [impl.symbol("masterTryPartialResynchronization", file = "src/replication.c")]
+    verified_by = [
+        impl.file("tests/integration/psync2.tcl", purpose = "Tests PSYNC2 dual-replid partial resync across failovers and chained replicas.")
+        impl.file("tests/integration/replication-psync.tcl", purpose = "Tests partial vs full resync transitions and backlog coverage bounds.")
+    ]
+}
+
+impl.Bind(ref.component("replication").operation("feed_replication_buffer")) {
+    code = [impl.symbol("feedReplicationBuffer", file = "src/replication.c")]
+    verified_by = [impl.file("tests/integration/replication-buffer.tcl", purpose = "Verifies shared refcounted repl_buffer_blocks trimming and replica buffer limits.")]
+}
+
+impl.Bind(ref.component("replication").operation("handoff_bgsave_to_replicas")) {
+    code = [impl.symbol("updateSlavesWaitingBgsave", file = "src/replication.c")]
+    verified_by = [impl.file("tests/integration/replication.tcl", purpose = "Exercises disk and diskless BGSAVE-to-replica handoff and online streaming.")]
+}
+
+impl.Bind(ref.component("replication").operation("load_sync_bulk_payload")) {
+    code = [impl.symbol("readSyncBulkPayload", file = "src/replication.c")]
+    verified_by = [
+        impl.file("tests/integration/replication.tcl", purpose = "Exercises disk and diskless swapdb/on-empty-db snapshot loading on replicas.")
+        impl.file("tests/cluster/tests/17-diskless-load-swapdb.tcl", purpose = "Verifies diskless swapdb preserves live data on failure and swaps cleanly on completion.")
+    ]
+}
+
+impl.Bind(ref.component("replication").operation("wait_for_replicas")) {
+    code = [impl.symbol("waitCommand", file = "src/replication.c")]
+    verified_by = [impl.file("tests/unit/wait.tcl", purpose = "Tests WAIT acknowledgment counts, timeouts, and replica rejection.")]
+}
+
+impl.Bind(ref.component("replication").operation("coordinated_failover")) {
+    code = [impl.symbol("failoverCommand", file = "src/replication.c")]
+    verified_by = [impl.file("tests/integration/failover.tcl", purpose = "Tests coordinated FAILOVER TO/TIMEOUT/FORCE/ABORT handover flows.")]
+}
+
+impl.Bind(ref.invariant("psync2_dual_replid_offset_bound")) {
+    verified_by = [
+        impl.file("tests/integration/psync2.tcl", purpose = "Verifies replid/replid2 and second_replid_offset acceptance and rejection boundaries.")
+        impl.file("tests/integration/psync2-master-restart.tcl", purpose = "Verifies PSYNC2 continuity across primary restarts.")
+    ]
+}
+
+impl.Bind(ref.invariant("repl_buffer_shared_refcount_safety")) {
+    verified_by = [impl.file("tests/integration/replication-buffer.tcl", purpose = "Tests shared replication buffer refcounting, resizing, and incremental block trimming.")]
+}
+
+impl.Bind(ref.invariant("diskless_swapdb_atomic_rollback")) {
+    verified_by = [
+        impl.file("tests/integration/replication.tcl", purpose = "Exercises repl-diskless-load=swapdb load and error rollback.")
+        impl.file("tests/cluster/tests/17-diskless-load-swapdb.tcl", purpose = "Verifies swapdb rollback and read availability during async loading.")
+    ]
+}
+
+impl.Bind(ref.invariant("wait_and_min_replicas_write_gate")) {
+    verified_by = [
+        impl.file("tests/unit/wait.tcl", purpose = "Tests WAIT offset blocking and REPLCONF ACK wakeup.")
+        impl.file("tests/integration/replication-2.tcl", purpose = "Tests min-replicas-to-write and min-replicas-max-lag write rejection.")
+    ]
 }

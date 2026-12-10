@@ -4,347 +4,472 @@ import ael.ref
 import ext
 
 ael.Component("cluster") {
-    title = "Redis cluster sharding"
-    runtime = "main_loop; cluster bus handlers on the same aeEventLoop"
-    statement = "Owns Redis Cluster: 16384-slot sharding, node gossip, failure detection, replica election, epochs, slot migration, and client redirection."
-    implements = [ref.interface("cluster_bus"), ref.interface("cluster_nodes_conf")]
-    uses = [
-        ael.Use(ref.component("server")) { purpose = "Hooks into processCommand for redirection and beforeSleep for deferred todo actions." }
-        ael.Use(ref.component("replication")) { purpose = "Replicas follow masters via replicationSetMaster; promotion uses replicationUnsetMaster." }
-        ael.Use(ref.component("keyspace")) { purpose = "Per-slot key counting and deletion when slots are lost." }
-        ael.Use(ref.component("persistence")) { purpose = "DUMP/RESTORE/MIGRATE payloads use rdb_format." }
-        ael.Use(ref.component("pubsub")) { purpose = "Forwards PUBLISH and SPUBLISH over the cluster bus." }
-        ael.Use(ref.component("networking")) { purpose = "Redirect replies and CLIENT_ASKING flags." }
-        ael.Use(ref.component("event_loop")) { purpose = "Bus accept, read, and AE_BARRIER write handlers." }
-        ael.Use(ref.component("libs")) { purpose = "dict of nodes, sds, crc16 slot table." }
+    runtime = "in_process_c_module"
+    title = "Redis Cluster hash-slot sharding, gossip, and failover (cluster)"
+    statement = "Implements Redis Cluster's 16,384 CRC16 hash slots, binary node-to-node gossip bus, MOVED/ASK/TRYAGAIN/CROSSSLOT redirection, live MIGRATE/RESTORE slot migration, monotonic epoch consensus, fsynced failover voting, and replica migration."
+    implements = [ref.interface("cluster_gossip_bus"), ref.interface("cluster_nodes_conf_format")]
+    consumes = [ref.interface("ae_event_loop_api"), ref.interface("rdb_binary_format")]
+    satisfies = [ref.requirement("shared_nothing_cluster_sharding_and_failover")]
+    preserves = [
+        ref.invariant("cluster_slot_routing_enforced_before_exec")
+        ref.invariant("cluster_vote_fsynced_before_ack_sent")
+        ref.invariant("cluster_single_vote_per_epoch")
+        ref.invariant("cluster_config_epoch_monotonic")
+        ref.invariant("cluster_migration_preserves_slot_consistency")
     ]
-    satisfies = [ref.requirement("automatic_failover")]
-    preserves = [ref.invariant("cluster_slot_single_owner"), ref.invariant("cluster_vote_durable_before_send")]
+    uses = [
+        ael.Use(ref.component("server")) {
+            purpose = "Integrates cluster node state, command routing, slot key tracking, and clusterCron via server.h."
+        }
+        ael.Use(ref.component("platform")) {
+            purpose = "Converts multi-byte gossip packet fields to portable wire endianness via endianconv.h."
+        }
+        ael.Use(ref.component("ae")) {
+            via = [ref.interface("ae_event_loop_api")]
+            purpose = "Enforces AE_BARRIER write-after-beforeSleep ordering on cluster bus links so failover votes fsync before ACK transmission."
+        }
+        ael.Use(ref.component("rdb")) {
+            via = [ref.interface("rdb_binary_format")]
+            purpose = "Serializes and decodes DUMP/MIGRATE/RESTORE object payloads using versioned RDB codecs and CRC64 checks."
+        }
+    ]
+    forbids = [
+        ael.Forbid(ref.component("cli_tools")) {
+            reason = "Cluster server engine never depends on standalone redis-cli."
+        }
+        ael.Forbid(ref.component("dev_utils")) {
+            reason = "Cluster server engine never depends on offline utilities."
+        }
+        ael.Forbid(ref.component("example_modules")) {
+            reason = "Cluster server engine never depends on external sample modules."
+        }
+        ael.Forbid(ref.component("sentinel")) {
+            reason = "Redis Cluster handles failover natively via gossip quorum without Sentinel."
+        }
+        ael.Forbid(ref.component("check_rdb")) {
+            reason = "Cluster engine never invokes offline RDB verification."
+        }
+        ael.Forbid(ref.component("check_aof")) {
+            reason = "Cluster engine never invokes offline AOF repair."
+        }
+    ]
+}
+
+ext.WireFormat("cluster_gossip_bus") {
+    protocol_version = "CLUSTER_PROTO_VER 1 (RCmb binary header on TCP port + 10000)"
+    framing = "binary_fixed"
+    auth_boundary = "Carries unauthenticated authoritative slot bitmaps, epochs, Pub/Sub broadcasts, and failover votes; relies on cluster_bus_trusted_network isolation or cluster TLS."
+    compatibility = "Fixed binary header (clusterMsg) with network-endian multi-byte fields and optional 8-byte-aligned PING/PONG extensions (CLUSTERMSG_FLAG0_EXT_DATA)."
+    title = "Redis Cluster binary node-to-node gossip bus"
+    statement = "Peer-to-peer binary protocol carrying MEET, PING/PONG gossip, PFAIL/FAIL reports, slot UPDATEs, FAILOVER_AUTH_REQUEST/ACK votes, and Pub/Sub/module frames."
+    preserves = [ref.invariant("cluster_config_epoch_monotonic"), ref.invariant("cluster_vote_fsynced_before_ack_sent")]
+}
+
+ext.DiskFormat("cluster_nodes_conf_format") {
+    format_version = "nodes.conf line records + vars currentEpoch/lastVoteEpoch"
+    checksum = "none"
+    compatibility = "Line-oriented node table with flags, master ID, ping/pong timestamps, configEpoch, and slot ranges followed by trailing 'vars currentEpoch <n> lastVoteEpoch <n>'."
+    forward_compat_rule = "Parsers tolerate blank padding lines left by in-place updates; nodes.conf is exclusively locked via flock(2) so concurrent processes cannot corrupt or share one node identity."
+    title = "Persistent cluster topology and epoch config (nodes.conf)"
+    statement = "Durable per-node cluster configuration recording node IDs, slot ownership, currentEpoch, and lastVoteEpoch on disk."
+    preserves = [ref.invariant("cluster_vote_fsynced_before_ack_sent"), ref.invariant("cluster_config_epoch_monotonic")]
+}
+
+ext.RedisConfig(ref.component("cluster"), "cluster_enabled") {
+    config_name = "cluster-enabled"
+    mutable_flags = "immutable"
+    set_at = "boot"
+    values = ["yes", "no"]
+    default = "no"
+    title = "Enable Redis Cluster mode (cluster-enabled)"
+    statement = "Starts the instance in Redis Cluster mode with 16,384 CRC16 hash slots, cluster bus listener, and nodes.conf persistence."
+}
+
+ext.RedisConfig(ref.component("cluster"), "cluster_config_file") {
+    config_name = "cluster-config-file"
+    mutable_flags = "immutable"
+    set_at = "boot"
+    default = "nodes.conf"
+    title = "Cluster topology file path (cluster-config-file)"
+    statement = "Path to the flock-locked file where clusterSaveConfig persists topology, currentEpoch, and lastVoteEpoch."
+}
+
+ext.RedisConfig(ref.component("cluster"), "cluster_node_timeout") {
+    config_name = "cluster-node-timeout"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    default = "15000"
+    title = "Cluster failure-detection timeout (cluster-node-timeout)"
+    statement = "Millisecond threshold governing PFAIL marking, FAIL report expiry (2x timeout), failover vote cooldown (2x timeout), and replica validity."
+}
+
+ext.RedisConfig(ref.component("cluster"), "cluster_require_full_coverage") {
+    config_name = "cluster-require-full-coverage"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    values = ["yes", "no"]
+    default = "yes"
+    title = "Require all 16,384 slots covered (cluster-require-full-coverage)"
+    statement = "When yes, marks cluster state CLUSTER_FAIL (rejecting queries with CLUSTERDOWN) if any hash slot is unassigned or owned by a failing primary."
+}
+
+ext.RedisConfig(ref.component("cluster"), "cluster_allow_reads_when_down") {
+    config_name = "cluster-allow-reads-when-down"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    values = ["yes", "no"]
+    default = "no"
+    title = "Serve local reads when cluster is down (cluster-allow-reads-when-down)"
+    statement = "When yes, permits read-only commands on locally owned slots even while cluster state is CLUSTER_FAIL."
+}
+
+ael.Invariant("cluster_vote_fsynced_before_ack_sent") {
+    category = "safety"
+    title = "Failover votes fsync nodes.conf before FAILOVER_AUTH_ACK leaves the socket"
+    statement = "clusterSendFailoverAuthIfNeeded sets lastVoteEpoch = currentEpoch, schedules CLUSTER_TODO_SAVE_CONFIG | CLUSTER_TODO_FSYNC_CONFIG, and queues FAILOVER_AUTH_ACK via connSetWriteHandlerWithBarrier (AE_BARRIER), ensuring clusterBeforeSleep calls clusterSaveConfigOrDie(1) (fsync or exit(1)) before the ACK packet is written."
+    scope = [ref.component("cluster"), ref.component("ae")]
+    assumes = [ref.assumption("fsync_persists_to_media")]
+}
+
+ael.Invariant("cluster_single_vote_per_epoch") {
+    category = "safety"
+    title = "Each slot-serving primary casts at most one failover vote per epoch"
+    statement = "clusterSendFailoverAuthIfNeeded votes only if myself is a master with numslots > 0, lastVoteEpoch < currentEpoch, the candidate's primary is FAIL (or FORCEACK is set), and every claimed slot has local configEpoch <= requestConfigEpoch."
+    scope = [ref.component("cluster")]
+}
+
+ael.Invariant("cluster_config_epoch_monotonic") {
+    category = "consistency"
+    title = "Cluster currentEpoch and slot configEpoch advance monotonically"
+    statement = "Gossip updates adopt higher observed currentEpoch values, apply slot reassignments strictly from higher configEpoch owners, and resolve equal-epoch collisions deterministically via clusterHandleConfigEpochCollision."
+    scope = [ref.component("cluster")]
+}
+
+ael.Invariant("cluster_migration_preserves_slot_consistency") {
+    category = "safety"
+    title = "Live slot migration preserves routing and verified RDB payload integrity"
+    statement = "While a slot is MIGRATING or IMPORTING, getNodeByQuery redirects missing keys with ASK (or TRYAGAIN for split multi-key commands) and requires ASKING on the importer; MIGRATE transfers DUMP payloads verified by verifyDumpPayload CRC64 before deleting source keys."
+    scope = [ref.component("cluster")]
+}
+
+ext.RedisState(ref.component("cluster"), "cluster_topology_state") {
+    form = "store"
+    persistence = "disk"
+    access = "owner_only"
+    concurrency = "single_owner"
+    memory_accounting = "zmalloc_tracked"
+    phases = ["uninitialized", "fail", "ok"]
+    transitions = [
+        ael.Transition {
+            from = "uninitialized"
+            to = "fail"
+            via = [ref.component("cluster").operation("save_cluster_config")]
+            condition = "clusterInit loaded or created flock-locked nodes.conf before full slot coverage"
+        }
+        ael.Transition {
+            from = "fail"
+            to = "ok"
+            via = [ref.component("cluster").operation("process_gossip_packet"), ref.component("cluster").operation("save_cluster_config")]
+            condition = "clusterUpdateState confirmed reachable master quorum and full slot coverage (or cluster-require-full-coverage=no)"
+        }
+        ael.Transition {
+            from = "ok"
+            to = "fail"
+            via = [ref.component("cluster").operation("process_gossip_packet")]
+            condition = "master quorum lost or covered slot became unavailable under cluster-require-full-coverage=yes"
+        }
+    ]
+    title = "Cluster topology, epochs, and nodes.conf state (server.cluster)"
+    statement = "Authoritative map of cluster nodes, 16,384 slot owners, currentEpoch, lastVoteEpoch, and CLUSTER_OK/CLUSTER_FAIL availability state backed by flock-locked nodes.conf."
+    preserves = [ref.invariant("cluster_vote_fsynced_before_ack_sent"), ref.invariant("cluster_config_epoch_monotonic")]
+}
+
+ext.RedisState(ref.component("cluster"), "slot_migration_state") {
+    form = "model"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "single_owner"
+    memory_accounting = "zmalloc_tracked"
+    phases = ["stable", "migrating", "importing"]
+    transitions = [
+        ael.Transition {
+            from = "stable"
+            to = "migrating"
+            via = [ref.component("cluster").operation("migrate_slot_keys")]
+            condition = "CLUSTER SETSLOT <slot> MIGRATING <target> opened outbound migration"
+        }
+        ael.Transition {
+            from = "stable"
+            to = "importing"
+            via = [ref.component("cluster").operation("restore_dump_payload")]
+            condition = "CLUSTER SETSLOT <slot> IMPORTING <source> opened inbound migration requiring ASKING"
+        }
+        ael.Transition {
+            from = "migrating"
+            to = "stable"
+            via = [ref.component("cluster").operation("process_gossip_packet"), ref.component("cluster").operation("migrate_slot_keys")]
+            condition = "CLUSTER SETSLOT STABLE/NODE finalized slot ownership transfer"
+        }
+        ael.Transition {
+            from = "importing"
+            to = "stable"
+            via = [ref.component("cluster").operation("process_gossip_packet"), ref.component("cluster").operation("restore_dump_payload")]
+            condition = "CLUSTER SETSLOT STABLE/NODE promoted importer or aborted migration"
+        }
+    ]
+    title = "Per-slot migration state (migrating_slots_to / importing_slots_from)"
+    statement = "Tracks live resharding transitions between STABLE, MIGRATING, and IMPORTING states for each of the 16,384 hash slots."
+    preserves = [ref.invariant("cluster_migration_preserves_slot_consistency")]
+}
+
+ext.RedisOp(ref.component("cluster"), "route_cluster_query") {
+    exec_context = "main_thread"
+    title = "Validate CRC16 single-slot ownership and emit MOVED/ASK/TRYAGAIN/CROSSSLOT/CLUSTERDOWN"
+    statement = "Hashes every command (or MULTI/EXEC batch) key via keyHashSlot (CRC16 & 0x3FFF with {hash_tag} support) and returns myself when locally serviceable, or sets CLUSTER_REDIR_MOVED, ASK, UNSTABLE (TRYAGAIN), CROSS_SLOT, or DOWN_* before command execution."
+    reads = [ref.component("cluster").state("cluster_topology_state"), ref.component("cluster").state("slot_migration_state")]
+    effects = { forbids = ["io", "blocking"] }
+    errors = {
+        CrossSlot = "Rejected with CROSSSLOT when keys in one command or MULTI/EXEC hash to distinct slots."
+        MovedOrAsk = "Returns MOVED <slot> <host:port> for non-local slots or ASK when a key is absent from a MIGRATING slot."
+        TryAgainOrDown = "Returns TRYAGAIN on split keys during migration or CLUSTERDOWN when state is CLUSTER_FAIL."
+    }
+    preserves = [ref.invariant("cluster_slot_routing_enforced_before_exec"), ref.invariant("cluster_migration_preserves_slot_consistency")]
+}
+
+ext.RedisOp(ref.component("cluster"), "process_gossip_packet") {
+    interface = ref.interface("cluster_gossip_bus")
+    exec_context = "main_thread"
+    title = "Validate and dispatch binary cluster bus gossip, failover, and Pub/Sub frames"
+    statement = "Validates RCmb signature, totlen, and CLUSTER_PROTO_VER, updates monotonic currentEpoch and slot bitmaps from higher-epoch senders, processes PFAIL/FAIL reports, dispatches FAILOVER_AUTH_REQUEST/ACK, and relays cluster Pub/Sub/module frames."
+    calls = [ref.component("cluster").operation("grant_failover_vote")]
+    reads = [ref.component("cluster").state("cluster_topology_state")]
+    writes = [ref.component("cluster").state("cluster_topology_state"), ref.component("cluster").state("slot_migration_state")]
+    effects = ["io", "allocates"]
+    preserves = [ref.invariant("cluster_config_epoch_monotonic")]
+}
+
+ext.RedisOp(ref.component("cluster"), "grant_failover_vote") {
+    interface = ref.interface("cluster_gossip_bus")
+    exec_context = "main_thread"
+    title = "Validate failover candidate and queue fsync-barriered FAILOVER_AUTH_ACK"
+    statement = "Verifies voter is a slot-serving master, currentEpoch > lastVoteEpoch, candidate's master is FAIL (or FORCEACK), cooldown elapsed, and claimed slot configEpochs are not stale; records lastVoteEpoch, schedules CLUSTER_TODO_SAVE_CONFIG|CLUSTER_TODO_FSYNC_CONFIG, and queues ACK behind AE_BARRIER."
+    calls = [
+        ref.component("ae").operation("manage_file_events")
+        ref.component("cluster").operation("save_cluster_config")
+    ]
+    reads = [ref.component("cluster").state("cluster_topology_state")]
+    writes = [ref.component("cluster").state("cluster_topology_state")]
+    effects = ["io"]
+    preserves = [ref.invariant("cluster_vote_fsynced_before_ack_sent"), ref.invariant("cluster_single_vote_per_epoch")]
+}
+
+ext.RedisOp(ref.component("cluster"), "save_cluster_config") {
+    interface = ref.interface("cluster_nodes_conf_format")
+    exec_context = "main_thread"
+    durability_stage = "fsynced"
+    commits = "Serializes topology plus vars currentEpoch and lastVoteEpoch, pads with newlines when shrinking so in-place overwrite covers prior bytes, writes to flock-locked nodes.conf, calls fsync(fd) when do_fsync=1, and ftruncates trailing padding."
+    rollback_on_error = "Closes fd and returns -1 on open/fstat/write/fsync error; clusterSaveConfigOrDie exits(1) immediately so an unpersisted failover vote ACK never leaves the socket past AE_BARRIER."
+    title = "Persist and fsync cluster nodes.conf in place"
+    statement = "Flushes cluster node topology, slot assignments, currentEpoch, and lastVoteEpoch to the flock-locked nodes.conf file, invoked synchronously with fsync from clusterBeforeSleep before AE_BARRIER-gated bus replies flush."
+    reads = [ref.component("cluster").state("cluster_topology_state")]
+    writes = [ref.component("cluster").state("cluster_topology_state")]
+    effects = ["io", "blocking"]
+    preserves = [ref.invariant("cluster_vote_fsynced_before_ack_sent"), ref.invariant("cluster_config_epoch_monotonic")]
+}
+
+ext.RedisOp(ref.component("cluster"), "migrate_slot_keys") {
+    exec_context = "main_thread"
+    title = "Atomically transfer serialized keys to target node during slot migration (MIGRATE)"
+    statement = "Serializes one or more keys via createDumpPayload, pipelines AUTH/SELECT/RESTORE-ASKING over a cached TCP/TLS socket to the target node within timeout, and deletes local keys (rewriting command as DEL for replication/AOF) only for keys acknowledged with +OK (unless COPY)."
+    reads = [ref.component("cluster").state("slot_migration_state")]
+    writes = [ref.component("cluster").state("slot_migration_state")]
+    effects = ["io", "blocking", "allocates"]
+    errors = {
+        IOERR = "Socket write or read timeout aborts migration; keys without confirmed target +OK are not deleted locally to prevent silent data loss."
+    }
+    preserves = [ref.invariant("cluster_migration_preserves_slot_consistency")]
+}
+
+ext.RedisOp(ref.component("cluster"), "restore_dump_payload") {
+    exec_context = "main_thread"
+    title = "Verify and load serialized DUMP payload into keyspace (RESTORE / RESTORE-ASKING)"
+    statement = "Validates trailing RDB version and CRC64 checksum via verifyDumpPayload, decodes the object via rdbLoadObject (honoring sanitize-dump-payload), enforces BUSYKEY unless REPLACE is set, and applies TTL/LRU/LFU metadata."
+    calls = [ref.component("rdb").operation("load_rio")]
+    reads = [ref.component("cluster").state("slot_migration_state")]
+    writes = [ref.component("cluster").state("slot_migration_state")]
+    effects = ["allocates"]
+    errors = {
+        CorruptPayload = "Rejects invalid RDB version, CRC64 mismatch, or malformed encodings without mutating existing keys."
+        BusyKey = "Returns BUSYKEY when target key exists and REPLACE is not specified."
+    }
+    preserves = [ref.invariant("cluster_migration_preserves_slot_consistency")]
+}
+
+ael.Flow("cluster_failover_election_flow") {
+    mode = "pipeline"
+    trigger = ref.component("cluster").operation("process_gossip_packet")
+    title = "Cluster gossip failure detection and fsynced failover vote pipeline"
+    statement = "Propagates PFAIL/FAIL quorum over the binary gossip bus, validates candidate replicas in grant_failover_vote, fsyncs lastVoteEpoch to nodes.conf in clusterBeforeSleep before AE_BARRIER flushes FAILOVER_AUTH_ACK, and converges slot ownership via higher-epoch UPDATE frames."
+    steps = [
+        ael.Step(ref.component("cluster").operation("process_gossip_packet")) {
+            action = "Receive FAILOVER_AUTH_REQUEST over the binary gossip bus after master reaches FAIL quorum."
+        }
+        ael.Step(ref.component("cluster").operation("grant_failover_vote")) {
+            action = "Verify single-vote-per-epoch and slot configEpoch rules, schedule fsync, and queue ACK with AE_BARRIER."
+        }
+        ael.Step(ref.component("cluster").operation("save_cluster_config")) {
+            action = "Write and fsync updated lastVoteEpoch to nodes.conf in clusterBeforeSleep (or exit(1) on failure) before ACK transmits."
+        }
+    ]
+    preserves = [
+        ref.invariant("cluster_vote_fsynced_before_ack_sent")
+        ref.invariant("cluster_single_vote_per_epoch")
+        ref.invariant("cluster_config_epoch_monotonic")
+    ]
+}
+
+ael.Flow("cluster_slot_migration_flow") {
+    mode = "pipeline"
+    trigger = ref.component("cluster").operation("route_cluster_query")
+    title = "Online hash-slot resharding and key migration flow"
+    statement = "Routes live traffic with ASK/TRYAGAIN while MIGRATE pipelines CRC64-verified RDB payloads to RESTORE-ASKING on the importing node prior to finalizing slot ownership."
+    steps = [
+        ael.Step(ref.component("cluster").operation("route_cluster_query")) {
+            action = "Serve present keys locally on migrating node and return ASK/TRYAGAIN for moved or split keys."
+        }
+        ael.Step(ref.component("cluster").operation("migrate_slot_keys")) {
+            action = "Dump key payloads, pipeline RESTORE-ASKING to target node, and delete source keys only on +OK."
+        }
+        ael.Step(ref.component("cluster").operation("restore_dump_payload")) {
+            action = "Verify payload version and CRC64 on importing node and install object with TTL."
+        }
+    ]
+    preserves = [ref.invariant("cluster_slot_routing_enforced_before_exec"), ref.invariant("cluster_migration_preserves_slot_consistency")]
+}
+
+ael.Decision("cluster_inplace_flock_nodes_conf") {
+    title = "Overwrite flock-locked nodes.conf in place with newline padding and ftruncate"
+    statement = "clusterLockConfig holds a persistent flock(2) descriptor on nodes.conf, and clusterSaveConfig overwrites the same inode in place (padding with newlines before fsync and truncating trailing padding afterward) instead of replacing it via temp-file rename(2)."
+    rationale = "POSIX flock(2) locks bind to the open file description/inode; renaming a replacement file would detach the lock and allow a second redis-server instance to boot on the same nodes.conf concurrently."
+    motivated_by = [ref.requirement("shared_nothing_cluster_sharding_and_failover")]
+    governs = [ref.interface("cluster_nodes_conf_format"), ref.component("cluster").operation("save_cluster_config")]
+    assumes = [ref.assumption("fsync_persists_to_media")]
+    rejected_alternatives = {
+        temp_file_rename_nodes_conf = "Atomic rename replaces the locked inode, breaking exclusive flock protection against duplicate node startups."
+    }
+}
+
+ael.Decision("cluster_ae_barrier_vote_durability") {
+    title = "Gate FAILOVER_AUTH_ACK socket writes behind beforeSleep fsync via AE_BARRIER"
+    statement = "clusterSendMessage registers clusterWriteHandler with connSetWriteHandlerWithBarrier(..., 1) while clusterSendFailoverAuthIfNeeded sets CLUSTER_TODO_SAVE_CONFIG | CLUSTER_TODO_FSYNC_CONFIG."
+    rationale = "Guarantees lastVoteEpoch is durably fsynced on disk before the vote ACK packet leaves the socket without calling blocking fsync directly inside every packet handler."
+    motivated_by = [ref.invariant("cluster_vote_fsynced_before_ack_sent"), ref.invariant("ae_barrier_write_before_reply")]
+    governs = [ref.component("cluster").operation("grant_failover_vote"), ref.component("cluster").operation("save_cluster_config")]
+    assumes = [ref.assumption("fsync_persists_to_media"), ref.assumption("cluster_bus_trusted_network")]
+    rejected_alternatives = {
+        send_ack_before_fsync = "Flushing FAILOVER_AUTH_ACK before fsyncing lastVoteEpoch lets a crashed and restarted master vote twice in the same epoch, enabling split-brain promotion."
+    }
 }
 
 impl.Bind(ref.component("cluster")) {
     owns = [
-        impl.glob("src/cluster.*", purpose = "16384-slot sharding, gossip bus, failover voting, resharding, and in-place nodes.conf persistence.")
-        impl.glob("src/crc16.c", purpose = "CRC16 hash computing keyHashSlot for Cluster and CLI tools.")
+        impl.glob("src/cluster.*")
+        impl.glob("src/crc16.c")
     ]
 }
 
-# --- Config & Format -------------------------------------------------------
-
-ext.RedisConfig(ref.component("cluster"), "cluster_enabled") {
-    title = "cluster-enabled"
-    set_at = "boot"
-    runtime_mutable = False
-    values = ["no", "yes"]
-    default = "no"
-    statement = "Starts the node in cluster mode with the gossip bus on port+10000 (or cluster-port); immutable at runtime."
+impl.Bind(ref.interface("cluster_gossip_bus")) {
+    code = [impl.symbol("clusterMsg", file = "src/cluster.h")]
 }
 
-ext.RedisConfig(ref.component("cluster"), "cluster_require_full_coverage") {
-    title = "cluster-require-full-coverage"
-    set_at = "dynamic"
-    runtime_mutable = True
-    values = ["yes", "no"]
-    default = "yes"
-    statement = "Reports CLUSTERDOWN for all queries if any slot is unassigned or owned by a FAILed master."
+impl.Bind(ref.interface("cluster_nodes_conf_format")) {
+    code = [impl.symbol("clusterLoadConfig", file = "src/cluster.c")]
 }
 
-ext.WireFormat("cluster_nodes_conf") {
-    title = "Cluster nodes.conf format"
-    mechanism = "format"
-    min_version = "Redis Cluster nodes.conf v1"
-    magic = "40-hex-char node-id records with 'myself' flag plus 'vars currentEpoch <n> lastVoteEpoch <n>'"
-    integrity = "Exclusive flock() at boot; clusterLoadConfig validates mandatory myself entry, token counts, and slot ranges, aborting on torn files"
-    compatibility = "One line per node (id, ip:port@cport[,hostname], flags, master, ping/pong, configEpoch, link-state, slots) plus vars line."
-    statement = "Per-node cluster topology and epoch file (cluster-config-file) locked with flock at startup and rewritten in place."
+impl.Bind(ref.component("cluster").state("cluster_topology_state")) {
+    code = [impl.symbol("clusterState", file = "src/cluster.h")]
 }
 
-# --- Invariants ------------------------------------------------------------
-
-ael.Invariant("cluster_slot_single_owner") {
-    title = "Cluster slot single owner"
-    category = "consistency"
-    statement = "Each slot converges to the single master claiming it with the highest configEpoch; equal epochs are broken by node ID."
-    scope = [ref.component("cluster")]
-    when = [ael.ConfigGate { config = ref.component("cluster").config("cluster_enabled"), any_of = ["yes"] }]
-}
-
-impl.Bind(ref.invariant("cluster_slot_single_owner")) {
-    verified_by = [impl.file("tests/cluster/tests/08-update-msg.tcl"), impl.file("tests/cluster/tests/14-consistency-check.tcl")]
-}
-
-ael.Invariant("cluster_vote_durable_before_send") {
-    title = "Failover vote durable before send"
-    category = "safety"
-    statement = "A master grants at most one failover vote per currentEpoch, and persists lastVoteEpoch to nodes.conf before the vote leaves the node."
-    scope = [ref.component("cluster")]
-    assumes = [ref.assumption("fsync_persists_to_media")]
-}
-
-impl.Bind(ref.invariant("cluster_vote_durable_before_send")) {
-    verified_by = [impl.file("tests/cluster/tests/02-failover.tcl"), impl.file("tests/cluster/tests/03-failover-loop.tcl")]
-}
-
-# --- State -----------------------------------------------------------------
-
-ext.RedisState(ref.component("cluster"), "cluster_state") {
-    title = "Cluster topology state"
-    form = "model"
-    persistence = "disk"
-    access = "shared_read"
-    concurrency = "single_owner"
-    durability_stage = "media"
-    owner_executor = "main_loop"
-    phases = ["ok", "fail"]
-    transitions = [
-        ael.Transition { from = "ok", to = "fail", via = [ref.component("cluster").operation("update_state")], condition = "slot uncovered (full coverage) or minority partition" }
-        ael.Transition { from = "fail", to = "ok", via = [ref.component("cluster").operation("update_state")], condition = "coverage restored after rejoin delay" }
-    ]
-    statement = "clusterState: node table, slots[] owner map, currentEpoch, lastVoteEpoch, and ok/fail availability state."
-    preserves = [ref.invariant("cluster_slot_single_owner"), ref.invariant("cluster_vote_durable_before_send")]
-}
-
-ext.RedisState(ref.component("cluster"), "slot_migration") {
-    title = "Slot migration state machine"
-    form = "model"
-    persistence = "memory"
-    access = "shared_read"
-    concurrency = "single_owner"
-    durability_stage = "volatile"
-    owner_executor = "main_loop"
-    phases = ["stable", "migrating", "importing"]
-    transitions = [
-        ael.Transition { from = "stable", to = "migrating", via = [ref.component("cluster").operation("set_slot_state")], condition = "CLUSTER SETSLOT <slot> MIGRATING <target_id> on owning master" }
-        ael.Transition { from = "stable", to = "importing", via = [ref.component("cluster").operation("set_slot_state")], condition = "CLUSTER SETSLOT <slot> IMPORTING <source_id> on non-owning master" }
-        ael.Transition { from = "migrating", to = "stable", via = [ref.component("cluster").operation("set_slot_state")], condition = "CLUSTER SETSLOT <slot> STABLE, or NODE <target_id> once countKeysInSlot == 0" }
-        ael.Transition { from = "importing", to = "stable", via = [ref.component("cluster").operation("set_slot_state")], condition = "CLUSTER SETSLOT <slot> STABLE, or NODE <myself> bumping configEpoch" }
-    ]
-    statement = "Per-slot migrating_slots_to[] and importing_slots_from[] tables controlling ASK redirection and ASKING acceptance during live resharding."
-    preserves = [ref.invariant("cluster_slot_single_owner")]
-}
-
-# --- Operations ------------------------------------------------------------
-
-ext.RedisOp(ref.component("cluster"), "route_command") {
-    title = "Cluster slot routing"
-    executor = "main_loop"
-    statement = "Maps a command's keys to one hash slot and decides whether to serve locally or reply -MOVED/-ASK/-TRYAGAIN/-CROSSSLOT/-CLUSTERDOWN."
-    reads = [ref.component("cluster").state("cluster_state"), ref.component("cluster").state("slot_migration")]
-    pre = ["Cluster mode is enabled and command key specs resolve >= 1 key."]
-    post = ["Returns myself if executable locally, or sets error_code and invokes clusterRedirectClient()."]
-    errors = {
-        CROSSSLOT = "Keys hash to different slots."
-        MOVED = "Slot is permanently owned by another node."
-        ASK = "Slot is in migrating phase and requested key is missing locally."
-        TRYAGAIN = "Multi-key request during migration with keys split across source and target."
-        CLUSTERDOWN = "Cluster state is fail or slot is unbound (reads may pass with cluster-allow-reads-when-down)."
-    }
-    effects = { forbids = ["io", "blocking"] }
-}
-
-impl.Bind(ref.component("cluster").operation("route_command")) {
+impl.Bind(ref.component("cluster").operation("route_cluster_query")) {
     code = [
-        impl.symbol("getNodeByQuery", file = "src/cluster.c", purpose = "Resolves slot ownership (skipped for master link and keyless commands); migrating slots serve existing keys and -ASK missing ones, importing slots require one-shot CLIENT_ASKING or READONLY.")
-        impl.symbol("clusterRedirectClient", file = "src/cluster.c", purpose = "Emits -MOVED, -ASK, -TRYAGAIN, -CROSSSLOT, or -CLUSTERDOWN replies.")
-        impl.symbol("keyHashSlot", file = "src/cluster.c", purpose = "Computes the 0..16383 hash slot (respecting {hash_tag} substrings) via crc16.")
+        impl.symbol("getNodeByQuery", file = "src/cluster.c")
+        impl.symbol("keyHashSlot", file = "src/cluster.c")
+        impl.symbol("crc16", file = "src/crc16.c")
     ]
-    verified_by = [impl.file("tests/unit/cluster.tcl"), impl.file("tests/cluster/tests/20-half-migrated-slot.tcl")]
+    verified_by = [
+        impl.file("tests/unit/cluster.tcl", purpose = "Tests hash tags, MOVED/ASK/CROSSSLOT redirections, and cluster command routing.")
+        impl.file("tests/cluster/tests/15-cluster-slots.tcl", purpose = "Verifies slot mapping and routing behavior across cluster nodes.")
+    ]
 }
 
-ext.RedisCommand(ref.component("cluster"), "set_slot_state") {
-    title = "CLUSTER SETSLOT and ASKING"
-    interface = ref.interface("resp_protocol")
-    arity = -1
-    flags = ["admin", "no_prop_ok"]
-    acl = ["@admin", "@slow", "@dangerous"]
-    statement = "Drives live slot migration transitions (MIGRATING, IMPORTING, STABLE, NODE) and handles one-shot ASKING client flags."
-    writes = [ref.component("cluster").state("slot_migration"), ref.component("cluster").state("cluster_state")]
-    pre = ["SETSLOT runs only on master nodes in cluster mode with a valid slot 0..16383 and known target master node ID."]
-    post = ["Updates migrating_slots_to/importing_slots_from or slot ownership and schedules CLUSTER_TODO_SAVE_CONFIG."]
-    errors = {
-        NotMasterOrOwner = "Refuses SETSLOT on replicas, MIGRATING on non-owner, IMPORTING on current owner, or unknown/replica target."
-        KeysRemaining = "SETSLOT NODE <other> fails while local keys still exist in that slot."
-    }
-    preserves = [ref.invariant("cluster_slot_single_owner")]
+impl.Bind(ref.component("cluster").operation("process_gossip_packet")) {
+    code = [impl.symbol("clusterProcessPacket", file = "src/cluster.c")]
+    verified_by = [
+        impl.file("tests/cluster/tests/01-faildet.tcl", purpose = "Tests PFAIL/FAIL failure detection over the binary gossip bus.")
+        impl.file("tests/cluster/tests/08-update-msg.tcl", purpose = "Tests epoch-ordered UPDATE message slot convergence.")
+    ]
 }
 
-impl.Bind(ref.component("cluster").operation("set_slot_state")) {
+impl.Bind(ref.component("cluster").operation("grant_failover_vote")) {
+    code = [impl.symbol("clusterSendFailoverAuthIfNeeded", file = "src/cluster.c")]
+    verified_by = [
+        impl.file("tests/cluster/tests/02-failover.tcl", purpose = "Tests automatic replica failover election and quorum voting.")
+        impl.file("tests/cluster/tests/05-slave-selection.tcl", purpose = "Tests replica ranking and failover vote selection.")
+    ]
+}
+
+impl.Bind(ref.component("cluster").operation("save_cluster_config")) {
     code = [
-        impl.symbol("clusterCommand", file = "src/cluster.c", purpose = "Handles CLUSTER SETSLOT transitions; claiming an importing slot via NODE <myself> clears importing state and bumps configEpoch.")
-        impl.symbol("askingCommand", file = "src/cluster.c", purpose = "Sets one-shot CLIENT_ASKING so the next command may access an importing slot.")
-        impl.symbol("countKeysInSlot", file = "src/cluster.c", purpose = "Counts keys remaining in a slot so SETSLOT NODE <other> refuses to relinquish non-empty migrating slots.")
+        impl.symbol("clusterSaveConfig", file = "src/cluster.c")
+        impl.symbol("clusterBeforeSleep", file = "src/cluster.c")
     ]
-    verified_by = [impl.file("tests/cluster/tests/04-resharding.tcl"), impl.file("tests/cluster/tests/20-half-migrated-slot.tcl")]
+    verified_by = [impl.file("tests/cluster/tests/03-failover-loop.tcl", purpose = "Exercises repeated failovers, epoch persistence, and nodes.conf durability.")]
 }
 
-ext.RedisOp(ref.component("cluster"), "process_packet") {
-    title = "Cluster bus packet handler"
-    interface = ref.interface("cluster_bus")
-    executor = "main_loop"
-    statement = "Validates a cluster bus message's signature, length, and type, then applies gossip, PFAIL/FAIL reports, epoch/slot updates, votes, and pubsub."
-    reads = [ref.component("cluster").state("cluster_state")]
-    writes = [ref.component("cluster").state("cluster_state")]
-    pre = ["Full clusterMsg frame received on a clusterLink socket."]
-    post = ["Valid gossip, failover auth, or UPDATE packets update cluster_state and schedule config save if epochs/slots changed."]
-    errors = {
-        InvalidLength = "Messages whose totlen or magic disagrees with their type are dropped while keeping the link."
-    }
-    preserves = [ref.invariant("cluster_slot_single_owner")]
-}
-
-impl.Bind(ref.component("cluster").operation("process_packet")) {
-    code = [impl.symbol("clusterProcessPacket", file = "src/cluster.c"), impl.symbol("clusterProcessGossipSection", file = "src/cluster.c")]
-    verified_by = [impl.file("tests/cluster/tests/01-faildet.tcl"), impl.file("tests/cluster/tests/24-links.tcl")]
-}
-
-ext.RedisOp(ref.component("cluster"), "update_slots_config") {
-    title = "Rebind slots by configEpoch"
-    executor = "main_loop"
-    statement = "Rebinds slots to a sender advertising a strictly higher configEpoch, demoting this node to replica if it lost all slots to the sender."
-    writes = [ref.component("cluster").state("cluster_state"), ref.component("keyspace").state("keyspace")]
-    calls = [ref.component("replication").operation("set_master")]
-    pre = ["Sender is a master node carrying a higher configEpoch than the current owner of the claimed slots."]
-    post = ["slots[] converges to the higher-epoch owner and schedules nodes.conf persistence."]
-    preserves = [ref.invariant("cluster_slot_single_owner")]
-}
-
-impl.Bind(ref.component("cluster").operation("update_slots_config")) {
-    code = [
-        impl.symbol("clusterUpdateSlotsConfigWith", file = "src/cluster.c", purpose = "Rebinds slots strictly for a greater sender configEpoch and marks lost non-empty slots dirty for deletion when not demoted.")
-        impl.symbol("clusterHandleConfigEpochCollision", file = "src/cluster.c", purpose = "Breaks equal configEpoch ties by bumping the lexicographically smaller node's epoch.")
-    ]
-    verified_by = [impl.file("tests/cluster/tests/08-update-msg.tcl")]
-}
-
-ext.RedisOp(ref.component("cluster"), "replica_failover") {
-    title = "Cluster replica election"
-    executor = "main_loop"
-    statement = "A replica of a FAILed master requests votes for currentEpoch+1 after a rank-based delay and promotes itself on master majority."
-    writes = [ref.component("cluster").state("cluster_state")]
-    calls = [ref.component("replication").operation("unset_master"), ref.component("cluster").operation("save_config")]
-    pre = ["Node is a replica of a FAILed master (or manual failover authorized) with valid replication data age."]
-    post = ["On quorum, promotes to master with incremented configEpoch, claims old master's slots, saves nodes.conf, and broadcasts PONG."]
-    errors = {
-        NoQuorum = "Votes not gathered within max(2*node_timeout, 2s): retries after 2x that window."
-    }
-    preserves = [ref.invariant("cluster_slot_single_owner")]
-    satisfies = [ref.requirement("automatic_failover")]
-}
-
-impl.Bind(ref.component("cluster").operation("replica_failover")) {
-    code = [
-        impl.symbol("clusterHandleSlaveFailover", file = "src/cluster.c", purpose = "Waits 500ms + random(0..500) + rank*1000 so the highest-offset replica wins (skipped on manual failover), then promotes on (cluster_size / 2) + 1 master votes.")
-        impl.symbol("clusterBumpConfigEpochWithoutConsensus", file = "src/cluster.c", purpose = "Advances configEpoch on forced takeover without waiting for master quorum.")
-    ]
-    verified_by = [impl.file("tests/cluster/tests/02-failover.tcl"), impl.file("tests/cluster/tests/10-manual-failover.tcl")]
-}
-
-ext.RedisOp(ref.component("cluster"), "grant_vote") {
-    title = "Cluster failover vote grant"
-    interface = ref.interface("cluster_bus")
-    executor = "main_loop"
-    writes = [ref.component("cluster").state("cluster_state")]
-    statement = "Master side of election: grants at most one vote per epoch to an eligible replica of a FAILed master and fsyncs lastVoteEpoch before replying."
-    pre = ["Request currentEpoch >= ours; we are a master with slots; we have not voted in this epoch; no vote for a replica of the same master within 2*node_timeout."]
-    post = ["lastVoteEpoch == currentEpoch is saved and fsynced via clusterBeforeSleep before FAILOVER_AUTH_ACK leaves the socket (AE_BARRIER)."]
-    calls = [ref.component("cluster").operation("save_config")]
-    preserves = [ref.invariant("cluster_vote_durable_before_send")]
-}
-
-impl.Bind(ref.component("cluster").operation("grant_vote")) {
-    code = [
-        impl.symbol("clusterSendFailoverAuthIfNeeded", file = "src/cluster.c", purpose = "Validates voter eligibility, sets lastVoteEpoch, and requests CLUSTER_TODO_SAVE_CONFIG|FSYNC_CONFIG before queueing FAILOVER_AUTH_ACK.")
-        impl.symbol("clusterSendMessage", file = "src/cluster.c", purpose = "Installs the cluster link write handler with AE_BARRIER so clusterBeforeSleep saves and fsyncs before the vote leaves the socket.")
-    ]
-    verified_by = [impl.file("tests/cluster/tests/02-failover.tcl")]
-}
-
-ext.RedisOp(ref.component("cluster"), "save_config") {
-    title = "Persist cluster nodes.conf"
-    interface = ref.interface("cluster_nodes_conf")
-    executor = "main_loop"
-    commits = [
-        ext.RedisCommit {
-            kind = "write"
-            durability = "page_cache"
-            recovery = "Pads to prior file length then ftruncate() in place; not rename-atomic, so WriteFailed returns -1 and clusterSaveConfigOrDie calls exit(1)"
-        }
-        ext.RedisCommit {
-            kind = "fsync"
-            durability = "media"
-            recovery = "When do_force is set (e.g. failover vote), fsyncs fd before clusterSendMessage releases AE_BARRIER; failure aborts via clusterSaveConfigOrDie"
-        }
-    ]
-    statement = "Rewrites nodes.conf in place (padding with newlines then truncating) and fsyncs when do_force is requested."
-    reads = [ref.component("cluster").state("cluster_state")]
-    pre = ["Node holds exclusive flock on cluster-config-file from boot."]
-    post = ["nodes.conf contains current node table, currentEpoch, and lastVoteEpoch, synced to media when do_force != 0."]
-    errors = {
-        WriteFailed = "Returns -1; clusterSaveConfigOrDie exits the process."
-    }
-    effects = { has = ["io", "blocking"] }
-    preserves = [ref.invariant("cluster_vote_durable_before_send")]
-}
-
-impl.Bind(ref.component("cluster").operation("save_config")) {
-    code = [
-        impl.symbol("clusterSaveConfig", file = "src/cluster.c", purpose = "Rewrites nodes.conf in place with newline padding and ftruncate (not rename-atomic) plus optional fsync.")
-        impl.symbol("clusterSaveConfigOrDie", file = "src/cluster.c", purpose = "Aborts the process if critical epoch or failover-vote persistence fails.")
-        impl.symbol("clusterLoadConfig", file = "src/cluster.c", purpose = "Loads and validates nodes.conf at boot, rejecting torn files left by a mid-write crash.")
+impl.Bind(ref.component("cluster").operation("migrate_slot_keys")) {
+    code = [impl.symbol("migrateCommand", file = "src/cluster.c")]
+    verified_by = [
+        impl.file("tests/cluster/tests/04-resharding.tcl", purpose = "Tests live slot resharding and MIGRATE key transfers under traffic.")
+        impl.file("tests/cluster/tests/20-half-migrated-slot.tcl", purpose = "Tests ASK/TRYAGAIN and partial migration recovery.")
     ]
 }
 
-ext.RedisOp(ref.component("cluster"), "update_state") {
-    title = "Recompute cluster availability"
-    executor = "main_loop"
-    statement = "Recomputes cluster ok/fail from 16384-slot coverage and reachable master majority, delaying recovery after partition rejoin."
-    reads = [ref.component("cluster").state("cluster_state")]
-    writes = [ref.component("cluster").state("cluster_state")]
-    pre = ["Called from clusterCron or clusterBeforeSleep when CLUSTER_TODO_UPDATE_STATE is set."]
-    post = ["cluster_state phase reflects whether full slot coverage and majority quorum are met."]
+impl.Bind(ref.component("cluster").operation("restore_dump_payload")) {
+    code = [impl.symbol("restoreCommand", file = "src/cluster.c")]
+    verified_by = [impl.file("tests/unit/dump.tcl", purpose = "Tests DUMP/RESTORE CRC64 validation, REPLACE/BUSYKEY, and TTL restoration.")]
 }
 
-impl.Bind(ref.component("cluster").operation("update_state")) {
-    code = [
-        impl.symbol("clusterUpdateState", file = "src/cluster.c", purpose = "Recomputes cluster ok/fail from 16384-slot coverage and reachable master quorum.")
-        impl.symbol("clusterCron", file = "src/cluster.c", purpose = "Periodic gossip, failure detection, and failover trigger loop.")
-        impl.symbol("clusterBeforeSleep", file = "src/cluster.c", purpose = "Drains deferred CLUSTER_TODO_SAVE_CONFIG/FSYNC_CONFIG and state updates before AE_BARRIER bus writes leave.")
+impl.Bind(ref.invariant("cluster_slot_routing_enforced_before_exec")) {
+    verified_by = [
+        impl.file("tests/unit/cluster.tcl", purpose = "Verifies CROSSSLOT, MOVED, ASK, and MULTI/EXEC slot validation before command execution.")
+        impl.file("tests/cluster/tests/15-cluster-slots.tcl", purpose = "Exercises cluster slot ownership routing across shards.")
     ]
-    verified_by = [impl.file("tests/cluster/tests/00-base.tcl")]
 }
 
-ext.RedisCommand(ref.component("cluster"), "migrate_keys") {
-    title = "MIGRATE and RESTORE commands"
-    interface = ref.interface("resp_protocol")
-    arity = -6
-    flags = ["write", "admin"]
-    acl = ["@keyspace", "@write", "@slow", "@dangerous"]
-    statement = "Serializes keys in DUMP format (RDB object + version + CRC64) and RESTOREs them on the target node, deleting locally only after target +OK."
-    pre = ["Target host/port reachable and keys belong to the requested db (and slot if resharding)."]
-    post = ["Transferred keys exist on target and (without COPY) are deleted locally and propagated as DEL."]
-    errors = {
-        IOERR = "Target timeout or protocol error: local keys are kept intact and cached socket is closed."
-    }
-    effects = { has = ["io", "blocking"] }
-}
-
-impl.Bind(ref.component("cluster").operation("migrate_keys")) {
-    code = [
-        impl.symbol("migrateCommand", file = "src/cluster.c", purpose = "Serializes keys to target via RESTORE; keeps local keys intact when COPY is set.")
-        impl.symbol("restoreCommand", file = "src/cluster.c", purpose = "Validates RDB version, CRC64, and compact encodings per sanitize-dump-payload before inserting.")
+impl.Bind(ref.invariant("cluster_vote_fsynced_before_ack_sent")) {
+    verified_by = [
+        impl.file("tests/cluster/tests/02-failover.tcl", purpose = "Verifies failover vote quorum and durable epoch progression.")
+        impl.file("tests/cluster/tests/03-failover-loop.tcl", purpose = "Stress-tests repeated failover elections and nodes.conf persistence.")
     ]
-    verified_by = [impl.file("tests/unit/dump.tcl"), impl.file("tests/cluster/tests/04-resharding.tcl")]
 }
 
-# --- Decisions -------------------------------------------------------------
+impl.Bind(ref.invariant("cluster_single_vote_per_epoch")) {
+    verified_by = [
+        impl.file("tests/cluster/tests/02-failover.tcl", purpose = "Verifies single winning replica per failover epoch.")
+        impl.file("tests/cluster/tests/05-slave-selection.tcl", purpose = "Verifies master voting eligibility and epoch checks.")
+    ]
+}
 
-ael.Decision("gossip_with_epochs") {
-    title = "Gossip and monotonic epochs"
-    statement = "Coordinate cluster membership with gossip plus monotonically increasing config epochs instead of a consensus log or external coordinator."
-    rationale = "Avoids external quorum services and hot-path consensus latency while resolving slot ownership conflicts deterministically by configEpoch, at the cost of asynchronous failover loss."
-    governs = [ref.component("cluster"), ref.interface("cluster_bus")]
-    rejected_alternatives = {
-        raft_log = "Full consensus on every slot change adds latency and complexity for a system that accepts asynchronous replication losses anyway."
-        external_coordinator = "Requiring ZooKeeper/etcd adds an operational dependency; Sentinel already covers non-cluster deployments."
-    }
+impl.Bind(ref.invariant("cluster_config_epoch_monotonic")) {
+    verified_by = [
+        impl.file("tests/cluster/tests/08-update-msg.tcl", purpose = "Verifies higher-epoch UPDATE messages supersede stale slot assignments.")
+        impl.file("tests/cluster/tests/14-consistency-check.tcl", purpose = "Verifies cluster-wide epoch and slot convergence across partitions.")
+    ]
+}
+
+impl.Bind(ref.invariant("cluster_migration_preserves_slot_consistency")) {
+    verified_by = [
+        impl.file("tests/cluster/tests/04-resharding.tcl", purpose = "Tests online slot resharding with zero lost keys.")
+        impl.file("tests/cluster/tests/20-half-migrated-slot.tcl", purpose = "Tests ASK/TRYAGAIN routing consistency during half-migrated slots.")
+    ]
 }

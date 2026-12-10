@@ -4,481 +4,622 @@ import ael.ref
 import ext
 
 ael.Component("server") {
-    title = "Core server runtime"
-    runtime = "main_loop of redis-server"
-    statement = "Boots the process and owns command dispatch, effect propagation, MULTI/WATCH transactions, cron, fork lifecycle, shutdown, and runtime configuration."
-    implements = [ref.interface("command_table"), ref.interface("config_file")]
+    runtime = "in_process_c_server_core"
+    title = "Server core, command dispatch, config, and transactions (server)"
+    statement = "Owns the redis-server process entrypoint, central redisServer umbrella header, generated declarative command table, command execution pipeline, dynamic configuration engine, WATCH/MULTI/EXEC transactions, and child-process COW info pipe."
+    satisfies = [ref.requirement("atomic_command_execution_and_transactions")]
+    preserves = [
+        ref.invariant("command_execution_serialized_on_main_thread")
+        ref.invariant("acl_enforced_before_command_execution")
+        ref.invariant("replica_and_aof_receive_deterministic_effects")
+        ref.invariant("cluster_slot_routing_enforced_before_exec")
+        ref.invariant("maxmemory_and_client_buffer_bounds_enforced")
+        ref.invariant("process_command_gate_order")
+        ref.invariant("before_sleep_aof_before_reply_and_gil_last")
+        ref.invariant("multi_exec_optimistic_cas_and_recheck")
+        ref.invariant("config_set_atomic_rollback_and_redaction")
+        ref.invariant("exclusive_fork_child_and_safe_shutdown")
+    ]
     uses = [
-        ael.Use(ref.component("event_loop")) { purpose = "Runs aeMain with beforeSleep/afterSleep hooks and serverCron timer." }
-        ael.Use(ref.component("networking")) { purpose = "Receives parsed clients and queues replies." }
-        ael.Use(ref.component("keyspace")) { purpose = "Command procs read and write databases; cron drives active expire and defrag." }
-        ael.Use(ref.component("datatypes")) { purpose = "Dispatches type-specific command procs from the command table." }
-        ael.Use(ref.component("persistence")) { purpose = "Feeds the AOF, schedules BGSAVE/BGREWRITEAOF, and loads data at boot." }
-        ael.Use(ref.component("replication")) { purpose = "Feeds replicas and enforces min-replicas and replica-read-only gates." }
-        ael.Use(ref.component("cluster")) { purpose = "Redirects commands for slots this node does not serve." }
-        ael.Use(ref.component("acl")) { purpose = "Authorizes every command before execution and again inside EXEC." }
-        ael.Use(ref.component("scripting")) { purpose = "EVAL/FCALL procs and busy-script handling." }
-        ael.Use(ref.component("module_api")) { purpose = "Command filters, server events, and the module GIL around sleep." }
-        ael.Use(ref.component("pubsub")) { purpose = "Keyspace notifications and tracking invalidations after writes." }
-        ael.Use(ref.component("background_jobs")) { purpose = "Starts bio threads at init and kills them on crash." }
-        ael.Use(ref.component("libs")) { purpose = "Core data structures and allocator." }
-        ael.Use(ref.component("lua")) { purpose = "server.h exposes lua_State in shared structs." }
-        ael.Use(ref.component("hdr_histogram")) { purpose = "Per-command latency histograms." }
+        ael.Use(ref.component("platform")) {
+            purpose = "Uses zmalloc, atomics, monotonic clocks, PRNGs, checksums, endianness, and platform macros."
+        }
+        ael.Use(ref.component("containers")) {
+            purpose = "Embeds sds, dict, adlist, quicklist, rax, ziplist, zipmap, intset, and util helpers in server state."
+        }
+        ael.Use(ref.component("anet")) {
+            via = [ref.interface("anet_socket_api")]
+            purpose = "Creates listening sockets, pipes, and non-blocking descriptors during server startup and child IPC."
+        }
+        ael.Use(ref.component("ae")) {
+            via = [ref.interface("ae_event_loop_api")]
+            purpose = "Drives the main reactor loop, beforeSleep/afterSleep hooks, and serverCron periodic timers."
+        }
+        ael.Use(ref.component("bio")) {
+            via = [ref.interface("bio_job_queue_api")]
+            purpose = "Initializes background I/O worker threads on boot and coordinates shutdown/crash teardown."
+        }
+        ael.Use(ref.component("rio")) {
+            via = [ref.interface("rio_stream_api")]
+            purpose = "Exposes rio stream types in server.h for persistence and replication consumers."
+        }
+        ael.Use(ref.component("rdb")) {
+            via = [ref.interface("rdb_binary_format")]
+            purpose = "Triggers background/foreground RDB saves, startup RDB loads, and child reap handlers."
+        }
+        ael.Use(ref.component("aof")) {
+            via = [ref.interface("aof_stream_format")]
+            purpose = "Flushes aof_buf before client replies in beforeSleep, feeds propagated writes, and coordinates shutdown AOF fsync and rewrites."
+        }
+        ael.Use(ref.component("acl")) {
+            purpose = "Enforces ACLCheckAllPerm in processCommand and re-checks ACL rules per queued command during EXEC."
+        }
+        ael.Use(ref.component("networking")) {
+            purpose = "Uses connection transport abstractions in server.h and drives client I/O, replies, pauses, eviction, and blocking queues."
+        }
+        ael.Use(ref.component("datatypes")) {
+            purpose = "Declares stream structures in server.h and dispatches registered data-type commands."
+        }
+        ael.Use(ref.component("cluster")) {
+            purpose = "Validates cluster slot routing in processCommand, synchronizes cluster config, and runs clusterCron."
+        }
+        ael.Use(ref.component("scripting")) {
+            purpose = "Initializes Lua and Redis Functions runtimes and enforces script execution state during command dispatch."
+        }
+        ael.Use(ref.component("modules")) {
+            purpose = "Includes redismodule.h in server.h and coordinates module initialization, command hooks, GIL handoff, and server events."
+        }
+        ael.Use(ref.component("observability")) {
+            purpose = "Records command latency samples, slowlog entries, and sparkline diagnostics via latency.h, slowlog.h, and sparkline.h."
+        }
+        ael.Use(ref.component("dep_lua")) {
+            purpose = "Exposes lua_State in server.h for embedded Lua script and function execution."
+        }
+        ael.Use(ref.component("dep_systemd")) {
+            purpose = "Sends optional sd_notify readiness and status updates when compiled with USE_SYSTEMD=yes."
+        }
     ]
     forbids = [
-        ael.Forbid(ref.component("modules")) { reason = "Example modules are loaded at runtime through the ABI; the server never compiles against them." }
-        ael.Forbid(ref.component("utils")) { reason = "Offline tooling and experiments are never linked into the server." }
+        ael.Forbid(ref.component("cli_tools")) {
+            per = [ref.decision("multicall_server_and_sentinel_binary")]
+            reason = "redis-server never links standalone redis-cli or redis-benchmark client binaries."
+        }
+        ael.Forbid(ref.component("dev_utils")) {
+            reason = "Runtime server code never includes offline build generators or benchmark utilities."
+        }
+        ael.Forbid(ref.component("example_modules")) {
+            per = [ref.constraint("module_abi_header_isolation")]
+            reason = "Server core never compiles or links external sample modules directly."
+        }
     ]
-    satisfies = [ref.requirement("resp_command_service")]
+}
+
+ext.RedisConfig(ref.component("server"), "enable_protected_configs") {
+    config_name = "enable-protected-configs"
+    mutable_flags = "immutable"
+    set_at = "boot"
+    values = ["no", "local", "yes"]
+    default = "no"
+    title = "Protected config runtime gate (enable-protected-configs)"
+    statement = "Startup-only gate controlling whether CONFIG SET may modify PROTECTED_CONFIG directives (no, local connections only, or yes)."
+}
+
+ext.RedisConfig(ref.component("server"), "enable_debug_command") {
+    config_name = "enable-debug-command"
+    mutable_flags = "immutable"
+    set_at = "boot"
+    values = ["no", "local", "yes"]
+    default = "no"
+    title = "DEBUG command runtime gate (enable-debug-command)"
+    statement = "Startup-only gate controlling whether clients may execute the CMD_PROTECTED DEBUG command."
+}
+
+ext.RedisConfig(ref.component("server"), "dir") {
+    config_name = "dir"
+    mutable_flags = "protected"
+    security_note = "Changing dir redirects RDB, AOF, and persistence paths on the host filesystem; rejected unless enable-protected-configs allows the client and always denied during loading."
+    set_at = "dynamic"
+    default = "./"
+    title = "Server working directory (dir)"
+    statement = "Working directory for RDB snapshots and multi-part AOF directories, flagged PROTECTED_CONFIG | DENY_LOADING_CONFIG."
+}
+
+ext.RedisConfig(ref.component("server"), "requirepass") {
+    config_name = "requirepass"
+    mutable_flags = "sensitive"
+    security_note = "Password argument is redacted via redactClientCommandArgument before slowlog, MONITOR, or error reporting even if another CONFIG SET parameter fails validation."
+    set_at = "dynamic"
+    title = "Legacy default-user password (requirepass)"
+    statement = "Sets or clears the default ACL user's password via updateRequirePass -> ACLUpdateDefaultUserPassword; flagged SENSITIVE_CONFIG."
+}
+
+ext.RedisConfig(ref.component("server"), "shutdown_timeout") {
+    config_name = "shutdown-timeout"
+    mutable_flags = "dynamic"
+    set_at = "dynamic"
+    default = "10"
+    title = "Graceful shutdown replica catch-up timeout (shutdown-timeout)"
+    statement = "Maximum seconds prepareForShutdown pauses client writes waiting for lagging replicas to acknowledge server.master_repl_offset before forcing exit."
+}
+
+ael.Invariant("process_command_gate_order") {
+    category = "security"
+    title = "processCommand enforces strict pre-execution security and state gates"
+    statement = "processCommand runs module filters, aborts HTTP POST/Host: cross-protocol attacks, checks lookup/arity, CMD_PROTECTED (enable-debug-command/enable-module-command), authRequired (CMD_NO_AUTH), CMD_NO_MULTI, ACLCheckAllPerm, cluster getNodeByQuery, client eviction, maxmemory performEvictions/OOM, disk/replica/RO/PubSub/stale/loading/script-timeout/client-pause checks before queuing or invoking call()."
+    scope = [ref.component("server"), ref.component("acl"), ref.component("networking")]
+}
+
+ael.Invariant("before_sleep_aof_before_reply_and_gil_last") {
+    category = "safety"
+    title = "beforeSleep flushes AOF before client replies and releases module GIL last"
+    statement = "In non-reentrant beforeSleep ticks, flushAppendOnlyFile(0) runs strictly after pending reads, TLS pending data, unblocked clients, and BCAST invalidations and strictly before handleClientsWithPendingWritesUsingThreads; moduleReleaseGIL() is always the final call (paired with moduleAcquireGIL() first in afterSleep)."
+    scope = [ref.component("server"), ref.component("aof"), ref.component("networking")]
+}
+
+ael.Invariant("multi_exec_optimistic_cas_and_recheck") {
+    category = "consistency"
+    title = "WATCH/MULTI/EXEC enforces CAS dirty abort, non-blocking execution, and EXEC-time ACL re-check"
+    statement = "execCommand aborts with -EXECABORT on CLIENT_DIRTY_EXEC or null-array when any watched key was touched or expired (CLIENT_DIRTY_CAS), sets server.in_exec=1 and CLIENT_DENY_BLOCKING, and re-evaluates ACLCheckAllPerm for each queued command before calling call()."
+    scope = [ref.component("server"), ref.component("acl")]
+}
+
+ael.Invariant("config_set_atomic_rollback_and_redaction") {
+    category = "security"
+    title = "CONFIG SET redacts all sensitive args and rolls back atomically on any failure"
+    statement = "configSetCommand scans all arguments to redact every SENSITIVE_CONFIG value even after an error, rejects IMMUTABLE_CONFIG and unauthorized PROTECTED_CONFIG directives, and restores every modified value via restoreBackupConfig if any setter or apply_fn fails."
+    scope = [ref.component("server")]
+    when = [ael.ConfigGate { config = ref.component("server").config("enable_protected_configs"), any_of = ["no", "local"] }]
+}
+
+ael.Invariant("exclusive_fork_child_and_safe_shutdown") {
+    category = "safety"
+    title = "At most one exclusive persistence/module child forks, and shutdown drains safely"
+    statement = "redisFork enforces single-child exclusivity across CHILD_TYPE_RDB, CHILD_TYPE_AOF, and CHILD_TYPE_MODULE (only CHILD_TYPE_LDB may coexist), pauses dict rehashing while active, and prepareForShutdown pauses writes for replica catch-up (unless SHUTDOWN_NOW), blocks exit during AOF_WAIT_REWRITE unless SHUTDOWN_FORCE, and fsyncs AOF before sync RDB save."
+    scope = [ref.component("server"), ref.component("rdb"), ref.component("aof")]
+}
+
+ext.RedisState(ref.component("server"), "multi_transaction_state") {
+    memory_accounting = "client_buffer"
+    cow_impact = "low"
+    form = "model"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "single_owner"
+    phases = ["idle", "watching", "queuing", "dirty", "executing"]
+    transitions = [
+        ael.Transition {
+            from = "idle"
+            to = "watching"
+            via = [ref.component("server").operation("exec_multi_transaction")]
+            condition = "watchForKey registers key in db->watched_keys and c->watched_keys"
+        }
+        ael.Transition {
+            from = "watching"
+            to = "idle"
+            via = [ref.component("server").operation("exec_multi_transaction")]
+            condition = "UNWATCH clears c->watched_keys and CLIENT_DIRTY_CAS"
+        }
+        ael.Transition {
+            from = "idle"
+            to = "queuing"
+            via = [ref.component("server").operation("process_command")]
+            condition = "MULTI sets CLIENT_MULTI on client"
+        }
+        ael.Transition {
+            from = "watching"
+            to = "queuing"
+            via = [ref.component("server").operation("process_command")]
+            condition = "MULTI enters transaction while retaining watched keys"
+        }
+        ael.Transition {
+            from = "watching"
+            to = "dirty"
+            via = [ref.component("server").operation("exec_multi_transaction")]
+            condition = "touchWatchedKey or key expiration marks CLIENT_DIRTY_CAS and unwatches"
+        }
+        ael.Transition {
+            from = "queuing"
+            to = "dirty"
+            via = [ref.component("server").operation("process_command"), ref.component("server").operation("exec_multi_transaction")]
+            condition = "rejectCommand/flagTransaction marks CLIENT_DIRTY_EXEC or watched key becomes dirty"
+        }
+        ael.Transition {
+            from = "queuing"
+            to = "executing"
+            via = [ref.component("server").operation("exec_multi_transaction")]
+            condition = "clean EXEC unwatchAllKeys, sets server.in_exec=1 and CLIENT_DENY_BLOCKING"
+        }
+        ael.Transition {
+            from = "executing"
+            to = "idle"
+            via = [ref.component("server").operation("exec_multi_transaction")]
+            condition = "queued commands completed, discardTransaction freed mstate, server.in_exec=0"
+        }
+        ael.Transition {
+            from = "queuing"
+            to = "idle"
+            via = [ref.component("server").operation("exec_multi_transaction")]
+            condition = "DISCARD or RESET called discardTransaction"
+        }
+        ael.Transition {
+            from = "dirty"
+            to = "idle"
+            via = [ref.component("server").operation("exec_multi_transaction")]
+            condition = "EXEC replied -EXECABORT or null-array (or DISCARD ran) and called discardTransaction"
+        }
+    ]
+    title = "Client WATCH/MULTI/EXEC transaction state (c->mstate, db->watched_keys)"
+    statement = "Per-client queued command buffer and optimistic CAS watched-key registry enforcing atomic single-threaded transaction execution."
+    preserves = [ref.invariant("multi_exec_optimistic_cas_and_recheck")]
+}
+
+ext.RedisState(ref.component("server"), "fork_child_state") {
+    memory_accounting = "untracked_os"
+    cow_impact = "high_write_amplification"
+    fork_isolation_note = "While server.child_pid != -1, updateDictResizePolicy() suppresses dict rehashing up to load factor 5 (dict_force_resize_ratio), and the child adjusts OOM score (CONFIG_OOM_BGCHILD), dismisses unused pages, and reports COW bytes over child_info_pipe."
+    form = "model"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "single_owner"
+    phases = ["idle", "active_child", "reaping"]
+    transitions = [
+        ael.Transition {
+            from = "idle"
+            to = "active_child"
+            via = [ref.component("server").operation("manage_fork_and_shutdown")]
+            condition = "redisFork verified !hasActiveChildProcess(), opened child_info_pipe, and spawned child"
+        }
+        ael.Transition {
+            from = "active_child"
+            to = "reaping"
+            via = [ref.component("server").operation("before_sleep_and_cron")]
+            condition = "serverCron polled receiveChildInfo and waitpid(WNOHANG) observed exit in checkChildrenDone"
+        }
+        ael.Transition {
+            from = "reaping"
+            to = "idle"
+            via = [ref.component("server").operation("before_sleep_and_cron"), ref.component("server").operation("manage_fork_and_shutdown")]
+            condition = "child handler completed (or shutdown killed child), child_pid reset to -1, and dict resize policy restored"
+        }
+    ]
+    title = "Exclusive background fork child state (server.child_pid, child_info_pipe)"
+    statement = "Tracks the single active mutually exclusive RDB, AOF, or module fork child, its COW telemetry pipe, and parent dict-rehashing suppression."
+    preserves = [ref.invariant("exclusive_fork_child_and_safe_shutdown"), ref.invariant("rdb_single_active_child")]
+}
+
+ext.RedisState(ref.component("server"), "shutdown_lifecycle") {
+    memory_accounting = "zmalloc_tracked"
+    cow_impact = "low"
+    form = "model"
+    persistence = "memory"
+    access = "owner_only"
+    concurrency = "single_owner"
+    phases = ["running", "waiting_replicas", "finishing", "exited"]
+    transitions = [
+        ael.Transition {
+            from = "running"
+            to = "waiting_replicas"
+            via = [ref.component("server").operation("manage_fork_and_shutdown")]
+            condition = "prepareForShutdown without SHUTDOWN_NOW saw lagging replicas and paused client writes up to shutdown-timeout"
+        }
+        ael.Transition {
+            from = "waiting_replicas"
+            to = "running"
+            via = [ref.component("server").operation("manage_fork_and_shutdown")]
+            condition = "SHUTDOWN ABORT invoked cancelShutdown and unpaused clients"
+        }
+        ael.Transition {
+            from = "waiting_replicas"
+            to = "finishing"
+            via = [ref.component("server").operation("before_sleep_and_cron")]
+            condition = "serverCron observed isReadyToShutdown() or server.mstime >= shutdown_mstime"
+        }
+        ael.Transition {
+            from = "running"
+            to = "finishing"
+            via = [ref.component("server").operation("manage_fork_and_shutdown")]
+            condition = "no lagging replicas or SHUTDOWN_NOW entered finishShutdown directly"
+        }
+        ael.Transition {
+            from = "finishing"
+            to = "exited"
+            via = [ref.component("server").operation("manage_fork_and_shutdown")]
+            condition = "background children killed, AOF flushed/fsynced, optional RDB saved, and process exited(0)"
+        }
+        ael.Transition {
+            from = "finishing"
+            to = "running"
+            via = [ref.component("server").operation("manage_fork_and_shutdown")]
+            condition = "AOF_WAIT_REWRITE or RDB save failed without SHUTDOWN_FORCE; server stayed online"
+        }
+    ]
+    title = "Graceful shutdown state machine (server.shutdown_mstime, shutdown_flags)"
+    statement = "Coordinates signal/command shutdown requests, replica offset catch-up pauses, background child teardown, final AOF fsync, and sync RDB save."
+    preserves = [ref.invariant("exclusive_fork_child_and_safe_shutdown")]
+}
+
+ext.RedisOp(ref.component("server"), "process_command") {
+    exec_context = "main_thread"
+    title = "Validate command gates and dispatch or queue into MULTI"
+    statement = "Executes the ordered security, ACL, cluster slot, eviction/OOM, persistence-error, replica, loading, script-timeout, and client-pause gates before queuing into MULTI or invoking call()."
+    calls = [
+        ref.component("acl").operation("check_permissions")
+        ref.component("networking").operation("enforce_buffer_limits")
+        ref.component("networking").operation("manage_blocked_and_paused_clients")
+        ref.component("server").operation("call_command")
+    ]
+    writes = [ref.component("server").state("multi_transaction_state")]
+    effects = ["allocates"]
+    errors = {
+        C_ERR = "Client destroyed during gate processing (HTTP cross-protocol abort, self-eviction via maxmemory-clients, or QUIT)."
+        RejectedCommand = "Replies with -NOAUTH, -NOPERM, -MOVED/-ASK/-CROSSSLOT, -OOM, -MISCONF, -READONLY, -LOADING, or -BUSY; flags CLIENT_DIRTY_EXEC inside MULTI or aborts EXEC."
+    }
     preserves = [
-        ref.invariant("propagation_matches_execution")
-        ref.invariant("acl_checked_before_execution")
-        ref.invariant("watched_key_aborts_exec")
-        ref.invariant("aof_always_durable")
-        ref.invariant("single_snapshot_child")
-        ref.invariant("main_thread_owns_dataset")
-        ref.invariant("paused_dataset_is_static")
-        ref.invariant("script_atomicity")
+        ref.invariant("process_command_gate_order")
+        ref.invariant("acl_enforced_before_command_execution")
+        ref.invariant("cluster_slot_routing_enforced_before_exec")
+        ref.invariant("maxmemory_and_client_buffer_bounds_enforced")
     ]
+}
+
+ext.RedisOp(ref.component("server"), "call_command") {
+    exec_context = "main_thread"
+    title = "Execute command re-entrantly and propagate deterministic effects"
+    statement = "Runs c->cmd->proc(c) tracking server.in_nested_call, fixed_time_expire, server.dirty, latency/slowlog/MONITOR/tracking hooks, and flushes also_propagate atomically (wrapped in MULTI/EXEC when > 1 op) plus pending client-side invalidations at top-level exit."
+    calls = [
+        ref.component("observability").operation("record_latency_sample")
+        ref.component("observability").operation("push_slowlog_entry")
+        ref.component("networking").operation("track_client_keys")
+        ref.component("aof").operation("feed_aof")
+    ]
+    effects = ["allocates"]
+    post = [
+        "Restores client propagation flags and server.core_propagates across recursive call() frames."
+        "propagatePendingCommands() runs strictly before trackingHandlePendingKeyInvalidations() at in_nested_call == 0."
+    ]
+    preserves = [
+        ref.invariant("command_execution_serialized_on_main_thread")
+        ref.invariant("replica_and_aof_receive_deterministic_effects")
+    ]
+}
+
+ext.RedisOp(ref.component("server"), "before_sleep_and_cron") {
+    exec_context = "main_thread"
+    title = "Drive beforeSleep durability/reply barrier and serverCron periodic tasks"
+    statement = "beforeSleep orders blocked timeouts, threaded reads, TLS pending data, cluster/fast-expire, unblocked clients, BCAST invalidations, flushAppendOnlyFile(0), threaded reply writes, client eviction, and moduleReleaseGIL() last; serverCron drives dynamic hz, watchdog, child COW polling/reaping, auto RDB/AOF triggers, postponed AOF retries, pause expiry, and shutdown progression."
+    calls = [
+        ref.component("networking").operation("manage_blocked_and_paused_clients")
+        ref.component("networking").operation("threaded_io_reads")
+        ref.component("aof").operation("flush_aof")
+        ref.component("networking").operation("threaded_io_writes")
+        ref.component("networking").operation("enforce_buffer_limits")
+        ref.component("aof").operation("rewrite_aof_background")
+        ref.component("rdb").operation("save_background")
+        ref.component("server").operation("manage_fork_and_shutdown")
+    ]
+    reads = [ref.component("server").state("fork_child_state"), ref.component("server").state("shutdown_lifecycle")]
+    writes = [ref.component("server").state("fork_child_state"), ref.component("server").state("shutdown_lifecycle")]
+    effects = ["io", "blocking"]
+    preserves = [
+        ref.invariant("before_sleep_aof_before_reply_and_gil_last")
+        ref.invariant("ae_barrier_write_before_reply")
+    ]
+}
+
+ext.RedisOp(ref.component("server"), "exec_multi_transaction") {
+    exec_context = "main_thread"
+    title = "Execute or abort optimistic WATCH/MULTI/EXEC/DISCARD transaction"
+    statement = "Manages db->watched_keys registration/touching, aborts EXEC on CLIENT_DIRTY_EXEC (-EXECABORT) or touched/expired WATCHed keys (null-array), and executes clean queued commands atomically under server.in_exec=1 and CLIENT_DENY_BLOCKING with per-command EXEC-time ACL re-verification."
+    calls = [
+        ref.component("acl").operation("check_permissions")
+        ref.component("server").operation("call_command")
+    ]
+    reads = [ref.component("server").state("multi_transaction_state")]
+    writes = [ref.component("server").state("multi_transaction_state")]
+    effects = ["allocates"]
+    errors = {
+        ExecAbort = "CLIENT_DIRTY_EXEC set during queueing discards transaction and replies -EXECABORT."
+        DirtyCas = "Touched or expired WATCHed key discards transaction and replies RESP2/RESP3 null-array."
+        ExecTimeAclRevoked = "Replies inline -NOPERM for a queued command whose ACL permission was revoked before EXEC."
+    }
+    preserves = [
+        ref.invariant("multi_exec_optimistic_cas_and_recheck")
+        ref.invariant("command_execution_serialized_on_main_thread")
+    ]
+}
+
+ext.RedisOp(ref.component("server"), "manage_config") {
+    exec_context = "main_thread"
+    durability_stage = "atomic_rename"
+    commits = "CONFIG SET backs up old values, runs all setters and deduplicated apply_fns; CONFIG REWRITE renders updated config preserving comments, writes temp file with mkostemp(O_CLOEXEC), fsync(2)s, fchmod(0644 & ~umask)s, and atomically rename(2)s over server.configfile."
+    rollback_on_error = "CONFIG SET finishes redacting all SENSITIVE_CONFIG arguments and calls restoreBackupConfig() on any setter or apply_fn error leaving live config unchanged; CONFIG REWRITE closes fd and unlinks the temp file on any write/fsync/chmod/rename error."
+    title = "Atomically apply CONFIG SET and persist CONFIG REWRITE"
+    statement = "Enforces IMMUTABLE_CONFIG, PROTECTED_CONFIG (enable-protected-configs), DENY_LOADING_CONFIG, and SENSITIVE_CONFIG argument redaction with all-or-nothing rollback on CONFIG SET and atomic temp+fsync+rename persistence on CONFIG REWRITE."
+    effects = ["io", "blocking", "allocates"]
+    errors = {
+        ProtectedOrImmutable = "Rejects immutable or gated protected configs without mutating state while still redacting sensitive arguments."
+        SetOrApplyFailed = "Restores all backed-up config values and re-runs apply_fns on partial failure."
+        RewriteIoError = "Unlinks temp config file and returns error leaving original redis.conf untouched."
+    }
+    preserves = [ref.invariant("config_set_atomic_rollback_and_redaction")]
+}
+
+ext.RedisOp(ref.component("server"), "manage_fork_and_shutdown") {
+    exec_context = "main_or_fork_child"
+    handoff_to = "fork_child"
+    handoff_channel = "redisFork() -> child_info_pipe (COW/progress IPC) + waitpid(WNOHANG) in checkChildrenDone"
+    durability_stage = "fsynced"
+    commits = "redisFork enforces single active exclusive child, opens child_info_pipe, freezes dict rehashing, and configures child signals/OOM score/page dismissal; finishShutdown kills bg children, force-flushes and redis_fsyncs AOF, and performs sync rdbSave before exit(0)."
+    rollback_on_error = "On fork failure closes child_info_pipe and returns -1 leaving parent state untouched; during shutdown, lags pause clients up to shutdown-timeout (abortable via SHUTDOWN ABORT), and AOF_WAIT_REWRITE or RDB save failure aborts shutdown unless SHUTDOWN_FORCE is set."
+    title = "Coordinate exclusive fork children and graceful durable SHUTDOWN"
+    statement = "Enforces mutually exclusive CHILD_TYPE_RDB/AOF/MODULE forks with COW mitigation and orchestrates replica-draining, child-canceling, AOF-fsyncing, RDB-saving graceful shutdown."
+    calls = [
+        ref.component("networking").operation("manage_blocked_and_paused_clients")
+        ref.component("aof").operation("flush_aof")
+        ref.component("rdb").operation("save_disk")
+        ref.component("rdb").operation("remove_temp_file")
+    ]
+    reads = [ref.component("server").state("fork_child_state"), ref.component("server").state("shutdown_lifecycle")]
+    writes = [ref.component("server").state("fork_child_state"), ref.component("server").state("shutdown_lifecycle")]
+    effects = ["io", "blocking"]
+    errors = {
+        EEXIST = "redisFork refuses to fork a second mutually exclusive child while hasActiveChildProcess() is true."
+        ShutdownDeferredOrAborted = "Returns C_ERR while waiting for lagging replicas (shutdown_mstime set) or when AOF_WAIT_REWRITE / RDB save fails without SHUTDOWN_FORCE."
+    }
+    preserves = [ref.invariant("exclusive_fork_child_and_safe_shutdown"), ref.invariant("rdb_single_active_child")]
+}
+
+ael.Flow("command_dispatch_and_durability_tick") {
+    mode = "pipeline"
+    trigger = ref.component("server").operation("process_command")
+    title = "Command gatekeeping, re-entrant execution, and pre-reply AOF flush"
+    statement = "Validates client command gates, executes on the main thread accumulating deterministic write effects, propagates atomically at top-level call() exit, and flushes AOF in beforeSleep before replying."
+    steps = [
+        ael.Step(ref.component("server").operation("process_command")) {
+            action = "Run security, auth, ACL, cluster slot, eviction/OOM, persistence, replica, and pause gates."
+        }
+        ael.Step(ref.component("server").operation("call_command")) {
+            action = "Execute command handler and flush also_propagate (MULTI/EXEC-wrapped if >1 op) plus pending tracking invalidations."
+        }
+        ael.Step(ref.component("server").operation("before_sleep_and_cron")) {
+            action = "Flush AOF to disk before flushing client reply buffers and releasing module GIL last."
+        }
+    ]
+    preserves = [
+        ref.invariant("process_command_gate_order")
+        ref.invariant("before_sleep_aof_before_reply_and_gil_last")
+        ref.invariant("replica_and_aof_receive_deterministic_effects")
+    ]
+}
+
+ael.Decision("reentrant_call_top_level_propagation") {
+    title = "Defer multi-op propagation and tracking invalidations until top-level call() exits"
+    statement = "Nested call() frames (EXEC, Lua scripts, modules) append mutations to server.also_propagate and emit them in afterCommand() once server.in_nested_call reaches 0, wrapping >1 op in MULTI/EXEC before flushing tracking_pending_keys."
+    rationale = "Guarantees replicas and AOF apply compound mutations atomically and prevents client-side cache invalidation pushes from interleaving inside a transaction or command response."
+    motivated_by = [ref.invariant("replica_and_aof_receive_deterministic_effects")]
+    governs = [ref.component("server").operation("call_command")]
+    rejected_alternatives = {
+        propagate_per_inner_call = "Streaming inner commands individually breaks transaction atomicity on replicas and interleaves cache invalidations mid-reply."
+    }
+}
+
+ael.Decision("protected_config_default_deny") {
+    title = "Gate dangerous configs and commands behind immutable startup flags defaulting to no"
+    statement = "enable-protected-configs, enable-debug-command, and enable-module-command are IMMUTABLE_CONFIG directives defaulting to no, blocking runtime modification of filesystem/execution controls over remote connections."
+    rationale = "Defense-in-depth ensures a compromised network client with admin credentials still cannot redirect persistence directories, load arbitrary shared libraries, or inject crash/sleep faults unless explicitly opted in at server startup."
+    motivated_by = [ref.requirement("atomic_command_execution_and_transactions")]
+    governs = [
+        ref.component("server").config("enable_protected_configs")
+        ref.component("server").config("enable_debug_command")
+        ref.component("server").operation("manage_config")
+    ]
+    rejected_alternatives = {
+        dynamic_protected_flags = "Allowing CONFIG SET to flip enable-protected-configs at runtime defeats the privilege boundary."
+    }
 }
 
 impl.Bind(ref.component("server")) {
     owns = [
-        impl.glob("src/server.*", purpose = "Core runtime (server.c) and umbrella header (server.h) shared across all server-side subsystems.")
-        impl.glob("src/config.c", purpose = "Config file parsing, atomic CONFIG SET with rollback, and atomic CONFIG REWRITE.")
-        impl.glob("src/commands.c", purpose = "Generated command table produced from src/commands/*.json; never hand-edit.")
-        impl.glob("src/multi.c", purpose = "MULTI/EXEC/DISCARD transaction queueing and optimistic WATCH/UNWATCH CAS.")
-        impl.glob("src/debug.c", purpose = "Protected DEBUG commands, crash backtraces, and assertion diagnostics.")
-        impl.glob("src/latency.*", purpose = "Latency monitor samples, doctor diagnostics, and per-command HdrHistogram hooks.")
-        impl.glob("src/slowlog.*", purpose = "Bounded ring buffer recording commands exceeding slowlog-log-slower-than.")
-        impl.glob("src/sparkline.*", purpose = "ASCII sparkline rendering for latency graphs.")
-        impl.glob("src/lolwut*", purpose = "LOLWUT version-specific generative art commands.")
-        impl.glob("src/asciilogo.h", purpose = "Startup banner ASCII artwork.")
-        impl.glob("src/childinfo.c", purpose = "Pipe IPC carrying COW memory stats from forked snapshot children back to main_loop.")
-        impl.glob("src/syncio.c", purpose = "Blocking socket I/O helpers with millisecond deadlines used by MIGRATE and synchronous handshakes.")
+        impl.glob("src/server.*")
+        impl.glob("src/commands.c")
+        impl.glob("src/config.c")
+        impl.glob("src/multi.c")
+        impl.glob("src/childinfo.c")
+        impl.glob("src/asciilogo.h")
     ]
-}
-
-# --- State -----------------------------------------------------------------
-
-ext.RedisState(ref.component("server"), "pending_propagation") {
-    title = "Pending propagation queue"
-    form = "log"
-    persistence = "memory"
-    access = "owner_only"
-    concurrency = "single_owner"
-    durability_stage = "volatile"
-    owner_executor = "main_loop"
-    statement = "server.also_propagate: ordered redisOp array of effects queued during the current outermost call()."
-    preserves = [ref.invariant("propagation_matches_execution")]
-}
-
-ext.RedisState(ref.component("server"), "transaction_state") {
-    title = "Client MULTI/WATCH state"
-    form = "model"
-    persistence = "memory"
-    access = "owner_only"
-    concurrency = "single_owner"
-    durability_stage = "volatile"
-    owner_executor = "main_loop"
-    phases = ["normal", "queuing", "dirty_cas", "dirty_exec", "executing"]
-    transitions = [
-        ael.Transition { from = "normal", to = "queuing", via = [ref.component("server").operation("multi_watch")], condition = "MULTI received outside an open transaction" }
-        ael.Transition { from = "queuing", to = "dirty_exec", via = [ref.component("server").operation("queue_transaction_cmd")], condition = "command failed queue-time validation (flagTransaction sets CLIENT_DIRTY_EXEC)" }
-        ael.Transition { from = "queuing", to = "dirty_cas", via = [ref.component("server").operation("multi_watch")], condition = "touchWatchedKey() or isWatchedKeyExpired() sets CLIENT_DIRTY_CAS" }
-        ael.Transition { from = "queuing", to = "executing", via = [ref.component("server").operation("exec_transaction")], condition = "EXEC with neither CLIENT_DIRTY_EXEC nor CLIENT_DIRTY_CAS" }
-        ael.Transition { from = "executing", to = "normal", via = [ref.component("server").operation("exec_transaction")], condition = "all queued commands executed; discardTransaction clears state" }
-        ael.Transition { from = "dirty_cas", to = "normal", via = [ref.component("server").operation("exec_transaction"), ref.component("server").operation("discard_transaction")], condition = "EXEC returns null array or DISCARD clears transaction" }
-        ael.Transition { from = "dirty_exec", to = "normal", via = [ref.component("server").operation("exec_transaction"), ref.component("server").operation("discard_transaction")], condition = "EXEC returns -EXECABORT or DISCARD clears transaction" }
-        ael.Transition { from = "queuing", to = "normal", via = [ref.component("server").operation("discard_transaction")], condition = "DISCARD clears queue and unwatches keys" }
-    ]
-    statement = "Per-client c->mstate command queue, c->watched_keys list, and db->watched_keys map governing MULTI/WATCH/EXEC/DISCARD."
-    preserves = [ref.invariant("watched_key_aborts_exec")]
-}
-
-ext.RedisState(ref.component("server"), "child_process") {
-    title = "Active fork child state"
-    form = "model"
-    persistence = "kernel"
-    access = "shared_read"
-    concurrency = "single_owner"
-    durability_stage = "volatile"
-    owner_executor = "main_loop"
-    phases = ["none", "rdb", "aof", "module"]
-    transitions = [
-        ael.Transition { from = "none", to = "rdb", via = [ref.component("server").operation("fork_child")], condition = "BGSAVE, save point, or full sync" }
-        ael.Transition { from = "none", to = "aof", via = [ref.component("server").operation("fork_child")], condition = "BGREWRITEAOF or auto-rewrite" }
-        ael.Transition { from = "none", to = "module", via = [ref.component("server").operation("fork_child")], condition = "RM_Fork" }
-        ael.Transition { from = "rdb", to = "none", via = [ref.component("server").operation("check_children_done")] }
-        ael.Transition { from = "aof", to = "none", via = [ref.component("server").operation("check_children_done")] }
-        ael.Transition { from = "module", to = "none", via = [ref.component("server").operation("check_children_done")] }
-    ]
-    statement = "server.child_pid/child_type: the single active exclusive fork child plus its info pipe for COW stats."
-    preserves = [ref.invariant("single_snapshot_child")]
-}
-
-ext.RedisState(ref.component("server"), "runtime_config") {
-    title = "Runtime server configuration"
-    form = "model"
-    persistence = "memory"
-    access = "shared_read"
-    concurrency = "single_owner"
-    durability_stage = "volatile"
-    owner_executor = "main_loop"
-    statement = "Fields of struct redisServer populated from standardConfig entries at boot and mutated atomically by CONFIG SET."
-}
-
-ext.RedisConfig(ref.component("server"), "protected_commands") {
-    title = "Protected commands gate"
-    set_at = "boot"
-    runtime_mutable = False
-    values = ["no", "yes", "local"]
-    default = "no"
-    statement = "enable-debug-command / enable-module-command gate DEBUG and MODULE (CMD_PROTECTED) per connection origin."
-}
-
-# --- Operations ------------------------------------------------------------
-
-ext.RedisOp(ref.component("server"), "main") {
-    title = "Server boot entrypoint"
-    executor = "main_loop"
-    statement = "Parses args and config, initializes subsystems, loads data from disk, and enters the aeMain event loop."
-    calls = [ref.component("persistence").operation("aof_load"), ref.component("persistence").operation("rdb_load")]
-    pre = ["Process starts with valid command-line arguments and readable config file if specified."]
-    post = ["Subsystems initialized, dataset loaded from AOF or RDB, listeners bound, and aeMain running."]
-    errors = {
-        ConfigOrLoadFatal = "Invalid config directive, bind failure, or fatal AOF/RDB load error exits the process with code 1."
-    }
-    effects = { has = ["io", "blocking", "allocates"] }
-}
-
-impl.Bind(ref.component("server").operation("main")) {
-    code = [
-        impl.symbol("main", file = "src/server.c", purpose = "Dispatches argv[0] to redis-check-rdb/redis-check-aof or redis-sentinel/--sentinel, parses config, boots server, and runs aeMain.")
-        impl.symbol("initServer", file = "src/server.c", purpose = "Initializes event loop, databases, shared objects, bio threads, listeners, and cron timer.")
-        impl.symbol("loadDataFromDisk", file = "src/server.c", purpose = "Branches on server.aof_state == AOF_ON to load AOF manifest exclusively over dump.rdb, else loads RDB.")
-    ]
-}
-
-ext.RedisOp(ref.component("server"), "process_command") {
-    title = "Command gate and dispatch"
-    interface = ref.interface("resp_protocol")
-    executor = "main_loop"
-    statement = "Validates and gates a parsed command, then queues it inside MULTI or executes it via call()."
-    calls = [
-        ref.component("acl").operation("check_permissions")
-        ref.component("cluster").operation("route_command")
-        ref.component("keyspace").operation("perform_evictions")
-        ref.component("server").operation("queue_transaction_cmd")
-        ref.component("server").operation("call")
-    ]
-    reads = [ref.component("server").state("runtime_config")]
-    pre = ["Called on main_loop with c->argv populated; server.in_exec and server.in_script are 0 unless a script timed out."]
-    post = [
-        "A rejected command produces exactly one error reply and flags an open MULTI with CLIENT_DIRTY_EXEC."
-        "Writes are refused with -MISCONF on a master after a failed BGSAVE (stop-writes-on-bgsave-error) or AOF write/bio-fsync error."
-        "Writes are refused with -NOREPLICAS when fewer than min-replicas-to-write replicas acked within min-replicas-max-lag."
-    ]
-    errors = {
-        NOAUTH = "authRequired(c) and the command lacks CMD_NO_AUTH."
-        NOPERM = "ACLCheckAllPerm denied command, key, or channel; an ACL LOG entry is added."
-        MOVED_ASK = "Cluster mode and the key's slot is served elsewhere; client is redirected."
-        OOM = "maxmemory reached, eviction failed, and the command is DENYOOM (or any queued command in MULTI)."
-        MISCONF = "Last background save or AOF write/fsync failed on a master; also blocks PING."
-        READONLY = "Replica with replica-read-only yes and the sender is not the master."
-        BUSY = "A script or function exceeded script-time-limit; only allow-busy commands run."
-    }
-    preserves = [ref.invariant("acl_checked_before_execution"), ref.invariant("paused_dataset_is_static")]
-    satisfies = [ref.requirement("resp_command_service")]
 }
 
 impl.Bind(ref.component("server").operation("process_command")) {
+    code = [impl.symbol("processCommand", file = "src/server.c")]
+    verified_by = [
+        impl.file("tests/unit/auth.tcl", purpose = "Verifies pre-auth CMD_NO_AUTH gate ordering in processCommand.")
+        impl.file("tests/unit/introspection.tcl", purpose = "Verifies CMD_PROTECTED DEBUG gate and command rejection behavior.")
+    ]
+}
+
+impl.Bind(ref.component("server").operation("call_command")) {
+    code = [impl.symbol("call", file = "src/server.c")]
+    verified_by = [
+        impl.file("tests/unit/introspection-2.tcl", purpose = "Verifies command stats, rewritten commands, and script/MULTI call accounting.")
+        impl.file("tests/unit/multi.tcl", purpose = "Verifies nested call() execution and MULTI/EXEC effect propagation.")
+    ]
+}
+
+impl.Bind(ref.component("server").operation("before_sleep_and_cron")) {
     code = [
-        impl.symbol("processCommand", file = "src/server.c", purpose = "Enforces strict gate order: command filters, lookup/arity, protected, auth, NO_MULTI, ACL, cluster redirect, client eviction, maxmemory (performEvictions), MISCONF, min-replicas, replica read-only, RESP2 pubsub context, stale replica, loading, busy script, and pause.")
-        impl.symbol("rejectCommand", file = "src/server.c", purpose = "Emits one error reply and marks any open MULTI transaction CLIENT_DIRTY_EXEC.")
-        impl.symbol("writeCommandsDeniedByDiskError", file = "src/server.c", purpose = "Checks whether failed BGSAVE or AOF write/bio-fsync triggers -MISCONF write refusal.")
+        impl.symbol("beforeSleep", file = "src/server.c")
+        impl.symbol("serverCron", file = "src/server.c")
     ]
-    verified_by = [impl.file("tests/unit/acl.tcl"), impl.file("tests/unit/maxmemory.tcl"), impl.file("tests/unit/pause.tcl")]
+    verified_by = [
+        impl.file("tests/integration/aof.tcl", purpose = "Verifies beforeSleep flushes AOF before client replies.")
+    ]
 }
 
-ext.RedisOp(ref.component("server"), "call") {
-    title = "Command proc invocation"
-    executor = "main_loop"
-    statement = "Executes one command proc, records stats, slowlog and latency, and queues its effects for propagation."
-    calls = [ref.component("server").operation("propagate_pending")]
-    writes = [ref.component("server").state("pending_propagation")]
-    pre = ["Called on main_loop (or under module GIL) after command lookup and permission gates."]
-    post = ["If the command dirtied the dataset (or forced propagation), its argv is appended to also_propagate before nested effects drain."]
-    preserves = [ref.invariant("propagation_matches_execution")]
-}
-
-impl.Bind(ref.component("server").operation("call")) {
+impl.Bind(ref.component("server").operation("exec_multi_transaction")) {
     code = [
-        impl.symbol("call", file = "src/server.c", purpose = "Re-entrant across EXEC, EVAL, and RM_Call; saves/restores server.core_propagates so only the outermost core call drains also_propagate, honoring CLIENT_FORCE_*/CLIENT_PREVENT_* flags.")
-        impl.symbol("afterCommand", file = "src/server.c", purpose = "Drains pending_propagation via propagatePendingCommands() once the outermost core call unwinds.")
+        impl.symbol("execCommand", file = "src/multi.c")
+        impl.symbol("watchForKey", file = "src/multi.c")
     ]
-    verified_by = [impl.file("tests/unit/multi.tcl"), impl.file("tests/unit/moduleapi/propagate.tcl")]
+    verified_by = [
+        impl.file("tests/unit/multi.tcl", purpose = "Exercises WATCH/MULTI/EXEC/DISCARD CAS aborts, DIRTY_EXEC errors, and expired watched keys.")
+    ]
 }
 
-ext.RedisOp(ref.component("server"), "propagate_pending") {
-    title = "Drain pending propagation"
-    executor = "main_loop"
-    statement = "Queues effects via alsoPropagate and drains them to the AOF buffer and replication stream, wrapping >1 ops in MULTI/EXEC."
-    calls = [ref.component("persistence").operation("aof_feed"), ref.component("replication").operation("feed_replicas")]
-    reads = [ref.component("server").state("pending_propagation")]
-    writes = [ref.component("server").state("pending_propagation")]
-    pre = ["Clients are not paused for writes unless inside the transaction that started the pause (asserted in propagateNow)."]
-    post = ["also_propagate is empty; a single op is emitted unwrapped while multi-op batches are bracketed by MULTI/EXEC."]
-    effects = { forbids = ["io", "blocking"] }
-    preserves = [ref.invariant("propagation_matches_execution"), ref.invariant("paused_dataset_is_static")]
-}
-
-impl.Bind(ref.component("server").operation("propagate_pending")) {
+impl.Bind(ref.component("server").operation("manage_config")) {
     code = [
-        impl.symbol("propagatePendingCommands", file = "src/server.c", purpose = "Drains also_propagate from afterCommand(), activeExpireCycle, performEvictions, handleClientsBlockedOnKeys, and module contexts, wrapping >1 ops in MULTI/EXEC.")
-        impl.symbol("alsoPropagate", file = "src/server.c", purpose = "Appends a command effect onto server.also_propagate in execution order.")
-        impl.symbol("propagateNow", file = "src/server.c", purpose = "Emits one operation to feedAppendOnlyFile() and replicationFeedSlaves(); asserts no client write pause outside a transaction.")
+        impl.symbol("configSetCommand", file = "src/config.c")
+        impl.symbol("rewriteConfig", file = "src/config.c")
     ]
-    verified_by = [impl.file("tests/unit/multi.tcl")]
+    verified_by = [
+        impl.file("tests/unit/introspection.tcl", purpose = "Verifies CONFIG SET rollback on set/apply errors, protected/immutable gates, redaction, and CONFIG REWRITE.")
+    ]
 }
 
-ext.RedisCommand(ref.component("server"), "multi_watch") {
-    title = "MULTI and WATCH commands"
-    interface = ref.interface("resp_protocol")
-    arity = -1
-    flags = ["noscript", "loading", "stale", "fast", "no_multi"]
-    acl = ["@fast", "@transaction"]
-    statement = "Opens a transaction (MULTI) or registers optimistic CAS watches (WATCH/UNWATCH), flagging clients CLIENT_DIRTY_CAS on key modification or expiry."
-    writes = [ref.component("server").state("transaction_state")]
-    pre = ["MULTI and WATCH are rejected if CLIENT_MULTI is already set (no nested transactions or WATCH inside MULTI)."]
-    post = [
-        "MULTI sets CLIENT_MULTI and replies +OK."
-        "WATCH links client and key in db->watched_keys and c->watched_keys; any subsequent signalModifiedKey marks CLIENT_DIRTY_CAS."
-    ]
-    errors = {
-        NestedMulti = "MULTI inside MULTI replies ERR MULTI calls can not be nested."
-        WatchInsideMulti = "WATCH inside MULTI is rejected with CMD_NO_MULTI and flags CLIENT_DIRTY_EXEC."
-    }
-    preserves = [ref.invariant("watched_key_aborts_exec")]
-}
-
-impl.Bind(ref.component("server").operation("multi_watch")) {
+impl.Bind(ref.component("server").operation("manage_fork_and_shutdown")) {
     code = [
-        impl.symbol("multiCommand", file = "src/multi.c", purpose = "Opens a transaction by setting CLIENT_MULTI (rejecting nested MULTI).")
-        impl.symbol("watchCommand", file = "src/multi.c", purpose = "Registers watched keys in db->watched_keys and c->watched_keys.")
-        impl.symbol("unwatchCommand", file = "src/multi.c", purpose = "Clears all active WATCH registrations for the client.")
-        impl.symbol("touchWatchedKey", file = "src/multi.c", purpose = "Marks every client watching a mutated key CLIENT_DIRTY_CAS.")
-        impl.symbol("isWatchedKeyExpired", file = "src/multi.c", purpose = "Detects logical TTL expiration of a watched key even when no active delete ran before EXEC.")
+        impl.symbol("redisFork", file = "src/server.c")
+        impl.symbol("prepareForShutdown", file = "src/server.c")
+        impl.symbol("receiveChildInfo", file = "src/childinfo.c")
     ]
-    verified_by = [impl.file("tests/unit/multi.tcl")]
-}
-
-ext.RedisOp(ref.component("server"), "queue_transaction_cmd") {
-    title = "Queue transaction command"
-    executor = "main_loop"
-    statement = "Appends a validated command into c->mstate during MULTI, or marks CLIENT_DIRTY_EXEC on any queue-time rejection."
-    writes = [ref.component("server").state("transaction_state")]
-    pre = ["Client has CLIENT_MULTI set and is not executing EXEC/DISCARD/MULTI/WATCH/RESET."]
-    post = [
-        "Valid commands transfer argv ownership into c->mstate.commands and reply +QUEUED."
-        "Any command rejected at queue time calls flagTransaction(), setting CLIENT_DIRTY_EXEC so EXEC returns -EXECABORT."
-    ]
-    errors = {
-        QueueRejection = "Unknown command, wrong arity, NO_MULTI, auth, or ACL failure sets CLIENT_DIRTY_EXEC and replies with the specific error."
-    }
-    effects = { has = ["allocates"], forbids = ["io", "blocking"] }
-    preserves = [ref.invariant("watched_key_aborts_exec")]
-}
-
-impl.Bind(ref.component("server").operation("queue_transaction_cmd")) {
-    code = [
-        impl.symbol("queueMultiCommand", file = "src/multi.c", purpose = "Appends argv to c->mstate; skips allocating entries once CLIENT_DIRTY_CAS or CLIENT_DIRTY_EXEC is set so pipelined commands do not waste RAM.")
-        impl.symbol("flagTransaction", file = "src/multi.c", purpose = "Marks an open MULTI transaction CLIENT_DIRTY_EXEC after a queue-time rejection.")
-        impl.symbol("execCommandAbort", file = "src/multi.c", purpose = "Immediately discards the transaction and replies -EXECABORT when EXEC itself fails pre-execution gates (such as OOM or cluster state).")
-    ]
-    verified_by = [impl.file("tests/unit/multi.tcl")]
-}
-
-ext.RedisCommand(ref.component("server"), "exec_transaction") {
-    title = "EXEC transaction command"
-    interface = ref.interface("resp_protocol")
-    arity = 1
-    flags = ["noscript", "loading", "stale", "no_prop_ok"]
-    acl = ["@slow", "@transaction"]
-    statement = "Atomically runs queued MULTI commands back-to-back, distinguishing queue-error EXECABORT, dirty-WATCH null reply, and non-rollback per-command runtime errors."
-    reads = [ref.component("server").state("transaction_state")]
-    writes = [ref.component("server").state("transaction_state")]
-    calls = [ref.component("acl").operation("check_permissions"), ref.component("server").operation("call")]
-    pre = ["Client has CLIENT_MULTI set; processCommand has verified OOM, MISCONF, min-replicas, and pause gates for aggregated mstate.cmd_flags."]
-    post = [
-        "On CLIENT_DIRTY_EXEC: replies -EXECABORT, executes zero commands, and calls discardTransaction()."
-        "On CLIENT_DIRTY_CAS (including expired watched key): replies null array (*-1 / RESP3 _), executes zero commands, and calls discardTransaction()."
-        "Otherwise: unwatches keys, runs every queued command without interleaving, wraps effects via propagatePendingCommands, and clears MULTI state."
-    ]
-    errors = {
-        WithoutMulti = "ERR EXEC without MULTI when CLIENT_MULTI is not set."
-        EXECABORT = "CLIENT_DIRTY_EXEC set by an earlier queue-time error (or execCommandAbort): transaction discarded with zero commands run."
-        NullReplyDirtyCAS = "CLIENT_DIRTY_CAS set because a WATCHed key was modified or expired: null array returned, zero commands run."
-        PerCommandRuntimeOrACL = "WRONGTYPE, ACL revocation (NOPERM), or command runtime error populates only that array element; sibling commands still execute without rollback."
-    }
-    preserves = [
-        ref.invariant("watched_key_aborts_exec")
-        ref.invariant("acl_checked_before_execution")
-        ref.invariant("propagation_matches_execution")
+    verified_by = [
+        impl.file("tests/unit/shutdown.tcl", purpose = "Tests SHUTDOWN SAVE/NOSAVE/FORCE and signal temp cleanup.")
+        impl.file("tests/integration/shutdown.tcl", purpose = "Tests replica catch-up pause, SHUTDOWN NOW/ABORT, and AOF/RDB shutdown durability.")
+        impl.file("tests/unit/other.tcl", purpose = "Verifies dict rehashing pauses while a fork child is active.")
     ]
 }
 
-impl.Bind(ref.component("server").operation("exec_transaction")) {
-    code = [impl.symbol("execCommand", file = "src/multi.c", purpose = "Checks isWatchedKeyExpired() and CLIENT_DIRTY_CAS/EXEC, sets server.in_exec=1 and CLIENT_DENY_BLOCKING, re-checks ACLCheckAllPerm per queued command, and records per-command runtime/ACL errors in their own reply slot without rolling back siblings.")]
-    verified_by = [impl.file("tests/unit/multi.tcl")]
-}
-
-ext.RedisCommand(ref.component("server"), "discard_transaction") {
-    title = "DISCARD transaction command"
-    interface = ref.interface("resp_protocol")
-    arity = 1
-    flags = ["noscript", "loading", "stale", "fast"]
-    acl = ["@fast", "@transaction"]
-    statement = "Aborts an open MULTI transaction, freeing queued commands, clearing dirty flags, and unwatching all keys."
-    writes = [ref.component("server").state("transaction_state")]
-    pre = ["Client has CLIENT_MULTI set."]
-    post = ["mstate freed, CLIENT_MULTI/CLIENT_DIRTY_CAS/CLIENT_DIRTY_EXEC cleared, all WATCHed keys released, replies +OK."]
-    errors = {
-        WithoutMulti = "ERR DISCARD without MULTI when CLIENT_MULTI is not set."
-    }
-    preserves = [ref.invariant("watched_key_aborts_exec")]
-}
-
-impl.Bind(ref.component("server").operation("discard_transaction")) {
-    code = [impl.symbol("discardCommand", file = "src/multi.c"), impl.symbol("discardTransaction", file = "src/multi.c")]
-    verified_by = [impl.file("tests/unit/multi.tcl")]
-}
-
-ext.RedisOp(ref.component("server"), "before_sleep") {
-    title = "Event loop before-sleep hook"
-    executor = "main_loop"
-    commits = [
-        ext.RedisCommit { kind = "reply", durability = "volatile" }
+impl.Bind(ref.invariant("process_command_gate_order")) {
+    verified_by = [
+        impl.file("tests/unit/auth.tcl", purpose = "Tests authentication enforcement prior to protected commands.")
+        impl.file("tests/unit/acl.tcl", purpose = "Tests ACL rejection inside processCommand.")
+        impl.file("tests/unit/introspection.tcl", purpose = "Tests enable-debug-command protection in processCommand.")
     ]
-    statement = "Per-iteration housekeeping before polling: fast expire, unblocks, tracking broadcasts, AOF flush, I/O reply fan-out, then module GIL release."
-    calls = [
-        ref.component("persistence").operation("aof_flush")
-        ref.component("networking").operation("write_replies")
-        ref.component("keyspace").operation("active_expire")
-        ref.component("module_api").operation("gil")
+}
+
+impl.Bind(ref.invariant("before_sleep_aof_before_reply_and_gil_last")) {
+    verified_by = [
+        impl.file("tests/integration/aof.tcl", purpose = "Verifies AOF flush ordering prior to client reply delivery.")
+        impl.file("tests/unit/moduleapi/blockonbackground.tcl", purpose = "Verifies module GIL handoff around reactor sleep.")
     ]
-    pre = ["Invoked on main_loop by aeProcessEvents() before blocking in aeApiPoll()."]
-    post = ["Pending AOF bytes flushed per policy, client replies dispatched or armed with write handlers, async-free queue drained, and module GIL released."]
-    effects = { has = ["io"] }
-    preserves = [ref.invariant("main_thread_owns_dataset"), ref.invariant("aof_always_durable")]
 }
 
-impl.Bind(ref.component("server").operation("before_sleep")) {
-    code = [impl.symbol("beforeSleep", file = "src/server.c", purpose = "Strictly orders flushAppendOnlyFile(0) before handleClientsWithPendingWritesUsingThreads() so appendfsync=always reaches media before replies leave; releases moduleGIL last with no keyspace work after it.")]
-    verified_by = [impl.file("tests/integration/aof.tcl")]
-}
-
-ext.RedisOp(ref.component("server"), "server_cron") {
-    title = "Server cron timer loop"
-    executor = "main_loop"
-    statement = "hz-driven timer: stats, client cron, database resize/rehash, save points, auto AOF rewrite, child reaping, replication and cluster cron."
-    calls = [
-        ref.component("persistence").operation("rdb_bgsave")
-        ref.component("persistence").operation("aof_rewrite")
-        ref.component("replication").operation("replication_cron")
-        ref.component("server").operation("check_children_done")
+impl.Bind(ref.invariant("multi_exec_optimistic_cas_and_recheck")) {
+    verified_by = [
+        impl.file("tests/unit/multi.tcl", purpose = "Tests WATCH/MULTI/EXEC CAS invalidation and EXECABORT.")
+        impl.file("tests/unit/acl.tcl", purpose = "Tests EXEC-time ACL permission re-check after ACL SETUSER changes.")
     ]
-    pre = ["Invoked periodically on main_loop at dynamic hz rate."]
-    post = ["Due background persistence, child reaping, expiry, and cron maintenance steps have run."]
-    effects = { has = ["io"] }
 }
 
-impl.Bind(ref.component("server").operation("server_cron")) {
-    code = [impl.symbol("serverCron", file = "src/server.c")]
-}
-
-ext.RedisOp(ref.component("server"), "fork_child") {
-    title = "Exclusive child fork"
-    executor = "main_loop"
-    statement = "Forks an exclusive background child for RDB, AOF rewrite, or a module, refusing when another exclusive child is alive."
-    writes = [ref.component("server").state("child_process")]
-    pre = ["hasActiveChildProcess() is false for exclusive child types."]
-    post = ["On parent success, server.child_pid and server.child_type record the child and dict resizing is disabled."]
-    errors = {
-        EEXIST = "hasActiveChildProcess() is true: returns -1 without forking."
-        ForkError = "OS fork(2) failed (ENOMEM/EAGAIN): returns -1 and leaves child_process phase at none."
-    }
-    effects = { has = ["blocking"] }
-    preserves = [ref.invariant("single_snapshot_child")]
-}
-
-impl.Bind(ref.component("server").operation("fork_child")) {
-    code = [
-        impl.symbol("redisFork", file = "src/server.c", purpose = "Forks exclusive snapshot child: child resets signals, adjusts OOM score, dismisses unused memory, and closes listeners; parent disables voluntary dict resizing via updateDictResizePolicy() to reduce COW faults.")
-        impl.symbol("hasActiveChildProcess", file = "src/server.c", purpose = "Enforces mutual exclusion across RDB, AOF rewrite, and module fork children.")
+impl.Bind(ref.invariant("config_set_atomic_rollback_and_redaction")) {
+    verified_by = [
+        impl.file("tests/unit/introspection.tcl", purpose = "Tests CONFIG SET rollback on set/apply errors, protected configs, and MONITOR redaction.")
     ]
-    verified_by = [impl.file("tests/unit/aofrw.tcl"), impl.file("tests/unit/other.tcl")]
 }
 
-ext.RedisOp(ref.component("server"), "check_children_done") {
-    title = "Reap finished fork child"
-    executor = "main_loop"
-    handoff_from = "forked_child"
-    statement = "Non-blocking waitpid reaps the finished child, reads COW stats, restores dict resize policy, and dispatches to the RDB, AOF, or module done handler."
-    writes = [ref.component("server").state("child_process")]
-    calls = [ref.component("persistence").operation("aof_rewrite_done")]
-    pre = ["Called on main_loop from serverCron or beforeSleep when server.child_pid != -1."]
-    post = ["Child process reaped, child_process transitions back to none, and subsystem completion handler invoked."]
-}
-
-impl.Bind(ref.component("server").operation("check_children_done")) {
-    code = [impl.symbol("checkChildrenDone", file = "src/server.c")]
-}
-
-ext.RedisCommand(ref.component("server"), "shutdown") {
-    title = "SHUTDOWN command"
-    interface = ref.interface("resp_protocol")
-    arity = -1
-    flags = ["admin", "noscript", "loading", "stale", "no_prop_ok"]
-    acl = ["@admin", "@slow", "@dangerous"]
-    statement = "Optionally waits for replicas to catch up under write pause, kills children, flushes/fsyncs AOF, saves RDB if configured, and exits."
-    calls = [ref.component("persistence").operation("rdb_save"), ref.component("persistence").operation("aof_flush")]
-    pre = ["Caller authorized for @admin SHUTDOWN or process received SIGINT/SIGTERM."]
-    post = ["AOF flushed and fsynced, final RDB saved unless NOSAVE, pidfile removed, and process exits 0."]
-    errors = {
-        SaveFailed = "finishShutdown aborts shutdown (unless FORCE) when the final RDB save fails, keeping the server running."
-    }
-    effects = { has = ["io", "blocking"] }
-}
-
-impl.Bind(ref.component("server").operation("shutdown")) {
-    code = [
-        impl.symbol("prepareForShutdown", file = "src/server.c", purpose = "Pauses writes under PAUSE_DURING_SHUTDOWN while waiting for replicas (shutdown-timeout); forces NOSAVE during loading or Sentinel mode so a partial dataset never overwrites a valid snapshot.")
-        impl.symbol("finishShutdown", file = "src/server.c", purpose = "Kills children, flushes/fsyncs AOF, writes final RDB unless NOSAVE, and aborts shutdown on save failure unless FORCE.")
+impl.Bind(ref.invariant("exclusive_fork_child_and_safe_shutdown")) {
+    verified_by = [
+        impl.file("tests/unit/other.tcl", purpose = "Verifies dict rehashing suppression while a child process is active.")
+        impl.file("tests/unit/shutdown.tcl", purpose = "Tests shutdown persistence flags and signal cleanup.")
+        impl.file("tests/integration/shutdown.tcl", purpose = "Tests graceful replica-draining shutdown, timeout, and ABORT.")
     ]
-    verified_by = [impl.file("tests/unit/shutdown.tcl"), impl.file("tests/integration/shutdown.tcl")]
-}
-
-ext.RedisCommand(ref.component("server"), "config_set") {
-    title = "CONFIG SET and REWRITE"
-    interface = ref.interface("config_file")
-    arity = -3
-    flags = ["admin", "noscript", "loading", "stale", "no_prop_ok"]
-    acl = ["@admin", "@slow", "@dangerous"]
-    statement = "Applies CONFIG SET atomically across all given parameters (rolling back on any failure), and CONFIG REWRITE atomically persists redis.conf."
-    writes = [ref.component("server").state("runtime_config")]
-    pre = ["All named parameters exist and are mutable (not IMMUTABLE_CONFIG)."]
-    post = ["Either every parameter in the call takes effect together, or all modified parameters roll back to their prior values."]
-    errors = {
-        ERR = "Unknown, immutable, invalid value, or failing-apply parameter; every change in the batch is rolled back."
-    }
-}
-
-impl.Bind(ref.component("server").operation("config_set")) {
-    code = [
-        impl.symbol("configSetCommand", file = "src/config.c", purpose = "Rejects IMMUTABLE_CONFIG directives and rolls back every changed parameter if any apply callback fails.")
-        impl.symbol("rewriteConfig", file = "src/config.c", purpose = "Atomically persists modified redis.conf directives (including inline ACL users) via temp file, fsync, and rename.")
-        impl.symbol("loadServerConfig", file = "src/config.c", purpose = "Parses redis.conf and CLI overrides into struct redisServer at boot.")
-    ]
-    verified_by = [impl.file("tests/unit/introspection.tcl")]
 }
