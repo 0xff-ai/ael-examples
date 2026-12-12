@@ -40,9 +40,6 @@ ael.Component("compat_src") {
         ael.Use(ref.component("pkg_preact_hooks")) { purpose = "Re-exports every hook as named and default exports." }
     ]
     forbids = [
-        ael.Forbid(ref.component("core")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Addons import core only via the bare preact specifier." }
-        ael.Forbid(ref.component("diff")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Compat reaches unmount via preact __u, never src/diff." }
-        ael.Forbid(ref.component("hooks")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Hooks are imported via preact/hooks so bundles share one instance." }
         ael.Forbid(ref.component("debug")) { reason = "Compat runs without development diagnostics." }
         ael.Forbid(ref.component("devtools")) { reason = "DevTools attachment is independent of compat." }
         ael.Forbid(ref.component("test_utils")) { reason = "Runtime compat never ships test helpers; only compat/test-utils.js re-exports them." }

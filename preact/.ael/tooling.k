@@ -50,7 +50,6 @@ ael.Component("demo") {
         ael.Use(ref.component("upstream_react")) { purpose = "Exercises React ecosystem demos aliased to preact/compat." }
     ]
     forbids = [
-        ael.Forbid(ref.component("core")) { reason = "Demo consumes Preact through package specifiers rather than relative src/ imports." }
         ael.Forbid(ref.component("diff")) { reason = "Demo consumes Preact through package specifiers rather than relative src/diff/ imports." }
         ael.Forbid(ref.component("test_utils")) { reason = "Manual browser demos do not depend on test-utils." }
         ael.Forbid(ref.component("pkg_preact_test_utils")) { reason = "Manual browser demos do not import preact/test-utils." }

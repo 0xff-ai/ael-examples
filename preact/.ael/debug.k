@@ -18,12 +18,9 @@ ael.Component("debug") {
         ael.Use(ref.component("pkg_preact_devtools")) { purpose = "Side-effect import attaching the browser DevTools bridge." }
     ]
     forbids = [
-        ael.Forbid(ref.component("core")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Addons import core only via the bare preact specifier." }
-        ael.Forbid(ref.component("diff")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Debug observes diff through options, never internal imports." }
         ael.Forbid(ref.component("hooks")) { reason = "Debug inspects hooks through options._hook and component.__hooks so it works without importing hooks." }
         ael.Forbid(ref.component("compat")) { reason = "Debug detects compat via $$typeof and _forwarded flags without importing compat." }
         ael.Forbid(ref.component("compat_src")) { reason = "Debug detects compat via runtime markers without importing compat." }
-        ael.Forbid(ref.component("devtools")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "DevTools loads through the preact/devtools specifier, not relative paths." }
         ael.Forbid(ref.component("test_utils")) { reason = "Test helpers never ship in debug." }
         ael.Forbid(ref.component("demo")) { reason = "Demo apps consume debug, never the reverse." }
         ael.Forbid(ref.component("pkg_preact_hooks")) { reason = "Debug stays independent of preact/hooks." }

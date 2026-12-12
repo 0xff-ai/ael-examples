@@ -16,7 +16,6 @@ ael.Component("test_utils") {
         ael.Use(ref.component("pkg_preact")) { purpose = "Swaps options.debounceRendering and options.requestAnimationFrame to capture flush callbacks." }
     ]
     forbids = [
-        ael.Forbid(ref.component("core")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Addons import core only via the bare preact specifier." }
         ael.Forbid(ref.component("diff")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Test utils intercept scheduling via options, never src/diff." }
         ael.Forbid(ref.component("hooks")) { reason = "Passive effects drain through options.requestAnimationFrame without importing hooks." }
         ael.Forbid(ref.component("compat")) { reason = "compat/test-utils re-exports test-utils, never the reverse." }

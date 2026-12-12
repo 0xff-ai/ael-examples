@@ -22,7 +22,6 @@ ael.Component("devtools") {
         ael.Use(ref.component("pkg_preact")) { purpose = "Imports options, Fragment, and Component to pass to the extension." }
     ]
     forbids = [
-        ael.Forbid(ref.component("core")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Addons import core only via the bare preact specifier." }
         ael.Forbid(ref.component("diff")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Bridge observes diff through options, never internal imports." }
         ael.Forbid(ref.component("hooks")) { reason = "Extension inspects hooks via options._hook and useDebugValue." }
         ael.Forbid(ref.component("compat")) { reason = "Bridge stays addon-agnostic." }

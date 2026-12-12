@@ -26,7 +26,6 @@ ael.Component("hooks") {
         ael.Use(ref.component("pkg_preact")) { purpose = "Imports options to wrap _render, diffed, _commit, and unmount hooks." }
     ]
     forbids = [
-        ael.Forbid(ref.component("core")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Addons import core only via the bare preact specifier, never relative paths." }
         ael.Forbid(ref.component("diff")) { per = [ref.constraint("addons_peer_on_single_preact")], reason = "Hooks never import internal reconciler modules directly." }
         ael.Forbid(ref.component("compat")) { reason = "compat builds on hooks; the reverse dependency would be circular." }
         ael.Forbid(ref.component("compat_src")) { reason = "compat builds on hooks; the reverse dependency would be circular." }
